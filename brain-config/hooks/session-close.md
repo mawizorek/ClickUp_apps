@@ -69,6 +69,10 @@ the duplicate-source pattern Michael collapses on sight. The standing thread alr
 satisfies the intent of Rule 14 (the warm start is a task, not a chat block); it is the
 same task every time instead of a new one.
 
+**Either shape may serve a WORKING TASK** (the task that IS the project: the gift, the
+show, the build). Under shape A it is a different task from the session task; under
+shape B the standing thread usually is the working task. Step 3b brings it current.
+
 ---
 
 ## The Handoff Artifact Template
@@ -86,6 +90,7 @@ section is not.
 **Session agent:** {name, or "house Brain" if no persona}
 **Model:** {model name + version}
 **Session task:** {markdown link to the Agent Activity Board task}
+**Working task:** {markdown link to the project's working task, or "none: the session task is the project"}
 **Session shape:** {A - session task | B - standing thread}
 **Spine header:** {link to the session header post on the spine channel}
 **Duration:** {start time} - {end time} ET
@@ -145,6 +150,7 @@ Rules for this table:
 ### 3. Decisions made
 
 - {decision stated as a rule, pointer to DL entry if one exists}
+- Working task current? {yes: every decision above is on its description | no: list what Step 3b must carry}
 ...
 (or: none this session)
 
@@ -183,6 +189,7 @@ If no next session needed: "No follow-up required."}
 
 - Fill EVERY section. "None" is valid; a missing section is not.
 - **Declare the session shape** (A or B). Clio branches Steps 3 and 5 on it.
+- **Name the working task** (or say there is none). Clio runs Step 3b against it.
 - The Session Ledger is COPIED from the task (already maintained live), not reconstructed.
 - Spine reconciliation is COUNTED, not estimated. Report the delta honestly.
 - **Section 2b is COUNTED too.** If the session wrote to any repo, it had a row; say what happened to it.
@@ -277,6 +284,7 @@ status: {complete | partial | handed off}
 ## Close Pointer
 
 **Session task (deliberation + ledger):** {link}
+**Working task (decisions + details):** {link, or none}
 **Spine header (full chronology):** {link to the session header post}
 **Duration:** {time range} · **Model:** {model name}
 **Closing capacity:** ~{N}K / {window}K ({X}%), feel: {sharp / full / degraded}
@@ -307,6 +315,25 @@ artifact.
      handoff slot, meaning nobody is currently driving it. Closing a standing thread closes
      the project's permanent home.
 4. Hand Michael the task link in chat
+
+### 🗂️ Step 3b. BRING THE WORKING TASK CURRENT (added 2026-11-28 — rule 29)
+
+**The working task's description is the project's source of truth. The session task is a
+process record.** Michael directive, 2026-11-28. Skip only when the Handoff Artifact says
+"none: the session task is the project."
+
+1. **Decisions + needed details:** every item in Handoff section 3 is on the working task's
+   description, in the project's own terms (spec, not narration). Rewrite in place;
+   strike through anything superseded rather than deleting it.
+2. **Finals:** current deliverables (print files, renders, specs) attached to the working task.
+3. **Sessions:** add this session task and the next handoff to the working task's sessions
+   section, so every process record is reachable from the project.
+4. **Catch-up comment** on the working task: one short note of what moved this session.
+5. **Status + fields true** on the working task (the session closing does not close the project).
+
+**Why:** two Phase 10 gift sessions locked a full spec on session and handoff tasks while
+the gift's working task held none of it. A close that updates only the session task leaves
+the project's real home stale, and the next person to open the project finds nothing.
 
 ### Step 3a. Spine close line
 
@@ -373,6 +400,8 @@ any claimed path in 48 hours, is EXPIRED** (board rule 8).
 - Ambiguous: ask before mutating
 - No match: create new handoff task with the prompt as description
 - Chain it (task relationship + pointer comment back to the closing task)
+- **Point it at the working task first.** The handoff's warm start opens with the working
+  task link; the project's state is read there, not reconstructed from the handoff.
 
 ### Step 6. Usage-log commit
 
@@ -387,12 +416,13 @@ Flush the seating tally to `brain-config/usage-log.json`. This lands LAST.
 ### Soft Close
 
 Runs: usage-log commit, Session Ledger finalize, spine close line, git-side closing writes,
-**and Step 4a (the board row clear) — always.**
+**Step 3b (the working task) and Step 4a (the board row clear) — always.**
 Skips: Channel 2, Step 4b (expired-row retirement), and Channel 1 only if memory was untouched.
 If the session delivered content, answered a question, took action, made a decision, or issued a correction, upgrade to full close.
 
-⚠️ **Step 4a never gets skipped by a mode.** A soft close that leaves a row behind produces
-exactly the stale claim the board is designed to prevent, and it is a two-minute write.
+⚠️ **Steps 3b and 4a never get skipped by a mode.** A soft close that leaves a row behind produces
+exactly the stale claim the board is designed to prevent, and a soft close that skips the
+working task leaves the project's home stale. Both are short writes.
 
 ---
 
@@ -403,7 +433,7 @@ exactly the stale claim the board is designed to prevent, and it is a two-minute
 2. NEVER put detail in the root message.
 3. ALWAYS thread the detail.
 4. Both channels, every session, except explicit soft close.
-5. Deliberation lives on the Agent Activity Board task; chronology lives on the spine.
+5. Deliberation lives on the Agent Activity Board task; chronology lives on the spine. **Decisions and project details live on the working task** (rule 29).
 6. The task is closed out AND the channels still fire.
 7. Bounced memory writes go to `brain-config/open-memory-requests.md`.
 8. Closing capacity is mandatory in the close pointer.
@@ -427,6 +457,7 @@ exactly the stale claim the board is designed to prevent, and it is a two-minute
 26. **A STANDING THREAD IS NEVER CLOSED AND NEVER DUPLICATED (LOCKED 2026-07-26, Michael).** If the session ran on a `🧭 STANDING ·` task, or on any task whose description says *"reopen, don't recreate"*: rewrite its description as the warm start, return it to `to do`, and cut NO parallel handoff task. Flipping it to `done` closes the project's permanent home; cutting a `↪️ HANDOFF ·` beside it creates two claimants on one baton.
 27. **The session agent DECLARES the session shape** (A or B) in the Handoff Artifact. Clio branches Steps 3 and 5 on that declaration rather than inferring it at close.
 28. 🧹 **THE SESSION BOARD ROW IS CLEARED AT EVERY CLOSE, INCLUDING SOFT (added 2026-08-11, Michael).** Step 4a, not a footnote. It is reported in section 2b of the Handoff Artifact and it is COUNTED, not asserted. Durable content comes OUT of the row into `session-board.notes.md` before the row dies. **There is no scheduled sweep of anything — the scheduler was retired 2026-07-26 — so if the close does not clear the row, nothing ever will.**
+29. 🗂️ **THE WORKING TASK IS THE PROJECT'S SOURCE OF TRUTH (LOCKED 2026-11-28, Michael — a directive).** Every close, including soft, brings the working task's description current with the session's decisions and needed details, attaches finals, and links the session task from it. Session tasks are process records. A decision that is only on a session task has not been logged.
 
 ---
 
@@ -434,6 +465,7 @@ exactly the stale claim the board is designed to prevent, and it is a two-minute
 
 - Agent Activity Board Gold Standard: task templates + mechanics
 - Session Transcript Gate: the spine, thread structure, write-ahead ordering
+- `session-open.md` C7: where the working task is located and linked at open (this file's Step 3b is the backstop)
 - `session-close.decision-log.md`: why this hook is shaped this way (⚠️ repo-resident; see the header note)
 - `orchestration.md` (Seating Sequences section): the pattern this instantiates
 - Memory Maggie (`super-agents/memory-maggie/`): memory curation + rotation
@@ -445,6 +477,12 @@ exactly the stale claim the board is designed to prevent, and it is a two-minute
 
 ## Changelog
 
+- **2026-11-28 — THE WORKING TASK (Step 3b, rule 29, Handoff `Working task` field), Michael.**
+  Directive, filed as such: project decisions and needed details live on the project's working
+  task; session tasks are process records linked from it. Two Phase 10 gift sessions closed
+  cleanly by every rule in this file and still left the gift's own task empty, because nothing
+  here named it. Same fault class as the spine and the board: a rule nobody's checklist reached.
+  Fold-in, not net-new: amends this hook and `session-open.md` (C7), creates no new tool.
 - **2026-08-11 — Board clear became an EXECUTABLE STEP (Step 4a + 4b, rule 28, Handoff section 2b), Michael.**
   Michael asked whether anything cleans the session board. Nothing did: this hook ran **6 steps and
   27 rules without mentioning the board once**, so *"delete your row on close"* existed only as prose

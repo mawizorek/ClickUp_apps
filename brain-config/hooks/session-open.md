@@ -8,6 +8,7 @@
 **Updated:** 2026-07-31 (**C6 split.** The READ moved to `hooks/collision-check.md` and fires per work item; C6 keeps the WRITE.)
 **Updated:** 2026-08-01 (**C6 is now a HARD PRE-WRITE GATE, not a one-time post.** Fourth collision: both sessions HAD rows, for different work, and neither moved one. See C6.)
 **Updated:** 2026-10-02 (**PRIME step 2 repointed** off the AI Toolkit index page → the 🧩 Tool Index list + its table-free projection.)
+**Updated:** 2026-11-28 (**C7 added: locate and link the WORKING TASK.** Michael directive: project decisions and needed details live on the project's working task, not the session task.)
 **Companion:** `session-close.md` (the bookend at session end).
 
 ---
@@ -17,7 +18,7 @@
 There were never one procedure. There were always two, wearing one name:
 
 - **PRIME** — eager, read-only, instant. Runs the moment a session starts (invocation, or first message of a blank session). Becomes the persona (if named), loads mandatory context, opens the scratch cache, and says "ready." **Zero workspace writes.** A bare invocation that never becomes work leaves NOTHING behind.
-- **COMMIT** — deferred, fires ONCE. The session becomes real: precursor scan → reopen-or-create the board task → **arm the spine** → backfill the scratch cache as the opening transcript → post presence. **Trigger: the first side-effecting action of the session** (create/update a task, post a comment, a repo write, a task move).
+- **COMMIT** — deferred, fires ONCE. The session becomes real: precursor scan → reopen-or-create the board task → **arm the spine** → backfill the scratch cache as the opening transcript → post presence → **link the working task**. **Trigger: the first side-effecting action of the session** (create/update a task, post a comment, a repo write, a task move).
 
 Why the first-write trigger: it auto-solves the floor. A pure lookup never writes → never commits → leaves no litter. The instant real work happens, Commit fires underneath it — in parallel, invisibly. This is the "it just happens" behavior: prime fast, commit silently on first write.
 
@@ -28,6 +29,21 @@ Why the first-write trigger: it auto-solves the floor. A pure lookup never write
 **Opening on a task that already exists is an OPEN, not a continuation.** Every open-time step below fires identically whether Commit resolved to REOPEN (C2) or CREATE (C3). There is no shorter path for a pickup.
 
 **Why this is stated as its own rule:** four consecutive sessions posted **zero spine lines**, and every one of them opened by picking up an existing task. The mechanism is not laziness, it is a plausible feeling — a live task with twenty comments on it *looks like* an armed record, so the separate act of arming the chronology never gets reached for. **A found task tells you the DELIBERATION surface exists. It tells you nothing about the CHRONOLOGY surface.** Two surfaces, two independent checks, and the one that already exists is the one that fools you.
+
+---
+
+## 🗂️ THE WORKING TASK IS THE PROJECT'S SOURCE OF TRUTH (LOCKED 2026-11-28, Michael — a directive, not a preference)
+
+**Two kinds of task, two jobs.**
+
+- **Working task** — the task that IS the thing: the gift, the show, the build, the course. Its **description** holds every decision and every detail the project needs, kept current. It outlives every session.
+- **Session task** (Agent Activity Board, handoffs) — a **process record**: deliberation, transcript, ledger. It links TO the working task and is reachable FROM it.
+
+**The rule:** a decision is not logged until it is on the working task. Session tasks may also carry it; they never carry it *instead*. Finals (print files, renders, specs) attach to the working task.
+
+**Exception:** a `🧭 STANDING ·` thread that IS the project's home is both at once. No split.
+
+**Why:** 2026-11-28, Phase 10 gift. Two full sessions of locked decisions accrued on the session and handoff tasks while the gift's working task held none of them. Michael: *"these are all sessions for a specific gift task … decisions and details on the actual working task, session links from there."* Then, on it being filed as an assumption: *"not an assumption. a directive."* The memory line "Notes IN task" already pointed here; it never said WHICH task, so the session task won by proximity.
 
 ---
 
@@ -51,7 +67,7 @@ Prime does not write to the workspace, the repo, or the board. If the session en
 
 **Idempotency:** Commit fires exactly ONCE per session. Set a guard flag once it runs. Second and later writes do NOT re-commit. A mid-session persona swap (`/session.agent=<Other>`) does NOT re-commit — same session task, new voice. When Commit fires, log it in the transcript ("session committed at first write: <the triggering action>") so the promote moment is auditable.
 
-**⚠️ Commit is a SEQUENCE, not a menu.** C1 through C6 all fire. **No step is satisfied by a neighbouring step having found something** — in particular, resolving the task at C2/C3 does not satisfy C4. Report any step you genuinely could not run; never silently drop one.
+**⚠️ Commit is a SEQUENCE, not a menu.** C1 through C7 all fire. **No step is satisfied by a neighbouring step having found something** — in particular, resolving the task at C2/C3 does not satisfy C4, and resolving the SESSION task does not satisfy C7. Report any step you genuinely could not run; never silently drop one.
 
 Commit's steps, in order:
 
@@ -114,6 +130,15 @@ Add ONE Active entry to `brain-config/session-board.md`: **your branch**, what y
 - **The check fires per WORK ITEM; the gate fires per WRITE.** A new ask mid-session → check again. Scope grows into files you had not claimed → **move this row before the write.**
 - **A row is only true until your scope changes.** Fiona's moved four times in one session. That is correct behaviour, not fussiness.
 
+### C7. 🗂️ LOCATE AND LINK THE WORKING TASK (added 2026-11-28)
+
+The session task is resolved. Now find the task the session is FOR (see *The Working Task Is the Project's Source of Truth*, above).
+
+1. **Find it:** the handoff's links, then 1–2 levels up from anything the user has open, then siblings. A `🧭 STANDING ·` thread that is the project's home → it is the working task; done.
+2. **Link both ways:** session task → working task (relationship + a line in its description); working task → session task (a line in its sessions section).
+3. **Not found?** Ask before the first decision gets logged anywhere. Do not let the session task stand in by default; that is the exact failure this step exists for.
+4. **From here on:** every locked decision and needed detail goes onto the working task's description in the same pass it is made. Close (`session-close.md` Step 3b) is the backstop, not the plan.
+
 ---
 
 ## The scratch cache (what Prime opens, what Commit flushes)
@@ -137,14 +162,15 @@ The line: will this conversation produce changes to the workspace, repo, or gene
 - **Bare agent invocation, never becomes work:** stays primed, read-only, leaves nothing.
 - **Work with NO invocation** ("move these 3 tasks"): first write commits, identical path.
 - **First message IS the whole job** (10-sec lookup): read-only, never writes, never commits — no litter.
-- **Genuine pickup / handoff resume:** Commit resolves to REOPEN (C2), **and still runs C4–C6.** A pickup is an open.
-- **Standing thread** (`🧭 STANDING ·`, never closed): always looks open, always has history. Reopen it, and **still arm a fresh spine header for this session.**
+- **Genuine pickup / handoff resume:** Commit resolves to REOPEN (C2), **and still runs C4–C7.** A pickup is an open.
+- **Standing thread** (`🧭 STANDING ·`, never closed): always looks open, always has history. Reopen it, and **still arm a fresh spine header for this session.** It is its own working task (C7).
 - **Mid-session persona swap** (`/session.agent=`): idempotency guard — no re-commit, same task, same spine header, new voice. ⚠️ **The board row still moves if the scope does.**
 - **Second session on the same task, same day:** C4's idempotency check finds the existing header. Thread under it; do not split one task across two roots.
 - **Concurrent sessions, same agent:** each commits its own task, its own header, and **its own row naming its own branch.** Two Felix sessions collided on 08-01 precisely here.
-- **Michael asks for something NEW mid-session:** Commit does NOT re-fire — but `collision-check` does, **and the row moves before the next write.** A committed session is not a claim on work it had not thought of yet.
+- **Michael asks for something NEW mid-session:** Commit does NOT re-fire — but `collision-check` does, **and the row moves before the next write.** A committed session is not a claim on work it had not thought of yet. If the new ask belongs to a different project, **C7 runs again for that project.**
 - **Ambiguous precursor:** Commit PAUSES and asks before the write (C2 confidence bar).
 - **Workspace-only session, no repo op:** still posts presence (C6), naming no files.
+- **Session with no project behind it** (system work, a one-off fix): C7 records "none: the session task is the project" and moves on.
 
 ---
 
@@ -162,6 +188,7 @@ The line: will this conversation produce changes to the workspace, repo, or gene
 - 🔀 **Two sessions building the same thing** — NOT prevented by anything in this file alone. C6 is a CLAIM, and a claim only helps someone who looks. **`hooks/collision-check.md` is the looking**, and it fires per work item precisely because this file's Commit fires once, early, when scope is smallest.
 - **Front-loading a scan into Prime** (re-introducing the bug) — Prime is defined read-only; the scan lives only in Commit.
 - 🧩 **A primed persona that cannot route** — step 2 loads a surface that can be kept current. A routing layer only Michael can hand-edit goes stale silently, and an unregistered tool is invisible.
+- 🗂️ **A project whose decisions live only in session records** — C7. The working task is linked at open and written to as decisions land.
 
 ---
 
@@ -174,6 +201,7 @@ The line: will this conversation produce changes to the workspace, repo, or gene
 | **COMMIT C4: arm the spine header** | **Post the spine close line + reconcile replies vs lines** |
 | COMMIT C5: backfill scratch as opening transcript | Finalize the Session Ledger |
 | **COMMIT C6: claim on session-board (gate: re-claim on every write)** | **Delete your row from session-board** |
+| **COMMIT C7: locate + link the working task** | **Step 3b: bring the working task current** |
 | Start the work | Memory audit + report what was done |
 
 They are bookends. Neither is optional for substantive sessions. **Every open-time step has a close-time counterpart; if you never armed the spine, close has nothing to reconcile and will say so.**
@@ -182,6 +210,7 @@ They are bookends. Neither is optional for substantive sessions. **Every open-ti
 
 ## Changelog
 
+- **2026-11-28 — C7 ADDED: THE WORKING TASK.** Michael directive, filed as such: project decisions and needed details live on the project's working task; session tasks are process records linked from it. Two Phase 10 gift sessions locked a full spec on session and handoff tasks while the gift's own task held none of it. Fold-in, not net-new: one rule block, one Commit step, one edge case, one bookend row. Close-side counterpart is `session-close.md` Step 3b + rule 29.
 - **2026-10-02 — PRIME STEP 2 REPOINTED** off the AI Toolkit index page → the 🧩 Tool Index list + its table-free projection. 🔴 **The cause was not the diagnosed one:** that page is unwriteable because it **holds tables**, not because its prose grew — 4 refusals on table pages (one a thin page created minutes earlier) vs 1 success table-free with identical data. The prose-bloat theory implied a fix that does not work. 🔑 It also reframes `scan-intake` with no row, `devising-transcript-archive` invisible 7hrs, and Victoria's GAP 1 as **one mechanical failure, not three lapses.** Michael, 2026-09-21: *"i refuse to do the toolkit paste. we need to make the system more robust."* Full evidence trail in the session task's comment thread.
 - **2026-08-01 — C6 BECAME A HARD PRE-WRITE GATE.** Michael: *"make the board row a hard pre-write gate."* Fourth collision, and the first one v1's fixes could not have caught: two Fleet Felix sessions ran the same 16-file remediation thirteen seconds apart while **both had board rows — for different, already-merged work.** The check fired, the claim existed, and the claim was about something else. So the enforcement moved from the session (fires once) and the work item (a judgement call) to **the write tool** (a tool invocation with a path in it), and a row must now name its **BRANCH** so staleness is testable in one call. Contract: `hooks/collision-check.md` → THE HARD GATE.
 - **2026-07-31 — C6 SPLIT: the claim and the check are two steps.** Two sessions built batch-import simultaneously; surfaced only at merge. C6 already mandated presence and **neither session reached it**, so the diagnosis was not a missing rule. Three design faults, written up in `hooks/collision-check.md`: the check rode on the announcement; it fired once at Commit when scope is smallest; and the `create_branch` "Reference already exists" signal was investigated and explained away. **C6 kept the write; the read moved out and fires per work item.**
