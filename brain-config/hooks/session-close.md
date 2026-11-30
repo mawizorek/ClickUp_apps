@@ -154,6 +154,18 @@ Rules for this table:
 ...
 (or: none this session)
 
+### 3a. Knowledge harvested
+
+{Durable domain knowledge that surfaced in the session's SOURCE MATERIAL (emails, comments,
+transcripts, Michael's own explanations) and now lives in its canonical doc. Not decisions
+(section 3), not memory (section 4): how Michael runs a course, a role, a process; program
+rules; who knows what.}
+
+- {finding, one line} -> {canonical doc path, commit/PR link}
+- {finding with no canonical home yet} -> OPEN: {proposed home}, carried to section 6
+...
+(or: none. Source material carried nothing not already canonical. Say which sources were scanned.)
+
 ### 4. Memory candidates
 
 {Durable knowledge worth persisting beyond this session. NOT procedure
@@ -190,6 +202,7 @@ If no next session needed: "No follow-up required."}
 - Fill EVERY section. "None" is valid; a missing section is not.
 - **Declare the session shape** (A or B). Clio branches Steps 3 and 5 on it.
 - **Name the working task** (or say there is none). Clio runs Step 3b against it.
+- **Section 3a is a scan, not a recollection.** Re-read the session's source material for it; "none" names the sources scanned.
 - The Session Ledger is COPIED from the task (already maintained live), not reconstructed.
 - Spine reconciliation is COUNTED, not estimated. Report the delta honestly.
 - **Section 2b is COUNTED too.** If the session wrote to any repo, it had a row; say what happened to it.
@@ -335,6 +348,32 @@ process record.** Michael directive, 2026-11-28. Skip only when the Handoff Arti
 the gift's working task held none of it. A close that updates only the session task leaves
 the project's real home stale, and the next person to open the project finds nothing.
 
+### 📚 Step 3c. HARVEST THE KNOWLEDGE (added 2026-11-30 — rule 30)
+
+**The work is the knowledge base.** Michael directive, 2026-11-30. Emails, comments and
+Michael's own explanations carry how he runs things, and none of it reaches the canonical
+docs by default; it stays in his head or in a thread. Every agent harvests AS IT WORKS:
+when source material states durable domain knowledge, land it in the canonical doc in the
+same pass, unprompted. This step is the backstop that catches what in-flight harvesting missed.
+
+1. **Scan, do not recall.** Re-read the session's source material (email chains on touched
+   tasks, comment threads, transcripts, Michael's long-form replies).
+2. **What counts:** how a course, role or process actually runs; program rules and
+   conventions; who holds which skills or relationships; anything a cold agent would
+   otherwise have to ask Michael. Not decisions (Step 3b), not memory (Step 1).
+3. **Land it in the canonical doc** (`uritp-docs` course/guide pages, agent bundles, Brain
+   Reference Library domain pages), stated as reference content in the doc's own terms.
+   Branch, PR, merge, like any other write. Transcribe what Michael said; never extrapolate.
+4. **PII stays out of public repos.** Strip student names and contact details; cite the
+   source task in an HTML comment.
+5. **No canonical home:** list it in Handoff section 6 with a proposed home. A net-new doc is
+   still Michael's call.
+6. **Report it** in Handoff section 3a with the commit links.
+
+**Why:** a THTR 220 advising email (2026-11-23) held the clearest description anywhere of how
+the course runs, its two tracks and its intake, while the course page carried only the
+catalog text. Michael had to point it out. He should never have to.
+
 ### Step 3a. Spine close line
 
 Post the last spine line under the session header: the close beat, with links to both
@@ -416,13 +455,14 @@ Flush the seating tally to `brain-config/usage-log.json`. This lands LAST.
 ### Soft Close
 
 Runs: usage-log commit, Session Ledger finalize, spine close line, git-side closing writes,
-**Step 3b (the working task) and Step 4a (the board row clear) — always.**
+**Step 3b (the working task), Step 3c (the knowledge harvest) and Step 4a (the board row clear) — always.**
 Skips: Channel 2, Step 4b (expired-row retirement), and Channel 1 only if memory was untouched.
 If the session delivered content, answered a question, took action, made a decision, or issued a correction, upgrade to full close.
 
-⚠️ **Steps 3b and 4a never get skipped by a mode.** A soft close that leaves a row behind produces
-exactly the stale claim the board is designed to prevent, and a soft close that skips the
-working task leaves the project's home stale. Both are short writes.
+⚠️ **Steps 3b, 3c and 4a never get skipped by a mode.** A soft close that leaves a row behind produces
+exactly the stale claim the board is designed to prevent, a soft close that skips the
+working task leaves the project's home stale, and a soft close that skips the harvest leaves
+the knowledge in a thread. All three are short writes.
 
 ---
 
@@ -458,6 +498,7 @@ working task leaves the project's home stale. Both are short writes.
 27. **The session agent DECLARES the session shape** (A or B) in the Handoff Artifact. Clio branches Steps 3 and 5 on that declaration rather than inferring it at close.
 28. 🧹 **THE SESSION BOARD ROW IS CLEARED AT EVERY CLOSE, INCLUDING SOFT (added 2026-08-11, Michael).** Step 4a, not a footnote. It is reported in section 2b of the Handoff Artifact and it is COUNTED, not asserted. Durable content comes OUT of the row into `session-board.notes.md` before the row dies. **There is no scheduled sweep of anything — the scheduler was retired 2026-07-26 — so if the close does not clear the row, nothing ever will.**
 29. 🗂️ **THE WORKING TASK IS THE PROJECT'S SOURCE OF TRUTH (LOCKED 2026-11-28, Michael — a directive).** Every close, including soft, brings the working task's description current with the session's decisions and needed details, attaches finals, and links the session task from it. Session tasks are process records. A decision that is only on a session task has not been logged.
+30. 📚 **THE WORK IS THE KNOWLEDGE BASE (LOCKED 2026-11-30, Michael — a directive).** Every agent harvests durable domain knowledge from source material into the canonical docs as it works, unprompted. Every close, including soft, runs Step 3c as the backstop and reports it in Handoff section 3a. Knowledge that is only in an email or a comment has not been captured. Michael should never have to ask.
 
 ---
 
@@ -472,11 +513,19 @@ working task leaves the project's home stale. Both are short writes.
 - `hooks/memory-rotation.md`: the rotation algorithm Maggie stewards
 - `session-board.md`: the presence table Step 4a clears (rules, expiry, the self-claim exception)
 - `session-board.notes.md`: where durable content goes when a row dies (collisions, scars, retired rows)
+- `mawizorek/uritp-docs`: the canonical URITP doc tree Step 3c most often lands in (`courses/`, `guides/`, `production/`)
 
 ---
 
 ## Changelog
 
+- **2026-11-30 — THE KNOWLEDGE HARVEST (Step 3c, rule 30, Handoff section 3a), Michael.**
+  Directive, filed as such: the work is the knowledge base. Agents mine emails, comments and
+  Michael's explanations for durable domain knowledge and land it in the canonical docs as
+  they work; close is the backstop. Trigger: a THTR 220 advising email described how the
+  course runs better than the course page did, and nothing in any hook would ever have moved
+  it. First harvest landed the same pass (`uritp-docs` thtr220 page). Same fault class as
+  rules 28 and 29: a rule nobody's checklist reached. Fold-in, not net-new.
 - **2026-11-28 — THE WORKING TASK (Step 3b, rule 29, Handoff `Working task` field), Michael.**
   Directive, filed as such: project decisions and needed details live on the project's working
   task; session tasks are process records linked from it. Two Phase 10 gift sessions closed
