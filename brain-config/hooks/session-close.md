@@ -229,7 +229,7 @@ Clio hands section 0 (Agents Present) and section 4 (Memory Candidates) to Maggi
   (hot memory over budget? curate/archive per `hooks/memory-rotation.md`)
 - Posts Channel 1 (covering brain memory AND per-agent bundle health)
 
-**Channel 1 URL:** https://app.clickup.com/36074068/chat/r/6-901327863522-8
+**Channel 1 URL:** https://app.clickup.com/36074068/chat/r/12cwjm-55833
 
 **Root message format (one line only):**
 ```
@@ -271,7 +271,7 @@ Clio hands section 0 (Agents Present) and section 4 (Memory Candidates) to Maggi
 
 ### Step 2. Channel 2: A.I. Prompts — the CLOSE POINTER
 
-**Channel 2 URL:** https://app.clickup.com/36074068/chat/r/6-901327863542-8
+**Channel 2 URL:** https://app.clickup.com/36074068/chat/r/6-901327646617-8
 
 **⚠️ This is a POINTER, not a record (changed 2026-07-26, Michael).** The spine
 (`gates/session-transcript-gate.md`) is now the chronological record, per reply, across
