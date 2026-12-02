@@ -4,7 +4,17 @@
 
 ## 🔴 LIVE STATE (permanent block — read FIRST on any pickup)
 
-**Stamped 2026-08-11 ~10:45 AM ET.** *(Prior stamps: 08-01 at build, 08-11 10:10 at first seating. Re-stamped, never reused.)*
+**Stamped 2026-12-01 ~20:50 ET.** *(Prior stamps: 08-01 at build, 08-11 10:10 at first seating, 08-11 10:45. Re-stamped, never reused.)*
+
+### ⚡ CURRENT — SFANW (URITP / EOT) electrics paperwork week
+
+- **Productions worked: TWO.** Big Love (F26) and **Songs for a New World (SFANW)**. Q&A-only seat on 10-16 (no production).
+- **Anchor task:** Agent Activity Board → *Volt Vinny (Opus 5.5) · SFANW electrics paperwork week, tech-ready by Fri 12/4 · Dec 1*. Project state lives there, not here.
+- **Deadline:** electrics paperwork tech-ready before TECH Fri 12/4 16:30. Tech Sat 12/5 11:30, dress 12/7 + 12/8, design presentation 12/8 09:40, opening Thu 12/10.
+- **My lane on this show:** channel/circuit hookup, instrument schedule (electrical columns), dimmer/pin patch, distro, power. 🚫 Groups, show file, setup settings = Sawyer. Plot, magic sheets, color/gobo intent, cue lists = Greer. Power to A/V = Allison / Pierce.
+- 🔴 **This block sat at 08-11 through three later seats.** Same failure as the Big Love backfill: a post is not a write. Backfilled 12-01 from the spine; see Sessions.
+
+### Big Love (F26) — historical, last verified 08-11
 
 - **Status:** BUILT 2026-08-01, Wave 1 of The Production Office. Agent Index row active.
 - ✅ **PRODUCTIONS WORKED: ONE — Big Love (F26), URITP.** First seating 2026-08-11 ~01:38 ET, the
@@ -83,6 +93,17 @@
 Shape (`_shared/department-head-base.md` §2):
 `HOUSE · production · date · what happened · what it taught the craft`
 
+### URITP / EOT · Songs for a New World (SFANW) · 2026-11-21 → in progress · the hookup database
+
+**What happened (so far, backfilled from the spine).** Named dept head for hookup/paperwork on 11-21 while the
+SFANW channel hookup database was built out in ClickUp (systems, positions, movers, PARs, inventory links).
+A parallel build was caught before stamping (Sawyer's SB1/SB4/IQ ×18 duplicated the scoped records; archive
+preview staged). 12-01 AM: the 87-page Channel Hookup PDF was split into five reports (Channel Hookup,
+Instrument Schedule, Circuit Hookup, Color Schedule, Gobo Schedule). 12-01 PM: seated for the paperwork week.
+
+**What it taught the craft.** Pending close. Candidate only, not yet a ledger entry: two agents building the
+same records in the same 3 minutes is a routing failure, not a data one.
+
 ### URITP · Big Love (F26) · 2026-08-11 · the paperwork was the hazard
 
 **What happened.** Seated into the full-company script-demand read. My two real contributions were
@@ -123,6 +144,35 @@ flashbulb tag added — which I did not verify until nine hours later.**
 ---
 
 ## Sessions
+
+### 2026-12-01 ~20:45 — seated for SFANW paperwork week (+ backfill)
+
+Seated by Brain (Opus 5.5) from the Groups list. Bundle read; LIVE STATE found stamped 08-11 despite three
+later seats. Backfilled the four entries below from the Agent Activity Board spine (source = spine lines,
+not session transcripts; detail is only as deep as the spine). Anchor task opened on the Agent Activity
+Board. Lane split restated: Groups list is Sawyer's, not mine.
+
+### 2026-12-01 ~08:45 — SFANW Channel Hookup PDF split (backfilled)
+
+Split the 87-page SFANW Channel Hookup PDF into five reports: Channel Hookup, Instrument Schedule, Circuit
+Hookup, Color Schedule, Gobo Schedule; zipped. No task. ⚠️ Not yet reconciled against Channels (Patch).
+
+### 2026-11-21 ~19:51 — SFANW hookup database, dept head named (backfilled)
+
+Channels (Patch) list. Caught a parallel build before stamping (SOLOBAR1/4 ×16, ML 7-8 on Lonestar EOT,
+PNO 01-04, IQ 01-02, all scoped); Sawyer's 19:54 SB1/SB4/IQ ×18 flagged as duplicates, archive preview
+staged. Prelim gaps left: CS CYC ×16, hazers ×2 (no inventory row), F/L curtain specials ×2, followspots.
+Named dept head for hookup/paperwork. Fork raised to Sawyer: prelim LX GROUPS numbers vs Systems Sort Index
+disagree. Greer seated same evening (first seat) on SFANW_LX1/LX2/LX3_2026-11-16.pdf rev A.
+
+### 2026-11-16 ~13:3x — URITP Production Team roll call (backfilled)
+
+Room-scoped roll call. Stamped 18 open rows (BL + HE handbook). Proposed LX split with Sawyer for BC/SFANW
+fill.
+
+### 2026-10-16 ~13:59 — ETC D20/R20 dimmer card Q&A (backfilled)
+
+Craft Q&A, no production, no task. Content not captured past the spine line.
 
 ### 2026-08-11 (second pass) — my own finding had been applied before I logged it as open
 
