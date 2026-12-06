@@ -36,14 +36,20 @@
 2. **Load the roster.** Query STUDENTS (open tasks, no subtasks). One student per row. Record each student's task id.
 3. **Dedup.** For each student x assignment node, check GRADED Assignments for an existing join with the same Student (Local) and Points Available. Existing = skip, never recreate.
 4. **Gate.** Total creates = students x (1 parent + parts). 5 or more: show the count and 3 sample names, get a go-ahead before creating.
-5. **Create parents first.** One top-level Join per student, named `{ First } { ASSIGNMENT }`, linked to that student and to the assignment parent task.
-6. **Create parts as subtasks.** For each part, one Join per student created with `parent_task` = that student's parent join. Named `{ First } { PART }`, linked to the same student and to the part's own Points Available task.
+5. **Create parents first.** One top-level Join per student, named per the Naming rule, linked to that student and to the assignment parent task.
+6. **Create parts as subtasks.** For each part, one Join per student created with `parent_task` = that student's parent join, linked to the same student and to the part's own Points Available task.
 7. **Single-join assignments** skip step 6.
 8. **Verify.** Count top-level and subtask joins created since the run started; report students x nodes expected vs actual.
 
-### Naming
+### Naming (LOCKED 2026-12-06)
 
-`{ First } { ASSIGNMENT }`, spaces inside the braces, assignment name copied exactly from the Points Available task. First name: reuse the prefix already on that student's existing joins (Josh, Benjamin, Emily); if none, first word of the roster name. Known drift: older joins carry mixed case (`Midterm`) and `Ben` vs `Benjamin`. Normalization of those is a separate pass, not part of this hook.
+Exact form: `{ First } { ASSIGNMENT NAME }`. One space inside each brace, one space between the braces.
+
+- **Assignment name:** copied character for character from the linked Points Available task. Never retype, recase, or shorten. If the source name has a typo, fix the source first (it is the one place a rename is allowed), then copy.
+- **First name:** the roster entry's legal first name, from the STUDENTS task `{123}{F26}@{First Last}`. No nicknames, no short forms (Benjamin, not Ben; Zhiyi, not Charlie). Exception: where the roster itself stores a preferred first name, use that.
+- **Parts:** the part's own Points Available name, not prefixed with the parent.
+
+Result for the Fall 26 grid: all 165 joins follow this rule. Normalized 2026-12-06: 110 older joins renamed, 4 source names fixed (`ATTENDNACE` to `ATTENDANCE`, `INIATIVE` to `INITIATIVE` x2, `P1 Load-In` to `P1 LOAD-IN`).
 
 ### Tool gotchas
 
@@ -51,6 +57,7 @@
 - Parent join must exist before its subtask joins. Take the parent URL from the create result.
 - To nest an existing flat join, `update_task` with `parent_task` set to the parent join.
 - Queries on GRADED Assignments and POINTS AVAILABLE hide closed tasks and subtasks by default. Always pass `is_subtask IN (true,false) AND is_closed IN (true,false)` or the audit undercounts.
+- Bulk rename through `UPDATE tasks SET name = REPLACE(...)` caps at 150 distinct patches per statement; scope with `created_at` or id batches. Name search can lag the index right after a rename; verify by id.
 
 ---
 
@@ -65,10 +72,11 @@ Read-only. Never creates or edits unless Michael says to fill gaps.
    - **Duplicate:** more than one join for the same pair.
    - **Orphan:** join whose student is not on the roster, or whose assignment no longer exists.
    - **Unnested:** a part join that is top-level, or a parent join with fewer part joins than the assignment has parts.
+   - **Misnamed:** join whose name differs from the Naming rule built from its linked student and assignment. Report with the expected name.
    - **Closed:** report separately; closed is not missing.
 4. **Fast check.** Per-assignment count equals roster size and per-student count equals node count. Uniform counts do not prove clean (a duplicate can mask a gap), so run the pair-level diff when counts are uniform but anything looks off.
-5. **Report** in stacked lines: Expected, Found, Missing (links), Duplicates (links), Orphans (links), Unnested (links). All zero = say so in one line.
-6. **Fix.** Offer to fill Missing through the normal create path (steps 5 to 6, gate applies). Duplicates and orphans are listed only; the user decides.
+5. **Report** in stacked lines: Expected, Found, Missing (links), Duplicates (links), Orphans (links), Unnested (links), Misnamed (links). All zero = say so in one line.
+6. **Fix.** Offer to fill Missing through the normal create path (steps 5 to 6, gate applies) and to rename Misnamed. Duplicates and orphans are listed only; the user decides.
 
 The saved view `AUDIT: joins per assignment` is the eyeball version of step 4. It cannot show a missing pair, only a short group.
 
@@ -79,7 +87,7 @@ The saved view `AUDIT: joins per assignment` is the eyeball version of step 4. I
 - Roster comes from the STUDENTS list only.
 - Never overwrite or delete an existing join. Skip and report.
 - Points Earned stays blank. This hook never grades.
-- Do not edit the assignment tasks in POINTS AVAILABLE.
+- Do not edit the assignment tasks in POINTS AVAILABLE, except to fix a typo in a name before joins copy it.
 - New students mid-term: re-run; dedup makes it safe.
 - Audit mode is read-only until the user asks for the fill.
 
@@ -95,5 +103,6 @@ The saved view `AUDIT: joins per assignment` is the eyeball version of step 4. I
 
 ## Changelog
 
+- **v3 (2026-12-06)** Naming rule locked and applied. 110 older joins normalized (Ben to Benjamin, Charlie to Zhiyi, stray formats, casing), 4 Points Available typos fixed. Audit gains a Misnamed check.
 - **v2 (2026-12-06)** Added Audit mode and the `AUDIT: joins per assignment` view. First run: 11 students x 15 nodes = 165 expected, 165 found, 0 missing.
 - **v1 (2026-12-06)** Established by Tutor Tate with Michael. Nested pattern proven on FINAL PROJECT: 11 students, 11 parent joins, 44 subtask joins.
