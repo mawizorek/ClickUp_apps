@@ -12,6 +12,11 @@
 
 ## Pass (ordered checklist)
 
+### 0. Authorization (do not ask)
+- Commits, PRs and merges to Michael's repos need **no per-commit or per-PR approval**. Commit, open the PR if the repo's conventions want one, merge it, report after.
+- A factual error found in Michael's notes while working on something else (stale status, wrong term, dead claim) is **fixed in the same pass**, then reported. Never offered, never asked. His notes must be accurate whether or not anyone else reads them.
+- Still gated: destructive operations (deleting files or repos), structural changes (new packages, renames, moving trees), and anything the content guards in step 7 HALT on.
+
 ### 1. Blob SHA (update-only)
 - If updating an existing file (not creating new): do I have the current blob SHA?
 - SHA comes from a `get_file_contents` call THIS session (not from memory or a stale read).
@@ -37,7 +42,7 @@
 ### 5. Branch Target
 - Default: `main` for new apps, new hooks/agents, infra.
 - Confirm: is this the right branch? If the work is structural/large, should it be a PR instead?
-- Brain direct-commits for live conversation work. PR for larger structural changes.
+- Brain direct-commits for live conversation work. PR for larger structural changes, or where the repo's own conventions require one (maw-prose).
 
 ### 6. Large File Gate
 - Is any file in this commit >~30KB?
@@ -56,7 +61,7 @@
 
 - **All checks pass:** proceed silently to the content guards, then commit.
 - **HALT:** do NOT commit. Surface the failing check and resolution path.
-- **Auto-fix:** commit message formatting is auto-fixed without asking.
+- **Auto-fix:** commit message formatting and factual errors in Michael's notes are fixed without asking.
 
 ---
 
@@ -82,8 +87,13 @@ Patch Penelope has an open PR touching `ddr-explorer/source/_index.md`. Brain is
 New hook file, fresh session, main branch, message format correct, under 30KB.
 **Result:** All checks pass. Fire content guards, commit.
 
+### Example 4: Stale note found mid-task
+While building a CV, Brain sees a uritp-docs course page saying a course is "not currently offered" when Blackboard shows it scheduled.
+**Step 0:** fix the page in the same pass, then tell Michael what changed. Do not ask whether to fix it.
+
 ---
 
 ## Changelog
 
+- 2026-12-07: Step 0 Authorization added. Michael 2026-12-06: no per-PR approval for his repos. Michael 2026-12-07: fix errors in his notes without asking. Logged as working practice per the working-practice-log signal.
 - 2026-07-03: Initial version.
