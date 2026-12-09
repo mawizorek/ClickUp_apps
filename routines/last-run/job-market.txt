@@ -1,26 +1,15 @@
-2026-11-14 15:57 ET  full  COMPLETE
-pass anchor: 2026-11-14 10:56
-mode: FULL MARKET (fresh pass ordered by Michael 11-14 10:56; the 2026-11-10 07:15 pass was abandoned, never stamped)
-lanes: 9 of 9 posted + committed
-live: 440 | new 108 | gone 46
-  PM 41 (+11 -2) | TD 57 (+3 -9) | SM 67 (+18 -8) | ME 51 (+7 -0) | OPS 40 (+10 -9) | AUD 76 (+19 -5) | DFT 32 (+10 -4) | ADM 44 (+24 -1) | PRD 32 (+6 -8)
-sessions: 2 (2026-11-14 10:56-11:45, 14:28-15:57)
-summary: PASS COMPLETE root comment on the standing Job Market task (https://app.clickup.com/t/86ajtgbt3?comment=1400600000209351), SOURCES threaded under it (https://app.clickup.com/t/86ajtgbt3?comment=1400600000209351&threadedComment=1400600000209352)
+2026-12-08 23:20 ET  full  COMPLETE
+pass anchor: 2026-12-08 13:09
+mode: FULL MARKET (fresh pass; two scout rounds, round 2 deeper per Michael)
+lanes: 9 of 9 written to Job Census + Last Pass stamped
+new 193 | gone/expired 3 | dropped stale 1
+  PM +14 | TD +20 | SM +35 | ME +30 | OPS +14 | AUD +19 | DFT +39 | ADM +30 | PRD +11 (lane links; multi-lane seats count in each)
+summary: PASS COMPLETE root comment on the standing Job Market task (https://app.clickup.com/t/36074068/86ajtgbt3?comment=1400600000339143); roll-up https://app.clickup.com/t/36074068/86ajuhw1d?comment=1400600000339144
 result: COMPLETE, with named deviations:
-  creative-admin sweep read its baseline before searching (search-first breach); re-sweep ADM search-first next pass.
-  close-out cross-lane fixes re-committed: Convene gone (Playbill 404, OPS homes URL; PM dup dropped),
-  DVAA gone (NYFA expired, PM), 4Wall Show Staff dup dropped from ME (DFT homes URL). ALSO replies for PM/TD/SM/ME edited to full pointer sets.
-highlight: best home-radius haul yet: RPO x3 + Geva Donor Engagement Officer (ADM), Hochstein + RIT x2 (OPS), REV Theatre TD $63k (TD).
-  Spotlight: Hippodrome Technical PM ($65-75k, newest), AEG Sr Director Global Touring (top pay), TheaterWorks Hartford PM (best fit, closes 11-30).
-resolved this pass: Pittsburgh CLO/PPT President & EP not on employer openings page (no row); USITT June 2025 TD carries settled in TD NOTABLE.
+  per-lane header/threaded blocks condensed into the PASS COMPLETE comment this pass
+  Job Sources Last Swept / Last Yield not updated
 owed:
-  - ruling: permanent AI/SME platform exclusion (still flagged, not filtered; omitted from ACCESSIBLE per the 11-07 call)
-  - ruling: UK work-rights gate for PRD/ADM
-  - ruling: engagement-start as a gone/admit signal (TD Chicago Shakes ATD x3 marked gone on it; ADM Gateway CM and PRD Boomerang AP not admitted on it)
-  - ruling: is a 404 on the posting's own URL a gone signal (Convene closed on it; OPS sweep had called it board-only)
-  - TD: review Chicago Shakes ATD x3 (DFT sweep found the OSJ posting still up); add Austin Technical Lead (late handoff from OPS)
-  - index-URL rows need detail links: SM UMiami, ME Shenandoah + Upstaging, ADM Steppenwolf CM, PRD FST AD
-  - re-capture remote/hybrid body quotes: Waveguide AV Design Associate, MSM TD, QSC x2 (TD), Fourvenues (PM)
-  - OSJ department paging still structurally partial
-  - Decision Log entry for the focus-override retirement
-  - Template 7 LCTJ host fix (template says chicagoplays.com/jobs; rows live on jobs.leagueofchicagotheatres.org)
+  - build session: Job Sources rows for employer-direct routes (cruise, theme parks, scenic/exhibit ATSs, higher-ed ATS, Arts Jobs UK, ArtsHub, Theatre Puget Sound, Chronicle, EDJOIN, SchoolJobs)
+  - build session: clear creation-date Last Verified on pre-12-08 rows (Rule 7 conflict)
+  - schema: Salary unit companion field (weekly/hourly pay currently description-only)
+  - URL recovery: Texas Ballet DoP, Hale ASM, Washington Chorus, Tuacahn Resident SM, Figure 53 QLab Support, Peterborough Players APM, CATF PM/TD, WVU Scene Shop Manager, Amazon Event Producer, GES remote Detailer
