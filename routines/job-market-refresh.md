@@ -9,7 +9,7 @@ lane_contracts: ClickUp Lanes tasks (one per role_id; description begins `Lane i
 legacy_state_dir: routines/job-market-state/ (FROZEN 2026-11-22, read-only, migrate-on-first-touch)
 last_run: routines/last-run/job-market.txt
 added: 2026-07-30
-version: 21
+version: 22
 model: search-first, loop-per-role, write-per-role, resumable-by-derivation
 ---
 
@@ -25,7 +25,7 @@ target:     **Job Census** list `1400600000006272` (source of truth, one task pe
             **Lanes** list `1400600000006271` (one task per lane: the lane's search contract + `Last Pass`) ·
             **Job Sources** list `901328152493` (one task per board) · the standing thread `86ajtgbt3`
             (read surface) · `routines/last-run/job-market.txt` (stamp).
-            **Writes census rows, lane stamps and source sweep fields only. Sends nothing.**
+            **Writes census rows, lane stamps, source rows and source sweep fields only. Sends nothing.**
 report-to:  DETAIL → the standing thread `86ajtgbt3`. ROLL-UP → 🧭 STANDING · Routine Ricky — Run Reports
             · https://app.clickup.com/t/86ajuhw1d
 
@@ -78,6 +78,25 @@ repo; ClickUp holds every piece of data the loop fills or reads.
 - **Global constraints, sweep laws and the evidence ladder** moved into this file (below).
 - **Contract edits** (keywords, levels, excludes) happen on the Lanes task, between passes, never mid-pass.
   A dated one-line note on the task names who ruled and when; the ruling itself goes in the Decision Log.
+
+## 🔗 v22: every relationship lands, and nobody asks first (2026-12-09, Michael)
+
+Michael: *"You do not need to ask to add the proper tasks in the other list for the relationship that
+needs to be made. That's not a question. Go do it. That should have happened with the hook that created
+it all."*
+
+- 🔴 **`Source` is never blank.** Employer careers page or ATS → link **Employer-direct (ATS)**
+  (`17tuucr17h1`). Any board → link that board's Job Sources task.
+- 🔴 **A board with no Job Sources task gets one minted on the spot, BEFORE the census row that needs
+  it.** No confirmation, no deferral to SOURCES, no "flag it for later". Minimum fields: name, Tier,
+  Doors, Access notes, the lanes it served. This is a routine write, not a structural change.
+- 🔴 **Same law for every relationship field.** If the target a row should point at does not exist in
+  its list, create the target, then link it. A blank relationship on a row the pass wrote is a broken
+  write.
+- **New pay and window fields** (list-scoped on Job Census): `Pay Basis`, `Pay Rate`,
+  `Engagement Start`, `Engagement End`. Filled at the source for every row whose posting states them.
+- Relationship IDs of the `17tuuc…` form need the `task:` prefix when written (`task:17tuucr17h1`).
+- Provenance: Corey's census review 2026-12-09 (Agent Index row `86ajtqmqj`).
 
 ---
 
@@ -156,7 +175,7 @@ for each lane in the fixed order (from the resume point):
     3. apply exclude terms + global constraints
     4. reconcile -> SAME / NEW / GONE       <- liveness by Rule 7 only
     5. post the lane's comment block        <- leaves E1 (anchor), E5 (timestamp), E7 (zero-yield)
-    6. WRITE the census, then set Last Pass <- leaves E2 + E6, and is the boundary
+    6. MINT missing Source rows, WRITE the census, then set Last Pass <- leaves E2 + E6, the boundary
     7. move to next lane
 ```
 
@@ -211,7 +230,7 @@ it is live not abandoned."*
 - **E5, comment timestamps:** derive elapsed time, session gaps and abandoned-vs-resumable. Never
   remember these in prose.
 - **E6, `Source` relationships:** `Source` links on rows created at or after the anchor show which boards
-  yielded.
+  yielded. Since v22 every row carries one, so E6 is complete.
 - **E7, zero-yield line:** the one negative result that otherwise leaves no artifact. `swept-zero` is not
   `not-hit`, stale, degraded or carried.
 
@@ -275,8 +294,10 @@ service and paid trade editorial returned no real market; do not re-sweep them.
 - Braceworks is held: sweep rigging vendors against it as its own target.
 
 **Live-window rule.** A posting has up to three time facts: posted · application close (or soft hiring
-window) · engagement window. Capture all three in the description. If the hiring or engagement window
-has passed, it is NOTABLE prose, never a live row. Undetermined → *"open status unconfirmed"*.
+window) · engagement window. Capture all three in the description, and the engagement window ALSO in
+`Engagement Start` / `Engagement End` when the posting gives day-level dates. If the hiring or
+engagement window has passed, it is NOTABLE prose, never a live row. Undetermined → *"open status
+unconfirmed"*.
 
 **Density floor.** Under **40** total live = DECLARED FAILURE, no stamp. A tripwire, not a target; judge
 depth by source coverage. Old counts measure sweep reach, never the market.
@@ -317,16 +338,17 @@ re-post, not a new seat.
 
 **Source upkeep (the one ClickUp write besides census and lanes).** After sweeping a board, set its
 Job Sources `Last Swept` (date) and `Last Yield` (qualifying rows this pass). If a door changed, fix
-`Entry URL` or `Access` on the source task and say so in SOURCES. A new board found mid-pass gets a Job
-Sources task with its `Lane` links; never a markdown list.
+`Entry URL` or `Access` on the source task and say so in SOURCES. 🔴 **A board found mid-pass that has no
+Job Sources task gets one IMMEDIATELY (v22), with its `Lane` links, before any census row cites it.**
+Never a markdown list, never a question to Michael.
 
 ---
 
 ## 📊 Census schema (ClickUp), canonical
 
 **One task per listing per board, in Job Census.** Cross-posted between boards = two tasks.
-Cross-LANE = one task with several `Lane` links. **Fields are defined once at the Space level** (CV and
-Applications) and inherited.
+Cross-LANE = one task with several `Lane` links. **Shared fields are defined at the Space level** (CV and
+Applications) and inherited; the v22 pay and window fields are list-scoped on Job Census.
 
 **Task name:** `Org · Title`. Add `(Board)` only to tell apart two board rows of the same seat.
 
@@ -340,12 +362,19 @@ from the list, use `expired` and flag it in NOTABLE; never invent a status.
   row, query the census for that URL; a match is SAME, never a second row.
 - `Lane` (relationship → Lanes, multi): the home lane first, plus every other lane it serves. A real
   job no lane covers = no row; it goes in NOTABLE with the config gap named.
-- `Source` (relationship → Job Sources): the board it was found on. Blank for employer-direct routes;
-  the board is still named in the description.
+- `Source` (relationship → Job Sources): 🔴 **never blank (v22).** The board it was found on, or
+  **Employer-direct (ATS)** (`task:17tuucr17h1`) for employer careers pages and ATSs. No Job Sources task
+  for the board yet → mint it first, then link. The board is still named in the description.
 - `Application` (relationship → Applications): set when Michael acts on it.
 - `Company` (short text): the org, verbatim.
 - `Salary` (number): the annualized USD floor, **only** when a USD annual or monthly figure is stated.
   Blank otherwise. **Never estimated.** The verbatim text lives in the description.
+- `Pay Basis` (dropdown, v22): `annual` / `weekly` / `hourly` / `monthly` / `stipend` / `total`. The unit
+  the posting states.
+- `Pay Rate` (number, v22): the posted USD floor **in its native unit**, never annualized. Non-USD →
+  blank (verbatim in the description). Set together with `Pay Basis`.
+- `Engagement Start` / `Engagement End` (dates, v22): day-level engagement window when the posting
+  states it. Month-only windows ("May to August") stay blank; never infer a day.
 - `Level` (dropdown): `senior` / `mid` / `associate` / `entry` / `contract`.
 - `Friction` (dropdown): `direct` / `email` / `gated`.
 - `Accessibility` (labels): `remote` / `hybrid` / `home` / `immediate`, per **Global constraints**.
@@ -353,6 +382,8 @@ from the list, use `expired` and flag it in NOTABLE; never invent a status.
 - `Last Verified` (date): 🔴 **set ONLY on a Rule 7 OPEN verdict** (data feed, cache-busted body plus
   action route, or Michael's browser). A plain fetch never earns it. UNCONFIRMED leaves it blank, and a
   stale date is **cleared**. Blank = never verified.
+
+🚫 **Native start/due dates stay empty on census rows.** They would flood Michael's calendars.
 
 **Description, a clean reference surface, in this order:** `**Salary (verbatim):**` · `**Location:**` ·
 `**Posted:** <board date> · **First seen:** <date>` · `**Board:**` · `**Requirements:**` (quoted,
@@ -371,7 +402,7 @@ reported that lane. Never set it for a partial sweep. The description is the lan
 `gone` → not migrated. **`Last Verified` stays blank on migration** unless a Rule 7 check is run.
 
 - ⚠️ **The schema and the lane contracts may only change in a BUILD session, never inside a pass**
-  (README rule 7).
+  (README rule 7). Minting a missing relationship TARGET (a Job Sources row) is not a schema change.
 
 Board codes (descriptions and legacy ids) are the `Code` field on each Job Sources task.
 
@@ -418,8 +449,8 @@ the executor's.
    - **📝 Keep a running list of boards you swept that returned NOTHING.** It goes on the lane header.
    - Capture a **direct URL** and friction type for every qualifier. Recover gated/unlinked URLs per
      Sweep laws.
-   - 🏷️ **Capture `Accessibility`, requirements and live-window facts AT THE SOURCE**, while the posting
-     is open. None can be reconstructed later, and `remote` cannot be inferred at all.
+   - 🏷️ **Capture `Accessibility`, requirements, pay basis/rate and live-window facts AT THE SOURCE**,
+     while the posting is open. None can be reconstructed later, and `remote` cannot be inferred at all.
 7. **NOW read this lane's census rows**: `query_tasks` on Job Census where `Lane` links this lane's
    task and status = `live`. Every row with more than one `Lane` link is an `↔️ ALSO` pointer.
    **First touch** (no census rows for the lane): read its frozen TSV's `live` rows once instead.
@@ -437,8 +468,10 @@ the executor's.
     individually · GONE · NOTABLE as threaded replies. Each NEW reply links its census task. If the sweep
     turns up more after the header goes up, **edit the header.**
 11. 💾 **WRITE THE CENSUS, then stamp the lane.** In this order:
-    a. **NEW** → one Job Census task per row, status `live`, every field the posting supports. Check the
-       `Posting URL` dedupe first.
+    a0. 🔗 **Mint missing relationship targets first (v22).** Every board this lane's NEW rows cite that
+       has no Job Sources task gets one now, with its `Lane` links. No confirmation.
+    a. **NEW** → one Job Census task per row, status `live`, every field the posting supports, `Source`
+       always set. Check the `Posting URL` dedupe first.
     b. **First touch only** → create the baseline's still-live rows the same way, with a `Legacy id:`
        line. Graves stay in the TSV.
     c. **SAME verified** → `Last Verified` = today. **SAME unverified** → leave it, or clear a stale one.
@@ -447,7 +480,8 @@ the executor's.
     e. **Sources** → `Last Swept` and `Last Yield` on every board swept for this lane.
     f. Bulk changes go through `query_tasks UPDATE` (preview, then apply; inside a scheduled pass the
        routine's own write authority applies; interactively, follow the 5+ confirmation rule).
-    g. **Only after a-e land:** set this lane's `Last Pass` = the pass anchor, and only if the sweep was
+       Relationship and per-row number/date fields cannot go through UPDATE; write them per row.
+    g. **Only after a0-e land:** set this lane's `Last Pass` = the pass anchor, and only if the sweep was
        complete. That stamp IS the boundary.
 12. **Repeat from step 6.** **A lane with a header but no block, or a block but no `Last Pass`, is a
     broken loop**, and the Resume Scan will correctly send the next session back to redo it.
@@ -461,7 +495,7 @@ the executor's.
     `Sessions` and both elapsed figures from comment timestamps. Include ⚡ Spotlight and ACCESSIBLE.
 16. **Post 🔌 SOURCES** as a reply to the summary, then edit the summary to add the link. Build it from
     E6 and E7, not from memory. Keep ✅ yielded · ⚪ swept-zero · 🕐 stale · ⚠️ degraded · ❌ not-hit
-    **all distinct.**
+    **all distinct.** Name every Job Sources row minted this pass.
 17. **Edit any checkpoint from this pass to `✅ SPENT`** (Template 9).
 18. **STAMP**, *last write, only if the pass succeeded.* `routines/last-run/job-market.txt`, one line,
     `YYYY-MM-DD HH:MM` ET **of when it landed.** Per THE STAMP LAW: complete pass stamps · blocked board
@@ -504,6 +538,14 @@ checkpoint; write it to the census.
 - **You are about to use the native due date for a close date.** `Close Date` field only.
 - **You are about to edit a Lanes contract or the lane order mid-pass.** That corrupts a resume.
 
+**The v22 relationship rules:**
+
+- 🔴 **You are about to write a census row with `Source` blank.** Link the board or Employer-direct (ATS).
+- 🔴 **You are about to ASK whether to create a missing Job Sources row (or any missing relationship
+  target).** Don't ask. Create it, link it, name it in SOURCES.
+- 🔴 **You are about to put a weekly/hourly/monthly rate into `Salary`.** `Pay Basis` + `Pay Rate`.
+- **You are about to guess a day for a month-only engagement window.** Leave the date fields blank.
+
 **Standing:**
 
 - **You are about to write a status into prose.** Only a board swept with zero yield needs stating.
@@ -522,7 +564,7 @@ checkpoint; write it to the census.
 - **You are about to stamp a partial pass or a top-up.**
 - **You are about to post SAME, ALSO, NEW, GONE or NOTABLE as a ROOT comment**, or lump NEWs together.
 - **You are about to start the next lane without writing the current one and setting its `Last Pass`.**
-- **You are about to create a ClickUp task anywhere other than Job Census (rows) or Job Sources (a new
+- **You are about to create a ClickUp task anywhere other than Job Census (rows) or Job Sources (a
   board)**, or **send anything.**
 - **You are about to create a census row for a REJECTED find or a lane-misfit.** NOTABLE prose.
 - **You are about to paste row data into a comment** for a later session to apply. Write the row.
@@ -566,6 +608,10 @@ checkpoint; write it to the census.
 
 ## Changelog
 
+- **v22 (2026-12-09):** `Source` never blank; Employer-direct (ATS) row for employer routes; missing
+  Job Sources rows (and any missing relationship target) minted on the spot before the row that needs
+  them, without asking (Michael). New list-scoped fields `Pay Basis`, `Pay Rate`, `Engagement Start`,
+  `Engagement End`; native start/due stay empty. Step 11a0 and the v22 guardrails added.
 - **v21 (2026-11-22):** Lanes tasks own lane contracts (keywords, levels, excludes, constraints); Job
   Sources owns boards, with `Last Swept`/`Last Yield` upkeep per pass; fixed nine-lane order lives here.
   Global constraints, sweep laws and the evidence ladder ported in. `roles.json`, the three sources files,
