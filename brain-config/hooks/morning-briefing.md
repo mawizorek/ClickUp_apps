@@ -1,14 +1,14 @@
 ---
 id: morning-briefing
 kind: hook
-version: 1.4
+version: 1.5
 status: LIVE (phase 1 — manual fire, no scheduler exists)
 steward: Mainstage Milo (URITP is his organization; the brief is his house report)
 execution: ownerless — any agent in a session may run it (Doc-Rot-Sweep precedent)
 born: 2026-09-02
 repo: mawizorek/ClickUp_apps@main (brain-config, PUBLIC)
 sidecar: brain-config/hooks/morning-briefing.orientation.md — LOAD IT TOO
-pre-pass: brain-config/hooks/report-normalization.md — fires BEFORE the briefing blocks
+pre-pass: brain-config/hooks/report-normalization.md THEN brain-config/hooks/call-normalization.md — both fire BEFORE the briefing blocks
 report-to: 🟢 Agent Activity Board — a run comment, same shape as a Ricky run report
 ---
 
@@ -26,12 +26,15 @@ theatre-of-note). **Running this hook without the sidecar produces a competent q
 result instead of an assistant getting oriented.** Split as a sidecar, not folded in,
 because this file was 20,858 B and the ~22KB editability ceiling is real.
 
-🔴 **LOAD THE PRE-PASS: `report-normalization.md`.** Before the briefing blocks run,
-this hook scans for unprocessed rehearsal reports, parses the stage manager's emails
-from each production's `| reports |` task, normalizes the report fields, creates
-Production Notes, and links them. The briefing then reports what it processed. **A
-morning briefing that skips the pre-pass will report on reports it could have already
-fixed.** Added v1.4, 2026-09-15.
+🔴 **LOAD THE PRE-PASS: `report-normalization.md` AND `call-normalization.md`.**
+Before the briefing blocks run, this hook processes the two shared intake lists:
+all reports land in one list (Production Reports) and all calls land in one list
+(Production Calls), for every production (Michael, 2026-12-11). Reports first: it
+parses the stage manager's emails, normalizes the report fields, creates Production
+Notes, and links them. Calls second: it normalizes each call intake task to one call
+per event, with a receipt. The briefing then reports what both processed. **A morning
+briefing that skips the pre-pass will report on reports and calls it could have
+already fixed.** Reports added v1.4, 2026-09-15; calls added v1.5, 2026-12-11.
 
 **Invocation:** `/morning` · `/wake` · `/briefing` · "morning briefing" ·
 "wake me up" · "what's the state of the shows."
@@ -64,10 +67,6 @@ to 20-40, filling the batch to 10, dumping every 2-move slide. A brief that hits
 its numbers and buries the one thing that mattered has failed just as hard as a
 brief made of paragraphs. **The job is an assistant exercising judgement, not a
 report generator satisfying a spec.**
-
-🔥 **GENERALIZES:** a range from Michael is scope-setting, never a checklist. This
-applies to every hook, every runbook and every report surface in this repo, not
-just this one.
 
 ### 🔴 v1.2 — AND HERE IS WHAT "RELEVANT" MEANS, BECAUSE THE FIRST RUN GOT IT WRONG
 
@@ -231,7 +230,7 @@ workspace. Every condition below is a named failure that already happened here.
 
 ---
 
-## 🔴 STALE KEYS ON DISTANCE-TO-MILESTONE, NEVER ON THE CLOCK
+## STALE KEYS ON DISTANCE-TO-MILESTONE, NEVER ON THE CLOCK
 
 The single most important judgement in the file, and the one a generic briefing
 tool gets wrong every time.
@@ -339,10 +338,13 @@ write never blocks the report.
 1. **The drill-batch comments** (above). Explicitly authorized by Michael.
 2. **Reopening / re-stamping**: flipping a plainly-stale status, ticking a
    checklist item, parking a pickup line.
-3. **Report normalization** (`report-normalization.md`). Updating report custom
-   fields, creating Production Notes tasks, setting the REPORT relationship.
-   Authorized 2026-09-15 by Michael. 🚫 Never marks Notes Done (that is Michael's
-   confirmation).
+3. **Report and call normalization** (`report-normalization.md`,
+   `call-normalization.md`). Updating report custom fields, creating Production
+   Notes tasks, setting the REPORT relationship, and normalizing call intake tasks
+   (receipt comments, closing as applied or duplicate). Reports authorized
+   2026-09-15 by Michael, calls 2026-11-16. 🚫 Never marks Notes Done (that is
+   Michael's confirmation), and never creates a call for an email with no matching
+   event.
 
 🚫 **NEVER:** send anything (the email send lock stands) · touch
 any external calendar (scheduling is ClickUp tasks with start/due dates, always)
@@ -361,10 +363,13 @@ Header line: date · lookback window ACTUALLY RETURNED · days since last brief 
 **the variance sign per show (sidecar)** · source health. Then these blocks,
 **omitting any that are empty**:
 
--1. **📬 REPORTS PROCESSED** — the report-normalization pre-pass result. How many
-    reports normalized, how many notes created (with links). Flags for unmatched
-    emails or unexpected notes. This is a maintenance receipt, not a finding.
-    **Spec: `report-normalization.md`.**
+-1. **📬 REPORTS + CALLS PROCESSED** — the two pre-pass results. Reports: how many
+    normalized, how many notes created (with links). Calls: outcomes per intake
+    task (NEW, APPLIED, DUPLICATE, STALE, CANCELLATION, UNMATCHED), any dropped
+    people, and any event in the next 48 hours that calls people and has no call.
+    Flags for unmatched emails, unattributable intake tasks and unexpected notes.
+    This is a maintenance receipt, not a finding.
+    **Specs: `report-normalization.md`, `call-normalization.md`.**
 0. **🎭 THE ROOM** — orientation, weather-as-consequence, schedule collisions, at most
    one theatre-of-note item. **Spec lives in the sidecar.** First, and short.
 1. **🎭 TODAY** — what is on the boards, what is called tonight, what is due.
@@ -422,3 +427,8 @@ the sidecar) · **v1.4: the report-normalization pre-pass is part of waking up**
 brief padding to a number; v1.2 stopped it filtering by size; v1.3 stopped it being
 a report at all; v1.4 gave the brief hands before it opens its mouth. All four share
 the same arc — an assistant that acts first, then reports what it found.
+
+**v1.5, 2026-12-11:** the call-normalization pass joins the pre-pass, run after the
+report pass and before the briefing blocks. Michael ruled the same day that all
+reports go to one shared list and all calls to one list, so the brief no longer
+checks per-show intake surfaces; it reads the two shared lists.
