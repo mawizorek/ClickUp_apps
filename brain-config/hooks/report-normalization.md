@@ -1,13 +1,13 @@
 ---
 id: report-normalization
 kind: hook
-version: 2.1
+version: 2.2
 status: LIVE (fires as part of morning briefing, and on direct invocation on a report task)
 steward: Mainstage Milo
 schema owner: FMP Fiona (EVENT_REPORTS and its family are hers; this file may not rename a field)
 execution: morning briefing pre-pass (fires BEFORE the briefing blocks)
 born: 2026-09-15
-revised: 2026-12-11 (one shared list; per-show intake surfaces retired from the procedure)
+revised: 2026-12-11 (v2.1 one shared list; v2.2 the email task IS the report)
 repo: mawizorek/ClickUp_apps@main (brain-config, PUBLIC)
 trigger: /morning (via morning-briefing.md) OR direct invocation on a report task
 companion: hooks/call-normalization.md (the call half) - hooks/reports-intake.next-build-spec.md (the ruling record) - hooks/report-normalization.naming.md (source filename standard)
@@ -15,7 +15,18 @@ companion: hooks/call-normalization.md (the call half) - hooks/reports-intake.ne
 
 # Report Normalization -- rehearsal report intake
 
-Parses forwarded stage manager emails into structured Production Report tasks and their associated Production Notes, then links them. This is the routine that turns the nightly SM email into actionable, department-tagged, linked work.
+Turns each forwarded stage manager email, which lands as its own task in the shared Production Reports list, into the canonical Production Report for that event: normalized fields, department notes, links. This is the routine that turns the nightly SM email into actionable, department-tagged, linked work.
+
+## 🔴 v2.2 -- THE EMAIL TASK IS THE REPORT. ONE TASK PER REPORT. (Michael 2026-12-11)
+
+Michael, 2026-12-11: *"email tasks clearly become the canonical report task. why double it???"*
+
+- **The intake task IS the Production Report.** Normalization happens ON it: rename, task type, event link, fields, clean record, notes. **No second report task is ever minted beside it.**
+- **Rename pattern:** `{<Production>}{Rehearsal Report}{YYYY-MM-DD h:mmAM}` -- the pattern the closed Big Love instances already use. Date and time are the EVENT's start, never the email's or ClickUp's timestamp.
+- **Task type:** `Report` (the intake arrives as `form_response`). If the type cannot be set by the tools in hand, say so and leave it; never mint a replacement task to get the right type.
+- **The evidence rule survives inside the task.** The raw email text stays verbatim as the Original Statement section of the description and is never edited; the clean record is written beside it as CUT & TRIMMED. Renaming and filling fields on the task is not editing the evidence.
+- **There was never a ClickBot.** v2.1 and earlier said "ClickBot creates skeleton tasks in the Production Reports list." Verified 2026-12-11: nothing in the list is ClickBot-made. The only non-email report tasks are eight Big Love instances (2026-09-19 to 2026-10-08, all Closed, created under Michael's account), the minted-instance model this version retires. They stay as history; they are never re-opened, merged or re-pointed.
+- **Corrected and resent emails:** the FIRST intake task for an event is the canonical report. A later email for the same report key (below) is APPLIED onto the canonical one with the diff on a comment receipt; the later intake task is linked to the canonical and Closed as superseded. Same rule the call hook uses.
 
 ## 🔴 v2 -- THE TARGET IS THE FMP SCHEMA (J28, and Michael 2026-11-16)
 
@@ -41,30 +52,30 @@ Read `apps/production-mawster/data-standards.md` in `mawizorek/maw-prose` before
 
 ### Report identity, same rule as calls (J30)
 
-Report key = `Production` (exact show, J26) + event + report type. A resent identical report is a DUPLICATE. A corrected report is APPLIED onto the existing record with the diff on the receipt. Notes already created from the earlier send are re-checked, never re-created.
+Report key = `Production` (exact show, J26) + event + report type. A resent identical report is a DUPLICATE. A corrected report is APPLIED onto the canonical (first) report task with the diff on the receipt. Notes already created from the earlier send are re-checked, never re-created.
 
 ## 🔴 ONE SHARED LIST -- every report from every production lands in Production Reports (v2.1, Michael 2026-12-11)
 
 Michael, 2026-12-11: *"all reports go to one shared CU list and all calls go to one CU list."*
 
-- **Reports:** every production's report email lands in the Production Reports Email-to-List (`901328331141`), one email = one task (task type `form_response`, status Open, as observed 2026-12-11). **Calls** do the same in Production Calls (`1400600000005546`); see `hooks/call-normalization.md`.
+- **Reports:** every production's report email lands in the Production Reports Email-to-List (`901328331141`), one email = one task (arrives as task type `form_response`, status Open, as observed 2026-12-11). That task becomes the report (v2.2). **Calls** do the same in Production Calls (`1400600000005546`); see `hooks/call-normalization.md`.
 - **There is no per-show intake surface to sweep, create or flag.** The per-show `| reports |` sections below are history and backfill source only: existing comments stay as evidence. Where this file and `hooks/reports-intake.next-build-spec.md` disagree on the intake surface, the spec wins.
-- **Production is read from the email and the event, never from where it landed.** Subject codes ([OA], [TIME-D], [FitS], [TOE], SFNW, IBEY...) are the stage manager's hints, not identity. An email whose production or event cannot be resolved is UNMATCHED: flagged, never imported.
+- **Production is read from the email and the event, never from where it landed.** Subject codes ([OA], [TIME-D], [FitS], [TOE], SFNW, IBEY...) are the stage manager's hints, not identity. An email whose production or event cannot be resolved is UNMATCHED: flagged, left Open and un-renamed, never normalized.
 - **Send time = the INNERMOST forwarded header.** Forwards chain (SM to Michael to the intake address) and each hop carries its own `Date:` line. The innermost is the SM's own send. Never ClickUp's created time, and never the outer forward.
 
 ## Why this exists
 
-The stage manager emails a rehearsal report every night. Before J29 that email landed as a comment on the production's `| reports |` task (the CANONICAL source for everything captured before J29). Since J29 it lands as its own task in the shared Production Reports list. A separate system (ClickBot) creates skeleton tasks in the Production Reports list. This hook bridges the two: it reads the email, fills the skeleton, and creates the department notes.
+The stage manager emails a rehearsal report every night. Before J29 that email landed as a comment on the production's `| reports |` task. Since J29 it lands as its own task in the shared Production Reports list, and since v2.2 that task is the report. This hook does the normalization on it: reads the email, fills the fields, creates the department notes, links everything.
 
-Without it, every report sits with placeholder text in its fields and zero notes linked. Michael was doing this by hand.
+Without it, every report sits as a raw email with empty fields and zero notes linked. Michael was doing this by hand.
 
 ---
 
 ## THE CANONICAL SOURCE (pre-J29 captures)
 
-**Applies to pre-J29 captures only.** For anything new, the intake task in the shared Production Reports list IS the forward.
+**Applies to pre-J29 captures only.** For anything new, the intake task in the shared Production Reports list IS both the forward and the report.
 
-**The `| reports |` task in the production's Paperwork list is the single source of truth for every forward captured before the Email-to-List switch.** Every forwarded email lives as a comment on this task. The Production Reports list tasks are the ClickUp-structured version, NOT the source.
+**The `| reports |` task in the production's Paperwork list is the single source of truth for every forward captured before the Email-to-List switch.** Every forwarded email lives as a comment on this task.
 
 **Finding the reports task:** each production folder (e.g. `Big Love (F26)`) has a Breakdowns subfolder containing a Paperwork list. The `| reports |` task lives there. Pattern: `[SHOW] | reports |`.
 
@@ -72,25 +83,20 @@ DO NOT derive report content from timestamps, task creation dates, or assumption
 
 ---
 
-## 🔴 THE NIGHTLY SWEEP -- EVERY PRODUCTION THAT REHEARSED, NOT JUST BIG LOVE (v1.1)
+## 🔴 THE NIGHTLY SWEEP -- EVERY PRODUCTION THAT REHEARSED, NOT JUST BIG LOVE (v1.1, re-based v2.2)
 
 Michael, 2026-09-17, during a live `/milo` morning wakeup:
 
 > *"any rehearsal from the night before (big love, becoming curious, one acts, etc) end up as actual report instances to be checked off while their forwards live locally in their production lists."*
 
-**THE TWO-SURFACE MODEL, and it is the whole architecture:**
-
-- **The FORWARD is EVIDENCE.** The stage manager's forwarded email stays as it landed, never moves, never gets copied, never gets edited. ⚠️ Pre-J29 that was a comment on the production's own `| reports |` task. Since J29 and the 2026-12-11 ruling it is the intake task in the shared Production Reports list. The principle (evidence is never edited) is unchanged.
-- **The INSTANCE lives CENTRALLY.** Every rehearsal produces one row in the shared Production Reports list (`901328331141`), tagged to its show via `URITP Productions`, which is the surface Michael checks off.
-
-⭐ **Why both: the forward is EVIDENCE and the instance is WORK and belongs in one queue.** A single central list of instances is how a production manager running five shows sees one night's obligations in one read. Five separate per-show report lists would rebuild the problem this list solved.
+**The 2026-09-17 two-surface model (local forward + central minted instance) is superseded by v2.1 and v2.2.** What survives from it is the point it was making: **one central queue Michael checks off.** That queue is now the shared Production Reports list itself, one task per report, tagged to its show via `URITP Productions`. A production manager running five shows still sees one night's obligations in one read.
 
 ### The sweep, per run
 
 1. **Enumerate live productions from the FOLDERS**, exactly as the briefing's ROLL CALL does -- never from what came up in conversation. A show that rehearsed and was not enumerated is invisible to this hook.
-2. **For each one, ask: did it rehearse last night?** Read the shared Production Reports list for an intake task newer than the last processed instance and attribute it to the production by event match. Pre-J29 history is read from the `| reports |` task only when backfilling. ⚠️ **The email routinely arrives AFTER midnight** -- a Sep 16 report landed at 12:14 AM on Sep 17. **Key on the REHEARSAL date in the email, never on the comment's or task's timestamp.**
-3. **Match, normalize, create notes, link** per the sections below.
-4. **A production with no new intake task is reported as "no report received," NOT as clean.** Say which: no rehearsal called, or a rehearsal that owes a report. The second one is a stage-management follow-up and it is a finding.
+2. **Read the shared Production Reports list for un-normalized intake tasks** (still `form_response` / not renamed to the report pattern) and attribute each to a production and event by event match. Pre-J29 history is read from the `| reports |` task only when backfilling. ⚠️ **The email routinely arrives AFTER midnight** -- a Sep 16 report landed at 12:14 AM on Sep 17. **Key on the REHEARSAL date in the email, never on the task's timestamp.**
+3. **Normalize the intake task into the report, create notes, link** per the sections below.
+4. **For each live production, ask: did it rehearse last night?** A rehearsal with no intake task is reported as "no report received," NOT as clean. Say which: no rehearsal called, or a rehearsal that owes a report. The second one is a stage-management follow-up and it is a finding.
 
 ### 🔴 NO PER-SHOW INTAKE PRECONDITION -- AND WHAT TOOK ITS PLACE
 
@@ -103,50 +109,49 @@ What replaced it is two checks:
 
 ---
 
-## 🔴 THE RECONCILIATION PASS -- CHECK THE TASKS AGAINST THE RECORDS (v1.1)
+## 🔴 THE RECONCILIATION PASS -- CHECK THE TASKS AGAINST THE RECORDS (v1.1, re-based v2.2)
 
 Michael, same turn: *"check rehearsal report TASKS against my rehearsal report records and notes in the newly structured intake of actual notes."*
 
-**Creating what is missing is only half the job.** The other half is proving that what already exists matches its source. Run this over the whole Production Reports list, not just last night's row, and report **five named mismatch classes**:
+**Normalizing what is new is only half the job.** The other half is proving that what already exists matches its source. Run this over the whole Production Reports list, not just last night's task, and report **five named mismatch classes**:
 
-1. **EMAIL WITH NO INSTANCE** -- a forward with no matching report row. This is the create case. It is also the most common one after a busy week.
-2. **INSTANCE WITH NO EMAIL** -- a report row whose date has no forward behind it. 🚫 **Never delete it and never fabricate content for it.** Say so and let Michael rule: usually it is a ClickBot skeleton for a rehearsal whose report never arrived, which is a stage-management finding, not a data-cleanup one.
+1. **UN-NORMALIZED EMAIL** -- an intake task never turned into a report (not renamed, fields empty, no event link). This is the work case, and the most common one after a busy week.
+2. **DUPLICATE REPORT KEY** -- two open report tasks for the same production + event + report type. The first is canonical; the later one is applied, linked and Closed as superseded. If the two disagree in a way the diff cannot settle, flag it and touch neither.
 3. **NOTES CREATED, `Notes Done` UNTICKED** -- the checkoff backlog. This is Michael's confirmation queue and it belongs in the briefing's GATEKEEPER block, grouped and aged. 🚫 **The hook NEVER ticks it** (see Authority).
 4. **`Notes Done` TICKED, ZERO NOTES LINKED** -- ambiguous by construction and it must be disambiguated against the EMAIL, never assumed. "No notes, thanks!" across every section is a legitimately empty report and correctly ticked. A report with real department content and no notes is a miss.
 5. **NOTES EXIST BUT THE RELATIONSHIP IS EMPTY** -- an orphan note. The `REPORT` relationship (`64d44748-2554-4c6e-b111-0249d8817b6c`) is the only thing tying a note to the night that produced it; without it the note is unattributable within a week.
 
-⚠️ **Report the DENOMINATOR.** "Four mismatches" is a verdict on the system; "four of sixteen instances" is a reading. Always the second.
+The retired v1.1 classes "email with no instance" and "instance with no email" cannot occur in v2.2: the email is the instance. The eight closed Big Love minted instances are history and are not reconciled.
 
-⚠️ **A report whose every section says "See production meeting notes" is NOT unprocessed.** It is a report that delegated its content to another surface (Big Love's Sep 14 designer run is the canonical instance). It needs a pointer to that surface, not four empty notes -- and an empty notes list on such a row must never be counted as a miss.
+⚠️ **Report the DENOMINATOR.** "Four mismatches" is a verdict on the system; "four of sixteen reports" is a reading. Always the second.
+
+⚠️ **A report whose every section says "See production meeting notes" is NOT unprocessed.** It is a report that delegated its content to another surface (Big Love's Sep 14 designer run is the canonical instance). It needs a pointer to that surface, not four empty notes -- and an empty notes list on such a report must never be counted as a miss.
 
 ---
 
 ## Scope
 
-**IN:** Every report forward for any production in the URITP PRODUCTIONS space that has:
-1. An intake task (a forwarded report email) in the shared Production Reports list, or a pre-J29 forward on a `| reports |` task
-2. A corresponding Production Reports instance, or enough verified email content to create one
-3. Unprocessed reports (Notes Done != true AND Production Notes IS NULL)
+**IN:** Every intake task in the shared Production Reports list (or pre-J29 forward on a `| reports |` task, backfill only) for any production in the URITP PRODUCTIONS space that is un-normalized, or normalized with Notes Done != true AND Production Notes IS NULL.
 
-**OUT:** Reports already marked Notes Done = true. Reports that already have Production Notes linked. Reports with no matching email (flag as a gap, do not fabricate).
+**OUT:** Reports already marked Notes Done = true. Reports that already have Production Notes linked. The eight closed Big Love minted instances. Emails that cannot be attributed to a production and event (flag, do not fabricate).
 
 ---
 
-## Matching an email to a report
+## Matching an email to its event
 
-Each email contains a date line (e.g. `date: 9/9/26` or in the subject as `[BL] 9/2/26 Rehearsal Report`). Match this to the Production Reports task whose Report Date START falls on the same calendar date.
+Each email contains a date line (e.g. `date: 9/9/26` or in the subject as `[BL] 9/2/26 Rehearsal Report`). Match it to the production's EVENT on the same calendar date; the event supplies the report's start date and time, the rename, and the event link.
 
 When the email lacks an explicit date line, parse it from the PDF filename (e.g. `05. Rehearsal Report 9_2_26 - Sheet1.pdf`).
 
 🔴 **WHEN THE DATE LINE AND THE PDF FILENAME DISAGREE, THE FILENAME AND THE CONTENT WIN, AND THE CONFLICT GETS STATED.** Verified live: the report headed `date: 9/15/26` carried the PDF `16. Rehearsal Report 9_14_26` and described the Monday designer run, which was Sep 14. A stage manager typing a date at 1 AM is the least reliable field in the email. Cross-check against the previous report's `next call` line, which is written while the schedule is in front of her.
 
-If no match: flag it in the briefing output. Do not create orphan notes.
+If no event matches: flag it in the briefing output, leave the task Open and un-renamed. Do not create orphan notes.
 
 ---
 
-## What to normalize on the report task
+## What to normalize on the report task (the intake task itself)
 
-Parse these from the email body and write to the matching Production Reports task's custom fields:
+Rename it, set the task type, link the event, then parse these from the email body into the task's own custom fields:
 
 | Field | Source in email | Custom Field ID | FMP target |
 |---|---|---|---|
@@ -156,9 +161,11 @@ Parse these from the email body and write to the matching Production Reports tas
 | Report Date END | End time from the email header | `22615620-8b96-4da0-90ae-f9bfcea627e7` | `date_End` |
 | attendance fields | Actors, Management, Production lines | respective text fields | `REPORT_ATTENDANCE` rows, person x category |
 
-Also update the task description to replace any placeholder text with the parsed content, matching the template format of completed reports. Keep the raw email as the Original Statement and the clean record as CUT & TRIMMED.
+⚠️ Field IDs were captured against the old minted instances. Before the first v2.2 write, confirm each field is present on the Production Reports list for `form_response` tasks; a field that is missing is reported, never attached by this hook.
 
-⚠️ **`URITP Productions` (`588908e1-6f53-46ca-9bab-8d0a12e145c8`) is what makes a central list survive five shows.** Set it on every instance, every time. Big Love is `81fa53ba-0b8a-4313-b45f-27d95b9b399b`; read the field's live options for the rest rather than guessing. ⚠️ Per J26 it is a **marked workaround**: the umbrella is derived from the top of the `Production` relationship's parent chain, never hand-set, and it does not port to MAWnster (`PRODUCTIONS::fkParentProduction` replaces it).
+Description: keep the raw email verbatim as the **Original Statement** and add the clean record as **CUT & TRIMMED**, matching the template format of completed reports. The Original Statement is never edited.
+
+⚠️ **`URITP Productions` (`588908e1-6f53-46ca-9bab-8d0a12e145c8`) is what makes a central list survive five shows.** Set it on every report, every time. Big Love is `81fa53ba-0b8a-4313-b45f-27d95b9b399b`; read the field's live options for the rest rather than guessing. ⚠️ Per J26 it is a **marked workaround**: the umbrella is derived from the top of the `Production` relationship's parent chain, never hand-set, and it does not port to MAWnster (`PRODUCTIONS::fkParentProduction` replaces it).
 
 ---
 
@@ -182,7 +189,7 @@ The email has department sections. Standard sections:
 | Report Note Content (text) | Verbatim text from the section | `77b2eb32-473e-4763-980c-da0db07df677` |
 | Notes | Condensed one-line version | `63506962-b7ee-4f06-855d-a66c03b4947a` |
 | Production Note (labels) | Relevant department tags | `8bd1a34f-ded0-472a-8185-3b6d5bd3b3ff` |
-| REPORT (relationship) | Link to the Production Reports task | `64d44748-2554-4c6e-b111-0249d8817b6c` |
+| REPORT (relationship) | Link to the report task (the intake task) | `64d44748-2554-4c6e-b111-0249d8817b6c` |
 | Links OUT (tasks) | Downstream work this note spawned | `6ea062af-dbcd-47ea-89fd-ffbacb98ab48` |
 
 ⚠️ **`Links OUT` is the "associated links out" half of the job and it is the half that rots.** It points a note at the purchase request, build task or design task that actually answers it. Leave it empty when nothing downstream exists yet -- but a note asking for a purchasable object with no Links OUT and no matching Purchase Request is a real gap, and it belongs in the reconciliation report.
@@ -254,13 +261,13 @@ The `rename when Notes updated` automation fires on the Notes field and retitles
 
 When firing as part of `/morning` (the report half runs first, then `hooks/call-normalization.md`, then the briefing blocks):
 
-1. **BEFORE the briefing blocks**, sweep EVERY live production for unprocessed reports (see THE NIGHTLY SWEEP).
+1. **BEFORE the briefing blocks**, sweep the shared list and every live production (see THE NIGHTLY SWEEP).
 2. Process them silently (this is a WRITE, authorized same as the drill batch).
-3. In the briefing output, report what was processed: `Processed N reports, created M notes (links).`
-4. Flag any emails that could not be matched to a report task.
+3. In the briefing output, report what was processed: `Normalized N reports, created M notes (links).`
+4. Flag any intake task that could not be attributed to a production and event.
 5. Flag any reports with `No Notes? = true` that unexpectedly have notes in the email (this means the stage manager's "no notes" flag was wrong).
 6. **Report the reconciliation pass's five mismatch classes with a denominator**, and route the `Notes Done` backlog into the GATEKEEPER block rather than this one.
-7. **Name every intake task that could not be attributed to a production and event, and every production that rehearsed with no intake task** (verified against its calendar).
+7. **Name every production that rehearsed with no intake task** (verified against its calendar).
 
 This block appears BEFORE the Gatekeeper block in the briefing output, because it is a maintenance pass, not a finding.
 
@@ -268,12 +275,13 @@ This block appears BEFORE the Gatekeeper block in the briefing output, because i
 
 ## Authority
 
-**Three writes, all narrow:**
-1. Updating custom fields on existing Production Reports tasks (normalization).
-2. Creating Production Notes tasks in the Production Notes list, and creating a missing Production Reports instance from a verified email.
+**Four writes, all narrow:**
+1. Normalizing the intake task into the report: rename to the report pattern, set task type `Report`, link the event, write its custom fields and the CUT & TRIMMED section of its description.
+2. Creating Production Notes tasks in the Production Notes list.
 3. Setting the REPORT relationship on the created notes.
+4. For a duplicate report key only: applying the later email onto the canonical report, linking the later intake task to it, and Closing the later one as superseded.
 
-NEVER: delete a report, change a report's status to Closed, modify a forwarded email or its comment, touch the email content, create an intake task or address, attach a field to a list, define a status, or mark Notes Done (that is Michael's confirmation that the notes are correct).
+NEVER: create a report task (the email is the report), delete a report, Close a canonical report, edit the Original Statement or any forwarded email or comment, create an intake task or address, attach a field to a list, define a status, re-open or re-point the closed Big Love minted instances, or mark Notes Done (that is Michael's confirmation that the notes are correct).
 
 🔴 **`Notes Done` IS THE ONE FIELD THE HOOK MUST NEVER TOUCH, and the reason is structural rather than cautious.** It is the only evidence in the system that a human read the notes. An agent tick makes the field mean "a robot created some tasks," which is exactly what it was invented to distinguish from. A long unticked backlog is therefore a legitimate finding and never a cleanup job.
 
@@ -282,6 +290,7 @@ NEVER: delete a report, change a report's status to Closed, modify a forwarded e
 ## Known limits
 
 - The email text is the working source, not the PDF. If the text is truncated or garbled, flag it rather than guessing. (Calls differ: a flattened call table makes the attachment the source for line structure; see `hooks/call-normalization.md`.)
+- ⚠️ **v2.2 has not been run yet.** The first normalization of an intake task is a first run: confirm the report fields exist on the intake tasks and that the task type can be set, and say so in the receipt.
 - The "rename when Notes updated" automation is a black box. If it does not fire, the note title stays as created. That is fine; do not chase it.
 - Multiple reports from the same calendar date (e.g. a morning and evening session) require matching on time, not just date. Use the timings in the email to disambiguate.
 - **Cannot tell a night with no rehearsal from a rehearsal whose report never arrived** without reading the show's calendar. Read it, or label the finding unverified.
@@ -304,3 +313,5 @@ The `| reports |` task pattern was discovered at `[BL] | reports |` (task `86ak1
 **v2.0, 2026-11-16**, on Michael's instruction that both hooks normalize toward the FMP methods and schema. Adds the FMP target block (tables, conformed field names, report identity), marks the pre-J29 intake surface as history, pairs the file with `hooks/call-normalization.md`, and names `hooks/reports-intake.next-build-spec.md` as the ruling record where the two disagree. The schema itself is Fiona's and is not restated here beyond the mapping.
 
 **v2.1, 2026-12-11**, from a live review of the forwarding structure: Michael ruled that all reports go to one shared list and all calls to one list. The per-show intake surface, the intake-precondition finding and the "name every production with no intake surface" briefing flag are retired in favour of attribution and completeness checks. Adds the innermost-header send-time rule and the subject-codes-are-hints rule.
+
+**v2.2, 2026-12-11**, same session: Michael ruled the email intake task IS the canonical report (*"why double it???"*). Retires the minted-instance model and the two-surface model, removes the fictitious ClickBot skeleton (verified absent from the list), re-bases the sweep and the five reconciliation classes on one task per report, adds the duplicate-key supersede rule and the rename pattern, and rewrites Authority so the hook never creates a report task.
