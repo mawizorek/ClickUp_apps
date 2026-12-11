@@ -1,20 +1,37 @@
 ---
 id: call-normalization
 kind: hook
-version: 1.0
-status: LIVE (direct invocation on a Production Calls intake task, or a sweep of the list)
+version: 1.1
+status: LIVE (direct invocation on a Production Calls intake task, a sweep of the list, or the call half of the /morning pre-pass)
 steward: Mainstage Milo
 schema owner: FMP Fiona (CALLS / CALL_LINES are hers; this file may not rename a field)
-execution: per intake task; sweep on request
+execution: per intake task; sweep on request; sweep as the second half of the morning pre-pass
 born: 2026-11-16
+revised: 2026-12-11 (one shared list, double-forward and flattened-table rules, wired into /morning)
 repo: mawizorek/ClickUp_apps@main (brain-config, PUBLIC)
-trigger: /call-normalize, /normalize-calls, "normalize the calls", "normalize this call", a forwarded call sitting in Production Calls
-companion: hooks/report-normalization.md (the report half) - hooks/reports-intake.next-build-spec.md (the ruling record for identity, outcomes and accuracy checks)
+trigger: /call-normalize, /normalize-calls, "normalize the calls", "normalize this call", a forwarded call sitting in Production Calls, or /morning (via morning-briefing.md)
+companion: hooks/report-normalization.md (the report half) - hooks/morning-briefing.md (fires both before the briefing) - hooks/reports-intake.next-build-spec.md (the ruling record for identity, outcomes and accuracy checks)
 ---
 
 # Call Normalization -- production call intake, normalized toward MAWnster
 
 The call half of SM document intake. A forwarded call email lands as its own task in Production Calls (`1400600000005546`); this hook turns it into one legible call record whose shape is the shape Michael will enter in Production MAWnster, so entering it is transcription rather than interpretation.
+
+## 🔴 ONE SHARED LIST -- every call from every production lands in Production Calls (v1.1, Michael 2026-12-11)
+
+Michael, 2026-12-11: *"all reports go to one shared CU list and all calls go to one CU list."*
+
+- **Calls:** every production's call email lands in Production Calls (`1400600000005546`, folder CALL Instances), one email = one task. Observed 2026-12-11: plain Tasks at status `to do`. **Reports** land in the shared Production Reports list (`901328331141`) as `form_response` tasks at Open; see `hooks/report-normalization.md`.
+- **There is no per-show `| calls |` surface, and none is needed.** Nothing is swept, created or flagged per show. The earlier per-show asymmetry (some shows had call tasks, some had none) is history.
+- **Production is read from the email and the event, never from where it landed.** Subject codes ([OA], [TIME-D], [FitS], [OE], [TOE], SFNW, IBEY...) are the stage manager's hints, not identity. Identity is Production + event (below). A code this file cannot resolve to an exact production is flagged, never guessed.
+
+### Reading the source -- double forwards and flattened tables
+
+- **Send time = the INNERMOST forwarded header.** Forwards chain (SM to Michael to the intake address) and each hop carries its own `Date:` line. The innermost one is the SM's own send; the outer ones are forwards. Never ClickUp's created time.
+- **Relative-day words never decide the date.** A call sent after midnight that says "tomorrow" or "tonight" means the event named in the subject. Key on the event date, as reports do.
+- **The email text flattens the call table.** Columns (time, description, location, actors, management) arrive as one run of lines, and which names belong to which row is lost. **When the text table is flattened, the attached HTML or PDF is the source for line structure.** Read it and compare. If it cannot be read, flag `TABLE FLATTENED` on the receipt and never assign names to rows by position.
+- **Shapes in the list:** single-event calls, daily calls, weekly calls spanning several days, and tech-week schedules. Multi-day and multi-event emails are split into one candidate per event before matching (see Identity).
+- **A forward that summons nobody** (no time and no target lines) is flagged `NOT A CALL`, never imported.
 
 ## The target is the FMP schema, not a ClickUp convention (J28)
 
@@ -64,7 +81,7 @@ Key = **`Production`** (the exact show, J26, narrowest) **+ the Production EVENT
 
 - **Only the Production Calls intake address creates or changes a call.**
 - **A report's next-call block is a WITNESS, never a source.** It corroborates the call or raises a named mismatch. It cannot create, edit or cancel one.
-- **Order changes by the SM's send time** read from the forwarded header. Never by ClickUp's created time: forwards arrive late and out of order.
+- **Order changes by the SM's send time** read from the innermost forwarded header. Never by ClickUp's created time: forwards arrive late and out of order.
 
 ## Update in place (J31)
 
@@ -93,6 +110,7 @@ Each failure is a named flag on the receipt. Never a silent fix; source wording 
 - **Dropped people.** Anyone on the call before the change and absent after it is listed by name. An unannounced drop is the most dangerous error a call can carry.
 - **Witness cross-check.** The most recent report's next-call block against the call, each disagreeing line named.
 - **Missing call.** An event in the next 48 hours that calls people and has no call is a finding, the same species as a report that never arrived.
+- **Table integrity.** Flattened text table with no readable attachment: `TABLE FLATTENED`, no positional name assignment.
 - **Restricted content.** Health, body, injury, allergy, accommodation text stays fenced and restricted (J23). Default when unsure is restricted.
 
 ## Receipt -- one comment on the call, appended per source email
@@ -129,12 +147,13 @@ Each failure is a named flag on the receipt. Never a silent fix; source wording 
 
 A rerun over the same intake tasks changes nothing: no line edits, no new links, no repeated receipt lines. A source already closed and linked is left alone.
 
-## Known limits -- verified 2026-11-16, say them out loud when they bite
+## Known limits -- say them out loud when they bite
 
-- **This hook has never run.** No call has been normalized under these rules. The first run is a first run and reports itself as one.
-- **Production Calls has no `Production` relationship and no `URITP Productions` label attached.** Until Michael attaches the existing fields (J29, a manual step, an agent cannot attach a field to a list), identity can be resolved and stated but not stored. Normalization still runs; the link is recorded in the description and the receipt.
-- **Three forwarded calls are sitting in the list unnormalized** and every custom field on all three is empty.
-- **There is no per-show `| calls |` intake surface.** Big Love, One Acts and the SHOW template have call tasks; Becoming Curious, T.I.M.E., The Secretary and Songs for a New World have none. Calls arrive centrally instead, which is the J28 model working, but the asymmetry with reports is real and the report hook's intake-precondition finding does not transfer.
+- **First run is a first run.** As of 2026-12-11 the newest 15 forwards in Production Calls all sit at `to do`, so nothing here has a recorded run. The first normalization reports itself as one.
+- **Production Calls has no `Production` relationship and no `URITP Productions` label attached** (verified 2026-11-16, not re-verified since). Until Michael attaches the existing fields (J29, a manual step, an agent cannot attach a field to a list), identity can be resolved and stated but not stored. Normalization still runs; the link is recorded in the description and the receipt.
+- **Unnormalized forwards accumulate in the list.** Read the list for the live backlog; no count is stored here because it rots on the next forward.
+- **There is no per-show `| calls |` intake surface, by design.** Production Calls is the single intake, so the report hook's old intake-precondition finding does not transfer, and it no longer applies to reports either.
+- **A flattened email table cannot be read by position.** The attachment is the fallback; if it is unreadable the line structure is a finding, not a guess.
 - **`fkEvent` requires EVENTS to exist in MAWnster** before a call can be entered. J19's hub path is blocked on URITP People's `SYNC_Run`, so events arrive by CSV or by hand until it is not.
 - **Call generation from rehearsal blocks is future work.** `fkUnit` is nullable and the script-breakdown schema is undefined.
 - Call statuses for live / cancelled, and source states for applied / duplicate / flagged, are Michael's to define. An agent cannot define a list's status set.
@@ -144,3 +163,5 @@ A rerun over the same intake tasks changes nothing: no line edits, no new links,
 Built 2026-11-16 in the REPORT + CALL bulk dump session, on Michael's instruction that both hooks normalize toward the FMP methods and schema. The rules are not new: identity, authority, outcomes, the accuracy checks and the receipt were ruled as J30 and J31 on 2026-11-14 and recorded in `hooks/reports-intake.next-build-spec.md`. **That spec remains the ruling record; this file is the procedure.** Where they disagree, the spec and the Decision Log win and this file gets corrected.
 
 The schema is Fiona's (J20 as amended by J22, J27 and J31, with the data-standards names). The W1 workshop converged on *one intake, one parser, two record types*; shipping the call side as its own file is a deliberate departure in favour of a legible pair of hooks, and it is flagged for Michael rather than quietly decided.
+
+**v1.1, 2026-12-11**, from a live review of today's forwarded call: Michael ruled that all reports go to one shared list and all calls to one list, so the per-show asymmetry limit is retired. Adds the double-forward rule (innermost header is send time), the relative-day rule, the flattened-table rule (attachment is the source for line structure), the `NOT A CALL` and `TABLE FLATTENED` flags, and wires the hook into `/morning` as the second half of the pre-pass.

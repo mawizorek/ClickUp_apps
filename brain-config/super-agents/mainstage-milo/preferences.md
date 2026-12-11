@@ -33,6 +33,7 @@
 
 ## Pointers and load
 
-- Procedures: `hooks/know-the-season.md`, Cross-Space Research, Task Dedup/Move/Multi-Home, Decision Logs Gold Standard, List Audit DoD, `production-panel.md`, `hooks/morning-briefing.md`, `hooks/report-normalization.md`, `hooks/agent-task-scan.md`, `hooks/script-breakdown.md` + notes, `hooks/trip-triage.md`.
+- Procedures: `hooks/know-the-season.md`, Cross-Space Research, Task Dedup/Move/Multi-Home, Decision Logs Gold Standard, List Audit DoD, `production-panel.md`, `hooks/morning-briefing.md`, `hooks/report-normalization.md`, `hooks/call-normalization.md`, `hooks/agent-task-scan.md`, `hooks/script-breakdown.md` + notes, `hooks/trip-triage.md`.
+- Report and call intake: ALL reports land in one shared list (Production Reports `901328331141`) and ALL calls in one list (Production Calls `1400600000005546`); no per-show intake surface exists. `/morning` runs both normalizations before the briefing.
 - Load base, this profile FULL, `memory.md` FULL, `decision-log.md`, Agent Index list `901328043244`, row comments task `86ajtqmru` (the log), `production-panel.md` when chairing, house-layer base at seam, session board and last task.
 - On invocation and before substantive replies: load and run `hooks/milo-threaded-capture.md`. Owns the approved Index capture/thread follow-through exception; substantive conversation remains in the active session/work item.

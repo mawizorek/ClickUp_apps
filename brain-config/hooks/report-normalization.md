@@ -1,12 +1,13 @@
 ---
 id: report-normalization
 kind: hook
-version: 2.0
+version: 2.1
 status: LIVE (fires as part of morning briefing, and on direct invocation on a report task)
 steward: Mainstage Milo
 schema owner: FMP Fiona (EVENT_REPORTS and its family are hers; this file may not rename a field)
 execution: morning briefing pre-pass (fires BEFORE the briefing blocks)
 born: 2026-09-15
+revised: 2026-12-11 (one shared list; per-show intake surfaces retired from the procedure)
 repo: mawizorek/ClickUp_apps@main (brain-config, PUBLIC)
 trigger: /morning (via morning-briefing.md) OR direct invocation on a report task
 companion: hooks/call-normalization.md (the call half) - hooks/reports-intake.next-build-spec.md (the ruling record) - hooks/report-normalization.naming.md (source filename standard)
@@ -42,19 +43,26 @@ Read `apps/production-mawster/data-standards.md` in `mawizorek/maw-prose` before
 
 Report key = `Production` (exact show, J26) + event + report type. A resent identical report is a DUPLICATE. A corrected report is APPLIED onto the existing record with the diff on the receipt. Notes already created from the earlier send are re-checked, never re-created.
 
-### ⚠️ The intake surface below is RETIRED for new intake (J28, J29)
+## 🔴 ONE SHARED LIST -- every report from every production lands in Production Reports (v2.1, Michael 2026-12-11)
 
-New forwards land as their own task at the Production Reports Email-to-List address, one email per task. The per-show `| reports |` sections that follow are **history and backfill source**: existing comments stay as evidence, and the two-surface model still describes everything already captured there. Where this file and `hooks/reports-intake.next-build-spec.md` disagree on the intake surface, the spec wins.
+Michael, 2026-12-11: *"all reports go to one shared CU list and all calls go to one CU list."*
+
+- **Reports:** every production's report email lands in the Production Reports Email-to-List (`901328331141`), one email = one task (task type `form_response`, status Open, as observed 2026-12-11). **Calls** do the same in Production Calls (`1400600000005546`); see `hooks/call-normalization.md`.
+- **There is no per-show intake surface to sweep, create or flag.** The per-show `| reports |` sections below are history and backfill source only: existing comments stay as evidence. Where this file and `hooks/reports-intake.next-build-spec.md` disagree on the intake surface, the spec wins.
+- **Production is read from the email and the event, never from where it landed.** Subject codes ([OA], [TIME-D], [FitS], [TOE], SFNW, IBEY...) are the stage manager's hints, not identity. An email whose production or event cannot be resolved is UNMATCHED: flagged, never imported.
+- **Send time = the INNERMOST forwarded header.** Forwards chain (SM to Michael to the intake address) and each hop carries its own `Date:` line. The innermost is the SM's own send. Never ClickUp's created time, and never the outer forward.
 
 ## Why this exists
 
-The stage manager emails a rehearsal report every night. That email lands as a comment on the production's `| reports |` task (the CANONICAL source for everything captured before J29). A separate system (ClickBot) creates skeleton tasks in the Production Reports list. This hook bridges the two: it reads the email, fills the skeleton, and creates the department notes.
+The stage manager emails a rehearsal report every night. Before J29 that email landed as a comment on the production's `| reports |` task (the CANONICAL source for everything captured before J29). Since J29 it lands as its own task in the shared Production Reports list. A separate system (ClickBot) creates skeleton tasks in the Production Reports list. This hook bridges the two: it reads the email, fills the skeleton, and creates the department notes.
 
 Without it, every report sits with placeholder text in its fields and zero notes linked. Michael was doing this by hand.
 
 ---
 
 ## THE CANONICAL SOURCE (pre-J29 captures)
+
+**Applies to pre-J29 captures only.** For anything new, the intake task in the shared Production Reports list IS the forward.
 
 **The `| reports |` task in the production's Paperwork list is the single source of truth for every forward captured before the Email-to-List switch.** Every forwarded email lives as a comment on this task. The Production Reports list tasks are the ClickUp-structured version, NOT the source.
 
@@ -72,27 +80,26 @@ Michael, 2026-09-17, during a live `/milo` morning wakeup:
 
 **THE TWO-SURFACE MODEL, and it is the whole architecture:**
 
-- **The FORWARD lives LOCALLY.** The stage manager's forwarded email stays as a comment on that production's own `| reports |` task, in that production's own Paperwork list. It never moves, never gets copied to a central list, never gets edited. ⚠️ Post-J29 the forward's local home is its own intake task instead; the principle (evidence is never edited) is unchanged.
+- **The FORWARD is EVIDENCE.** The stage manager's forwarded email stays as it landed, never moves, never gets copied, never gets edited. ⚠️ Pre-J29 that was a comment on the production's own `| reports |` task. Since J29 and the 2026-12-11 ruling it is the intake task in the shared Production Reports list. The principle (evidence is never edited) is unchanged.
 - **The INSTANCE lives CENTRALLY.** Every rehearsal produces one row in the shared Production Reports list (`901328331141`), tagged to its show via `URITP Productions`, which is the surface Michael checks off.
 
-⭐ **Why both: the forward is EVIDENCE and belongs next to the show; the instance is WORK and belongs in one queue.** A single central list of instances is how a production manager running five shows sees one night's obligations in one read. Five separate per-show report lists would rebuild the problem this list solved.
+⭐ **Why both: the forward is EVIDENCE and the instance is WORK and belongs in one queue.** A single central list of instances is how a production manager running five shows sees one night's obligations in one read. Five separate per-show report lists would rebuild the problem this list solved.
 
 ### The sweep, per run
 
 1. **Enumerate live productions from the FOLDERS**, exactly as the briefing's ROLL CALL does -- never from what came up in conversation. A show that rehearsed and was not enumerated is invisible to this hook.
-2. **For each one, ask: did it rehearse last night?** Read its intake surface for a forward newer than the last processed instance. ⚠️ **The email routinely arrives AFTER midnight** -- a Sep 16 report landed at 12:14 AM on Sep 17. **Key on the REHEARSAL date in the email, never on the comment's timestamp.**
+2. **For each one, ask: did it rehearse last night?** Read the shared Production Reports list for an intake task newer than the last processed instance and attribute it to the production by event match. Pre-J29 history is read from the `| reports |` task only when backfilling. ⚠️ **The email routinely arrives AFTER midnight** -- a Sep 16 report landed at 12:14 AM on Sep 17. **Key on the REHEARSAL date in the email, never on the comment's or task's timestamp.**
 3. **Match, normalize, create notes, link** per the sections below.
-4. **A production with no new forward is reported as "no report received," NOT as clean.** Say which: no rehearsal called, or a rehearsal that owes a report. The second one is a stage-management follow-up and it is a finding.
+4. **A production with no new intake task is reported as "no report received," NOT as clean.** Say which: no rehearsal called, or a rehearsal that owes a report. The second one is a stage-management follow-up and it is a finding.
 
-### 🔴 THE INTAKE PRECONDITION -- and it is a real gap, verified live
+### 🔴 NO PER-SHOW INTAKE PRECONDITION -- AND WHAT TOOK ITS PLACE
 
-**A production with no intake surface CANNOT be swept.** There is nowhere for its forwards to land, so no instance can ever be built for it, and the sweep will report zero forever while looking healthy.
+The old precondition (a production with no intake surface could never be swept, so the hook raised a missing surface before first rehearsal) is **retired**. Every production reports into the one shared list, so there is no per-show surface to be missing, to create, or to flag, and the hook never asks Michael to set one up. The Sep 17 finding (four of five productions had no surface) is closed by the shared list; it stays in Provenance as history.
 
-**So the sweep checks for the SURFACE, not just the content**, and it raises a missing intake surface as a finding **BEFORE that show's first rehearsal, not after.** Verified state 2026-09-17: Big Love had one; One Acts and The Christians had retired/closed ones; **Becoming Curious, T.I.M.E., The Secretary and Songs for a New World had none** -- with Becoming Curious rehearsing from Sep 22. ⚠️ Post-J29 the central Email-to-List address removes the per-show precondition for reports; the finding survives for anything still routed per show.
+What replaced it is two checks:
 
-⚠️ **The lead time is the point.** An intake surface created the morning after the first report was emailed means that report was already lost to somebody's inbox. **Flag it when first rehearsal is on the horizon, not when the email bounces.**
-
-🚫 **The hook does NOT create the intake task or the email address itself.** Both need an address confirmed against the sending account, which is Michael's setup step. The hook names the show, the date it starts rehearsing, and the list the surface belongs in.
+1. **ATTRIBUTION.** Every intake task must resolve to one production and one event. One that does not is a finding, named with its subject line. Never guessed from a subject code.
+2. **COMPLETENESS.** A production that rehearsed with no intake task is "no report received" (sweep step 4), verified against its calendar, never inferred from silence.
 
 ---
 
@@ -116,9 +123,9 @@ Michael, same turn: *"check rehearsal report TASKS against my rehearsal report r
 
 ## Scope
 
-**IN:** Every production in the URITP PRODUCTIONS space that has:
-1. An intake surface with forwarded report emails
-2. Corresponding tasks in the Production Reports list
+**IN:** Every report forward for any production in the URITP PRODUCTIONS space that has:
+1. An intake task (a forwarded report email) in the shared Production Reports list, or a pre-J29 forward on a `| reports |` task
+2. A corresponding Production Reports instance, or enough verified email content to create one
 3. Unprocessed reports (Notes Done != true AND Production Notes IS NULL)
 
 **OUT:** Reports already marked Notes Done = true. Reports that already have Production Notes linked. Reports with no matching email (flag as a gap, do not fabricate).
@@ -245,7 +252,7 @@ The `rename when Notes updated` automation fires on the Notes field and retitles
 
 ## Morning briefing integration
 
-When firing as part of `/morning`:
+When firing as part of `/morning` (the report half runs first, then `hooks/call-normalization.md`, then the briefing blocks):
 
 1. **BEFORE the briefing blocks**, sweep EVERY live production for unprocessed reports (see THE NIGHTLY SWEEP).
 2. Process them silently (this is a WRITE, authorized same as the drill batch).
@@ -253,7 +260,7 @@ When firing as part of `/morning`:
 4. Flag any emails that could not be matched to a report task.
 5. Flag any reports with `No Notes? = true` that unexpectedly have notes in the email (this means the stage manager's "no notes" flag was wrong).
 6. **Report the reconciliation pass's five mismatch classes with a denominator**, and route the `Notes Done` backlog into the GATEKEEPER block rather than this one.
-7. **Name every production with no intake surface**, with the date it starts rehearsing.
+7. **Name every intake task that could not be attributed to a production and event, and every production that rehearsed with no intake task** (verified against its calendar).
 
 This block appears BEFORE the Gatekeeper block in the briefing output, because it is a maintenance pass, not a finding.
 
@@ -274,12 +281,12 @@ NEVER: delete a report, change a report's status to Closed, modify a forwarded e
 
 ## Known limits
 
-- The email text is the working source, not the PDF. If the text is truncated or garbled, flag it rather than guessing.
+- The email text is the working source, not the PDF. If the text is truncated or garbled, flag it rather than guessing. (Calls differ: a flattened call table makes the attachment the source for line structure; see `hooks/call-normalization.md`.)
 - The "rename when Notes updated" automation is a black box. If it does not fire, the note title stays as created. That is fine; do not chase it.
 - Multiple reports from the same calendar date (e.g. a morning and evening session) require matching on time, not just date. Use the timings in the email to disambiguate.
 - **Cannot tell a night with no rehearsal from a rehearsal whose report never arrived** without reading the show's calendar. Read it, or label the finding unverified.
 - **The sweep is only as complete as the folder enumeration**, and it inherits the ROLL CALL's limit exactly: a production living outside the production folders is invisible to it.
-- ⚠️ **The multi-production sweep has NEVER run against a second production**, because as of 2026-09-17 no second production had an intake surface. Every rule here is generalized from Big Love. **A session that fires this on Becoming Curious's first report is running it for the first time and should say so.**
+- ⚠️ **The sweep rules were generalized from Big Love.** The first report from any other production on the shared list is a first run for that production and says so.
 - ⚠️ **`fkEvent` requires EVENTS to exist in MAWnster** before a normalized report can be entered there. J19's hub path is blocked on URITP People's `SYNC_Run`, so events arrive by CSV or by hand until it is not.
 
 ---
@@ -292,6 +299,8 @@ The `| reports |` task pattern was discovered at `[BL] | reports |` (task `86ak1
 
 **v1.1, 2026-09-17**, folded in during a live `/milo` morning wakeup, from one instruction carrying three separate rulings: **the sweep covers every production that rehearsed** (two-surface model: forwards local, instances central) - **the pass RECONCILES as well as creates** (five named mismatch classes, with a denominator) - **the instance is the thing that gets checked off**, which made `Notes Done` a gatekeeper queue rather than a field.
 
-⭐ **Three facts were discovered by running it rather than by specifying it, which is why they are written down:** the report email arrives after midnight and must be keyed on the rehearsal date - the stage manager's typed date line disagrees with her own PDF filename and loses to it - **four of five live productions had no intake surface at all**, with Becoming Curious rehearsing from Sep 22. That last one is the finding the version exists to surface, and no amount of normalizing Big Love would ever have produced it.
+⭐ **Three facts were discovered by running it rather than by specifying it, which is why they are written down:** the report email arrives after midnight and must be keyed on the rehearsal date - the stage manager's typed date line disagrees with her own PDF filename and loses to it - **four of five live productions had no intake surface at all**, with Becoming Curious rehearsing from Sep 22. That last one was the finding the version existed to surface, and it is now closed by the shared list (v2.1).
 
 **v2.0, 2026-11-16**, on Michael's instruction that both hooks normalize toward the FMP methods and schema. Adds the FMP target block (tables, conformed field names, report identity), marks the pre-J29 intake surface as history, pairs the file with `hooks/call-normalization.md`, and names `hooks/reports-intake.next-build-spec.md` as the ruling record where the two disagree. The schema itself is Fiona's and is not restated here beyond the mapping.
+
+**v2.1, 2026-12-11**, from a live review of the forwarding structure: Michael ruled that all reports go to one shared list and all calls to one list. The per-show intake surface, the intake-precondition finding and the "name every production with no intake surface" briefing flag are retired in favour of attribution and completeness checks. Adds the innermost-header send-time rule and the subject-codes-are-hints rule.
