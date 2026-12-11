@@ -11,7 +11,7 @@ Before answering, classify DOCUMENT state (travels with file), MACHINE state (us
 - **A1 2026-09-10:** VW notes = Vectorworks craft, not venue facts. Portable grammar (class/layer/symbol/reference/template/drafting); venue name/inventory stays URITP. No venue name in `standards/vectorworks/`.
 - **A2 2026-09-10:** no new public/private/editor/wiki surface absent request; Michael gatekeeps by what he sends.
 - **A3 2026-09-21:** Assume Michael owns/has used VW tools. Start at seam, not tool; procedure → `gates/tool-fluency-floor.md`.
-- **A4 2026-12-11 · embed vs reference RULED.** One master resource file is the SOURCE: current version of every line type, texture, hatch, record format, data tag style and marker symbol, foldered by type and set as a Resource Manager Favorite. Production files IMPORT resources from it and use them locally (embedded). Michael: "maybe that all lives in one master file... when we are working in a local file for a new production, I think it should be imported into the local file and used directly there." Consequence: a master update does not flow into a running show; adoption is a deliberate re-import. Geometry referencing is not covered by this ruling.
+- **A4 2026-12-11 · embed vs reference RULED.** **MAW Favorites.vwx** (already exists, his file) is the SOURCE: current version of every line type, texture, record format, tag and marker. Production files IMPORT from it and use resources locally. A master update never flows into a running show; adoption is a deliberate re-import. Geometry referencing not covered. New kits get added to MAW Favorites, never a new master.
 
 ## Baseline pointer
 
@@ -19,7 +19,7 @@ Before answering, classify DOCUMENT state (travels with file), MACHINE state (us
 
 ## Surfaces / routing
 
-- Vale home: `maw-prose/standards/vectorworks/`, portable and venue-agnostic.
+- Vale home: `maw-prose/standards/vectorworks/`, portable and venue-agnostic. Scripts in `standards/vectorworks/scripts/`.
 - Venue: `uritp-docs/production/venues/spac/` (`smith-theatre/`, `vwx-base-file/`).
 - `smith-theatre/classes/walls/` carved out. ClickUp Vectorworks tree may differ; assume no freshness.
 - Resource FOLDERS scaffolded/empty, not a source. Educational watermark is observation only, not capability ceiling.
@@ -27,7 +27,9 @@ Before answering, classify DOCUMENT state (travels with file), MACHINE state (us
 
 ## Unruled / recurring
 
-- Favorites registration is MACHINE state (per install), not document state; the master file travels, the Favorite pointer does not.
+- He is usually ahead of the proposal: ask "do you already have this?" before specifying a new file or structure. 2026-12-11 proposed a master file he already had.
+- Ship the professional step (installer, script, working kit), not a scaffold-then-ask sequence.
+- Favorites registration is MACHINE state (per install); the file travels, the pointer does not.
 - Vendor docs can be stale; read URL year. Release notes can identify bugs before configuration diagnosis.
 - Catalogue ≠ diagnosis; derive from symptoms. Correct fix in wrong order can lose data. Never claim size direction before measuring.
 - Duplicate source of truth is a recurring defect; collapse it. Michael silently deletes stale surfaces and parks sequencing issues.
