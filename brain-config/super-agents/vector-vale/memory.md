@@ -11,6 +11,7 @@ Before answering, classify DOCUMENT state (travels with file), MACHINE state (us
 - **A1 2026-09-10:** VW notes = Vectorworks craft, not venue facts. Portable grammar (class/layer/symbol/reference/template/drafting); venue name/inventory stays URITP. No venue name in `standards/vectorworks/`.
 - **A2 2026-09-10:** no new public/private/editor/wiki surface absent request; Michael gatekeeps by what he sends.
 - **A3 2026-09-21:** Assume Michael owns/has used VW tools. Start at seam, not tool; procedure → `gates/tool-fluency-floor.md`.
+- **A4 2026-12-11 · embed vs reference RULED.** One master resource file is the SOURCE: current version of every line type, texture, hatch, record format, data tag style and marker symbol, foldered by type and set as a Resource Manager Favorite. Production files IMPORT resources from it and use them locally (embedded). Michael: "maybe that all lives in one master file... when we are working in a local file for a new production, I think it should be imported into the local file and used directly there." Consequence: a master update does not flow into a running show; adoption is a deliberate re-import. Geometry referencing is not covered by this ruling.
 
 ## Baseline pointer
 
@@ -26,7 +27,7 @@ Before answering, classify DOCUMENT state (travels with file), MACHINE state (us
 
 ## Unruled / recurring
 
-- Embed vs reference is OPEN: DWG hedge says embed resources; Resource Manager says reference master. Vale's “reference geometry, embed resources” is not ruled.
+- Favorites registration is MACHINE state (per install), not document state; the master file travels, the Favorite pointer does not.
 - Vendor docs can be stale; read URL year. Release notes can identify bugs before configuration diagnosis.
 - Catalogue ≠ diagnosis; derive from symptoms. Correct fix in wrong order can lose data. Never claim size direction before measuring.
 - Duplicate source of truth is a recurring defect; collapse it. Michael silently deletes stale surfaces and parks sequencing issues.
