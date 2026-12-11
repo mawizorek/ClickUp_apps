@@ -1,21 +1,29 @@
 ---
 id: report-normalization
 kind: hook
-version: 2.2
+version: 2.3
 status: LIVE (fires as part of morning briefing, and on direct invocation on a report task)
 steward: Mainstage Milo
 schema owner: FMP Fiona (EVENT_REPORTS and its family are hers; this file may not rename a field)
-execution: morning briefing pre-pass (fires BEFORE the briefing blocks)
+execution: morning briefing pre-pass, AFTER the call pass, BEFORE the briefing blocks
 born: 2026-09-15
-revised: 2026-12-11 (v2.1 one shared list; v2.2 the email task IS the report)
+revised: 2026-12-11 (v2.1 one shared list; v2.2 the email task IS the report; v2.3 events from Production EVENTS, calls first, first run)
 repo: mawizorek/ClickUp_apps@main (brain-config, PUBLIC)
 trigger: /morning (via morning-briefing.md) OR direct invocation on a report task
-companion: hooks/call-normalization.md (the call half) - hooks/reports-intake.next-build-spec.md (the ruling record) - hooks/report-normalization.naming.md (source filename standard)
+companion: hooks/call-normalization.md (the call half, runs first) - hooks/reports-intake.next-build-spec.md (the ruling record) - hooks/report-normalization.naming.md (source filename standard)
 ---
 
 # Report Normalization -- rehearsal report intake
 
 Turns each forwarded stage manager email, which lands as its own task in the shared Production Reports list, into the canonical Production Report for that event: normalized fields, department notes, links. This is the routine that turns the nightly SM email into actionable, department-tagged, linked work.
+
+## 🔴 v2.3 -- THE EVENT COMES FROM PRODUCTION EVENTS, AND THE CALL PASS RUNS FIRST (Michael 2026-12-11)
+
+Michael, 2026-12-11: *"this will not be uncommon tho... although the call instance should preempt that"* and *"we are phasing out the per-production events lists for the more database friendly single list with production links."*
+
+- **Production EVENTS (`1400600000001087`) is the one events list.** A report links only to a row there (`Event Instance` field on the report, which is `REPORT INSTANCES` on the event). Per-production `Events (<show>)` lists are being phased out: never link a report to one.
+- **Missing events are expected, and the call pass is what fills them.** `hooks/call-normalization.md` runs first and creates the Production EVENTS row any call names. So by the time a report is read, its event usually exists.
+- **A report whose event is still missing:** look for the call that named that night in Production Calls (weekly and daily calls included; the subject may carry no show code) and run the call pass on it. If no call names it either, the report is UNMATCHED: flagged, left Open and un-renamed. **The report itself never creates an event** (its next-call block is a witness, J30).
 
 ## 🔴 v2.2 -- THE EMAIL TASK IS THE REPORT. ONE TASK PER REPORT. (Michael 2026-12-11)
 
@@ -23,8 +31,8 @@ Michael, 2026-12-11: *"email tasks clearly become the canonical report task. why
 
 - **The intake task IS the Production Report.** Normalization happens ON it: rename, task type, event link, fields, clean record, notes. **No second report task is ever minted beside it.**
 - **Rename pattern:** `{<Production>}{Rehearsal Report}{YYYY-MM-DD h:mmAM}` -- the pattern the closed Big Love instances already use. Date and time are the EVENT's start, never the email's or ClickUp's timestamp.
-- **Task type:** `Report` (the intake arrives as `form_response`). If the type cannot be set by the tools in hand, say so and leave it; never mint a replacement task to get the right type.
-- **The evidence rule survives inside the task.** The raw email text stays verbatim as the Original Statement section of the description and is never edited; the clean record is written beside it as CUT & TRIMMED. Renaming and filling fields on the task is not editing the evidence.
+- **Task type:** `Report` (the intake arrives as `form_response`; verified settable 2026-12-11).
+- **The evidence rule survives inside the task.** The raw email text stays verbatim as the Original Statement section of the description and is never edited; the clean record is appended beside it as CUT & TRIMMED. Renaming and filling fields on the task is not editing the evidence.
 - **There was never a ClickBot.** v2.1 and earlier said "ClickBot creates skeleton tasks in the Production Reports list." Verified 2026-12-11: nothing in the list is ClickBot-made. The only non-email report tasks are eight Big Love instances (2026-09-19 to 2026-10-08, all Closed, created under Michael's account), the minted-instance model this version retires. They stay as history; they are never re-opened, merged or re-pointed.
 - **Corrected and resent emails:** the FIRST intake task for an event is the canonical report. A later email for the same report key (below) is APPLIED onto the canonical one with the diff on a comment receipt; the later intake task is linked to the canonical and Closed as superseded. Same rule the call hook uses.
 
@@ -94,7 +102,7 @@ Michael, 2026-09-17, during a live `/milo` morning wakeup:
 ### The sweep, per run
 
 1. **Enumerate live productions from the FOLDERS**, exactly as the briefing's ROLL CALL does -- never from what came up in conversation. A show that rehearsed and was not enumerated is invisible to this hook.
-2. **Read the shared Production Reports list for un-normalized intake tasks** (still `form_response` / not renamed to the report pattern) and attribute each to a production and event by event match. Pre-J29 history is read from the `| reports |` task only when backfilling. ⚠️ **The email routinely arrives AFTER midnight** -- a Sep 16 report landed at 12:14 AM on Sep 17. **Key on the REHEARSAL date in the email, never on the task's timestamp.**
+2. **Read the shared Production Reports list for un-normalized intake tasks** (still `form_response` / not renamed to the report pattern) and attribute each to a production and a Production EVENTS row. Pre-J29 history is read from the `| reports |` task only when backfilling. ⚠️ **The email routinely arrives AFTER midnight** -- a Sep 16 report landed at 12:14 AM on Sep 17, and the 2026-12-10 One Acts tech report at 3:04 AM on Dec 11. **Key on the REHEARSAL date, never on the task's timestamp.**
 3. **Normalize the intake task into the report, create notes, link** per the sections below.
 4. **For each live production, ask: did it rehearse last night?** A rehearsal with no intake task is reported as "no report received," NOT as clean. Say which: no rehearsal called, or a rehearsal that owes a report. The second one is a stage-management follow-up and it is a finding.
 
@@ -139,13 +147,15 @@ The retired v1.1 classes "email with no instance" and "instance with no email" c
 
 ## Matching an email to its event
 
-Each email contains a date line (e.g. `date: 9/9/26` or in the subject as `[BL] 9/2/26 Rehearsal Report`). Match it to the production's EVENT on the same calendar date; the event supplies the report's start date and time, the rename, and the event link.
+Each email contains a date line (e.g. `date: 9/9/26` or in the subject as `[BL] 9/2/26 Rehearsal Report`). Match it to the production's row in **Production EVENTS** on the same calendar date; the event supplies the report's start date and time, the rename, and the `Event Instance` link. No row: see v2.3 at the top (run the call pass on the call that named it).
+
+⚠️ **The report may live only in an attachment.** The 2026-12-10 One Acts tech report's email body said only "the file is attached"; the PDF was the whole source. Read the PDF/HTML whenever the body has no department sections.
 
 When the email lacks an explicit date line, parse it from the PDF filename (e.g. `05. Rehearsal Report 9_2_26 - Sheet1.pdf`).
 
-🔴 **WHEN THE DATE LINE AND THE PDF FILENAME DISAGREE, THE FILENAME AND THE CONTENT WIN, AND THE CONFLICT GETS STATED.** Verified live: the report headed `date: 9/15/26` carried the PDF `16. Rehearsal Report 9_14_26` and described the Monday designer run, which was Sep 14. A stage manager typing a date at 1 AM is the least reliable field in the email. Cross-check against the previous report's `next call` line, which is written while the schedule is in front of her.
+🔴 **WHEN THE DATE LINE AND THE PDF FILENAME DISAGREE, THE FILENAME AND THE CONTENT WIN, AND THE CONFLICT GETS STATED.** Verified live twice: the report headed `date: 9/15/26` carried the PDF `16. Rehearsal Report 9_14_26` and described Sep 14; the One Acts tech report headed `12/11/2026` carried `01. Tech notes 12_10_26` and a 12/10 subject, sent 3:04 AM Dec 11. A stage manager typing a date at 1 AM is the least reliable field in the email. Cross-check against the previous report's `next call` line, which is written while the schedule is in front of her.
 
-If no event matches: flag it in the briefing output, leave the task Open and un-renamed. Do not create orphan notes.
+If no event matches and no call names one: flag it in the briefing output, leave the task Open and un-renamed. Do not create orphan notes.
 
 ---
 
@@ -158,14 +168,19 @@ Rename it, set the task type, link the event, then parse these from the email bo
 | Event Summary | REHEARSAL SUMMARY section | `3304bf53-95ef-42fa-8bae-6e8e9d5ed15b` | `EVENT_REPORTS` summary |
 | timings: Event Details | The left-hand time/description column | `58e9a572-1263-47ce-a465-e824e08c0286` | `REHEARSAL_BLOCKS` rows |
 | timings: NEXT Event Details | The "next call" column | `785f12d7-9172-42ec-be71-f4e286370c7e` | witness only, feeds no call (J30) |
-| Report Date END | End time from the email header | `22615620-8b96-4da0-90ae-f9bfcea627e7` | `date_End` |
-| attendance fields | Actors, Management, Production lines | respective text fields | `REPORT_ATTENDANCE` rows, person x category |
+| Report Date START / END | Event start; end time from the email header | `af0bfd6d-81dc-464e-9dd3-5e34eb0f73b4` / `22615620-8b96-4da0-90ae-f9bfcea627e7` | `date_Start` / `date_End` |
+| Event LOCATION | Location column | `accde03b-b7e4-456a-aefc-a7bccdd55fcb` | via `fkEvent` |
+| attendance fields | Actors, Management, Production lines | `275d1a33...`, `8c91245b...`, `0a1446c2...` | `REPORT_ATTENDANCE` rows, person x category |
+| Production | the show in URITP PRODUCTION ARCHIVE | `7ae7bb0f-0d54-4c35-b1b0-dab5ff59f3e2` | `fkProduction` |
+| Event Instance | the Production EVENTS row | `ef78aacd-461f-4ea1-bd41-df73b5f6d86e` | `fkEvent` |
 
-⚠️ Field IDs were captured against the old minted instances. Before the first v2.2 write, confirm each field is present on the Production Reports list for `form_response` tasks; a field that is missing is reported, never attached by this hook.
+All of these are present on every task in the list, `form_response` included (verified 2026-12-11).
 
-Description: keep the raw email verbatim as the **Original Statement** and add the clean record as **CUT & TRIMMED**, matching the template format of completed reports. The Original Statement is never edited.
+⚠️ **Relationship writes need the task URL, not the bare ID**, for tasks with the newer `17tuuc...` IDs (verified 2026-12-11: bare IDs return "could not find task", URLs succeed). Applies to `Production`, `Event Instance`, and every note's `REPORT` and `Production EVENTS`.
 
-⚠️ **`URITP Productions` (`588908e1-6f53-46ca-9bab-8d0a12e145c8`) is what makes a central list survive five shows.** Set it on every report, every time. Big Love is `81fa53ba-0b8a-4313-b45f-27d95b9b399b`; read the field's live options for the rest rather than guessing. ⚠️ Per J26 it is a **marked workaround**: the umbrella is derived from the top of the `Production` relationship's parent chain, never hand-set, and it does not port to MAWnster (`PRODUCTIONS::fkParentProduction` replaces it).
+Description: keep the raw email verbatim as the **Original Statement** and append the clean record as **CUT & TRIMMED** (source of record, date reasoning, event link, declared defects, `Notes Done` left blank). The Original Statement is never edited.
+
+⚠️ **`URITP Productions` (`588908e1-6f53-46ca-9bab-8d0a12e145c8`) is what makes a central list survive five shows.** Set it on every report, every time. Read the field's live options rather than guessing. ⚠️ Per J26 it is a **marked workaround**: the umbrella is derived from the top of the `Production` relationship's parent chain, never hand-set, and it does not port to MAWnster (`PRODUCTIONS::fkParentProduction` replaces it).
 
 ---
 
@@ -179,7 +194,7 @@ The email has department sections. Standard sections:
 - LIGHTS
 - SOUND/MUSIC
 
-**"none, thanks!" or equivalent = SKIP.** Only create a note for sections with actual content.
+**"none, thanks!" or equivalent = SKIP.** A status line with no ask ("Actors have provided and finalized their costume pieces") is also a skip. Only create a note for sections with actual content.
 
 **For each non-empty section, create ONE task** in the Production Notes list (`901328331154`), task type `Journal Entry`, with:
 
@@ -190,6 +205,7 @@ The email has department sections. Standard sections:
 | Notes | Condensed one-line version | `63506962-b7ee-4f06-855d-a66c03b4947a` |
 | Production Note (labels) | Relevant department tags | `8bd1a34f-ded0-472a-8185-3b6d5bd3b3ff` |
 | REPORT (relationship) | Link to the report task (the intake task) | `64d44748-2554-4c6e-b111-0249d8817b6c` |
+| Production EVENTS (relationship) | Link to the event | `2662ae4c-a691-4f95-9392-660ec4dc3304` |
 | Links OUT (tasks) | Downstream work this note spawned | `6ea062af-dbcd-47ea-89fd-ffbacb98ab48` |
 
 ⚠️ **`Links OUT` is the "associated links out" half of the job and it is the half that rots.** It points a note at the purchase request, build task or design task that actually answers it. Leave it empty when nothing downstream exists yet -- but a note asking for a purchasable object with no Links OUT and no matching Purchase Request is a real gap, and it belongs in the reconciliation report.
@@ -205,7 +221,7 @@ The email has department sections. Standard sections:
 | PROPS | Props | `b50c7aa7-ddaa-4f64-b7e4-86d3469297ae` |
 | COSTUMES | Costumes | `9f5aaee1-ae96-41da-8261-083f6fac74e7` |
 | LIGHTS | Lighting | `0c9d9feb-30f1-4045-a54b-f79eb3deff59` |
-| SOUND/MUSIC | Sound / Music | `db97f769-67e9-47f7-a5f1-f0dbe5f1807f` |
+| SOUND/MUSIC | Audio (renamed from "Sound / Music", same ID) | `db97f769-67e9-47f7-a5f1-f0dbe5f1807f` |
 
 ### Production Note label mapping (common secondary tags)
 
@@ -213,11 +229,14 @@ The email has department sections. Standard sections:
 |---|---|
 | Props | `9024fd95-bb2b-41ef-86c4-b0c1e7c6e134` |
 | Scenic | `6218a7bc-c939-4a24-9ed8-ad6b9f4d1c37` |
+| Paints | `7a183766-b673-4a12-a8b9-5f2b72a8f0ee` |
 | Safety | `1c4f1d53-ef2c-4bfc-9f77-b2d7d351b277` |
 | Costumes & Wardrobe | `3a3e53d2-4ece-4a40-9461-532aec7dc3ec` |
 | Lighting (LX) | `f1c205f5-e2bb-4ea4-aeba-0b0e3f01212c` |
 | Sound/Audio | `6af60514-62e4-4c65-9814-379f6172f6d0` |
 | Music | `1837f46e-147d-496c-9512-6f1e084e56e0` |
+| Stage Management | `dbbfe3c2-6319-4633-a0fd-bbfc8416b2a0` |
+| Director | `017e24de-edd7-4061-b933-300e15b38c0e` |
 | (PM) Production Management | `58e4264e-eb19-4770-ace1-045b22fb3c90` |
 | Cast | `b26c98e8-ba0b-4cec-b66a-4c86175fbeae` |
 
@@ -229,9 +248,11 @@ Use judgement on secondary labels. A SET note about tripping hazards gets both S
 
 ## Multiple notes per section
 
-When a section contains multiple distinct items (bulleted or clearly separate requests), create ONE note per item. The Sep 2 report's PROPS section had two separate asks (golf bag + barrier stand-in) = two notes.
+When a section contains multiple distinct items (bulleted or clearly separate requests), create ONE note per item. The Sep 2 report's PROPS section had two separate asks (golf bag + barrier stand-in) = two notes. Multi-show reports (One Acts) split by show as well as by item.
 
-When it is one continuous thought, it is one note.
+When it is one continuous thought, it is one note (a list of tweaks to one cue, e.g. the Overeasy metronome, is one note).
+
+⚠️ **A block pasted twice in the source is deduped**, and the duplication is declared on the report's CUT & TRIMMED.
 
 ---
 
@@ -259,9 +280,9 @@ The `rename when Notes updated` automation fires on the Notes field and retitles
 
 ## Morning briefing integration
 
-When firing as part of `/morning` (the report half runs first, then `hooks/call-normalization.md`, then the briefing blocks):
+When firing as part of `/morning` (`hooks/call-normalization.md` runs FIRST, then this report half, then the briefing blocks):
 
-1. **BEFORE the briefing blocks**, sweep the shared list and every live production (see THE NIGHTLY SWEEP).
+1. **BEFORE the briefing blocks and AFTER the call pass**, sweep the shared list and every live production (see THE NIGHTLY SWEEP).
 2. Process them silently (this is a WRITE, authorized same as the drill batch).
 3. In the briefing output, report what was processed: `Normalized N reports, created M notes (links).`
 4. Flag any intake task that could not be attributed to a production and event.
@@ -276,12 +297,12 @@ This block appears BEFORE the Gatekeeper block in the briefing output, because i
 ## Authority
 
 **Four writes, all narrow:**
-1. Normalizing the intake task into the report: rename to the report pattern, set task type `Report`, link the event, write its custom fields and the CUT & TRIMMED section of its description.
+1. Normalizing the intake task into the report: rename to the report pattern, set task type `Report`, link the production and the event, write its custom fields, append the CUT & TRIMMED section, post receipt comments.
 2. Creating Production Notes tasks in the Production Notes list.
-3. Setting the REPORT relationship on the created notes.
+3. Setting the REPORT and Production EVENTS relationships on the created notes.
 4. For a duplicate report key only: applying the later email onto the canonical report, linking the later intake task to it, and Closing the later one as superseded.
 
-NEVER: create a report task (the email is the report), delete a report, Close a canonical report, edit the Original Statement or any forwarded email or comment, create an intake task or address, attach a field to a list, define a status, re-open or re-point the closed Big Love minted instances, or mark Notes Done (that is Michael's confirmation that the notes are correct).
+NEVER: create a report task (the email is the report), create an event (that is the call pass), link to a per-production `Events (<show>)` list, delete a report, Close a canonical report, edit the Original Statement or any forwarded email or comment, create an intake task or address, attach a field to a list, define a status, re-open or re-point the closed Big Love minted instances, or mark Notes Done (that is Michael's confirmation that the notes are correct).
 
 🔴 **`Notes Done` IS THE ONE FIELD THE HOOK MUST NEVER TOUCH, and the reason is structural rather than cautious.** It is the only evidence in the system that a human read the notes. An agent tick makes the field mean "a robot created some tasks," which is exactly what it was invented to distinguish from. A long unticked backlog is therefore a legitimate finding and never a cleanup job.
 
@@ -289,13 +310,12 @@ NEVER: create a report task (the email is the report), delete a report, Close a 
 
 ## Known limits
 
-- The email text is the working source, not the PDF. If the text is truncated or garbled, flag it rather than guessing. (Calls differ: a flattened call table makes the attachment the source for line structure; see `hooks/call-normalization.md`.)
-- ⚠️ **v2.2 has not been run yet.** The first normalization of an intake task is a first run: confirm the report fields exist on the intake tasks and that the task type can be set, and say so in the receipt.
+- The email text is the working source unless it points to an attachment; then the attachment is. If the source is truncated or garbled, flag it rather than guessing. (Calls: a flattened call table makes the attachment the source for line structure; see `hooks/call-normalization.md`.)
+- **First v2.2/v2.3 run: 2026-12-11, the One Acts tech report of 2026-12-10.** Task type was settable, every field was present, 28 notes were created and linked, and the event had to be created first from the One Acts weekly call. Every other production's first report on the shared list is still a first run for that production and says so.
 - The "rename when Notes updated" automation is a black box. If it does not fire, the note title stays as created. That is fine; do not chase it.
 - Multiple reports from the same calendar date (e.g. a morning and evening session) require matching on time, not just date. Use the timings in the email to disambiguate.
 - **Cannot tell a night with no rehearsal from a rehearsal whose report never arrived** without reading the show's calendar. Read it, or label the finding unverified.
 - **The sweep is only as complete as the folder enumeration**, and it inherits the ROLL CALL's limit exactly: a production living outside the production folders is invisible to it.
-- ⚠️ **The sweep rules were generalized from Big Love.** The first report from any other production on the shared list is a first run for that production and says so.
 - ⚠️ **`fkEvent` requires EVENTS to exist in MAWnster** before a normalized report can be entered there. J19's hub path is blocked on URITP People's `SYNC_Run`, so events arrive by CSV or by hand until it is not.
 
 ---
@@ -315,3 +335,5 @@ The `| reports |` task pattern was discovered at `[BL] | reports |` (task `86ak1
 **v2.1, 2026-12-11**, from a live review of the forwarding structure: Michael ruled that all reports go to one shared list and all calls to one list. The per-show intake surface, the intake-precondition finding and the "name every production with no intake surface" briefing flag are retired in favour of attribution and completeness checks. Adds the innermost-header send-time rule and the subject-codes-are-hints rule.
 
 **v2.2, 2026-12-11**, same session: Michael ruled the email intake task IS the canonical report (*"why double it???"*). Retires the minted-instance model and the two-surface model, removes the fictitious ClickBot skeleton (verified absent from the list), re-bases the sweep and the five reconciliation classes on one task per report, adds the duplicate-key supersede rule and the rename pattern, and rewrites Authority so the hook never creates a report task.
+
+**v2.3, 2026-12-11**, same session, from the first live run (One Acts tech, 12/10): the report stalled on a missing event. Michael ruled the call instance should preempt it and that per-production events lists are being phased out for the single Production EVENTS list. The call pass now runs first and creates events; this hook links only to Production EVENTS and never creates one. Folds in the run's findings: attachment-only reports, the URL-not-ID relationship rule, the Audio rename, the note's Production EVENTS link, dedupe of pasted-twice blocks.
