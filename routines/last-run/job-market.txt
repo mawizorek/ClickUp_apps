@@ -1,15 +1,16 @@
-2026-12-08 23:20 ET  full  COMPLETE
-pass anchor: 2026-12-08 13:09
-mode: FULL MARKET (fresh pass; two scout rounds, round 2 deeper per Michael)
-lanes: 9 of 9 written to Job Census + Last Pass stamped
-new 193 | gone/expired 3 | dropped stale 1
-  PM +14 | TD +20 | SM +35 | ME +30 | OPS +14 | AUD +19 | DFT +39 | ADM +30 | PRD +11 (lane links; multi-lane seats count in each)
-summary: PASS COMPLETE root comment on the standing Job Market task (https://app.clickup.com/t/36074068/86ajtgbt3?comment=1400600000339143); roll-up https://app.clickup.com/t/36074068/86ajuhw1d?comment=1400600000339144
+2026-12-12 11:45 ET  full  COMPLETE
+pass anchor: 2026-12-12 10:19
+mode: FULL MARKET (fresh pass; build step J39 first: Fit field + For Me/Wide Market views + 3 new lanes; two scout rounds)
+lanes: 12 of 12 written to Job Census + Last Pass stamped (festival-seasonal, industry-vendors, teaching-training first pass)
+live 409 | new 66 (r1 34, r2 32) | expired 4 | Job Sources minted 1 (SupportJobs.io)
+fit (live): ACT 8 | SUMMER 19 | FORK 1 | SIDE 21 | WATCH 80 | CONTEXT 18 | OUT 262 (all 347 pre-pass rows backfilled 12-12)
+summary: PASS COMPLETE root comment on the standing Job Market task (86ajtgbt3)
 result: COMPLETE, with named deviations:
-  per-lane header/threaded blocks condensed into the PASS COMPLETE comment this pass
+  per-lane header/threaded blocks condensed into the PASS COMPLETE comment
   Job Sources Last Swept / Last Yield not updated
+  Last Verified not set (plain fetches only; Rule 7)
 owed:
-  - build session: Job Sources rows for employer-direct routes (cruise, theme parks, scenic/exhibit ATSs, higher-ed ATS, Arts Jobs UK, ArtsHub, Theatre Puget Sound, Chronicle, EDJOIN, SchoolJobs)
-  - build session: clear creation-date Last Verified on pre-12-08 rows (Rule 7 conflict)
-  - schema: Salary unit companion field (weekly/hourly pay currently description-only)
-  - URL recovery: Texas Ballet DoP, Hale ASM, Washington Chorus, Tuacahn Resident SM, Figure 53 QLab Support, Peterborough Players APM, CATF PM/TD, WVU Scene Shop Manager, Amazon Event Producer, GES remote Detailer
+  - runbook v23: lanes 10-12 in fixed order, Fit-on-write step, Fit in census schema (J39 is interim authority)
+  - job-market-evaluation.md pointer fix (carried from J37)
+  - URL recovery (mirror-only): Lincoln Center PM, KPA TD, Arena Casting/Artistic Producer, GES Detailer, UFO Asst Head of Electrics
+  - re-check next pass: Weston, Dorset, Santa Fe Opera 2027 seasonal postings
