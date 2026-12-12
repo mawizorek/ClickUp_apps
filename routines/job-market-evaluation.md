@@ -1,18 +1,30 @@
 # Job Market Evaluation Config
 
 > **What this is:** Michael's declared preferences for evaluating job-market sweep results.
-> Ricky sweeps blind from `job-market-roles.json`. Corso evaluates against THIS file.
+> Ricky sweeps per `routines/job-market-refresh.md` (v23.2+), with each lane's search contract on its
+> task in the ClickUp **Lanes** list and boards in **Job Sources**. Corso evaluates against THIS file.
 > A cold agent reads this to understand what makes a listing interesting vs noise.
 >
-> **What this is NOT:** procedure (that's the hook at `brain-config/hooks/job-routine-response.md`),
-> search config (that's `job-market-roles.json`), or earned intelligence (that's Corso's `memory.md`).
+> **What this is NOT:** procedure (that's the hook at `brain-config/hooks/job-routine-response.md`
+> and the runbook), search config (Lanes tasks + the runbook's Global constraints), the per-row
+> triage call (the runbook's **Fit rubric**, J39-J41), or earned intelligence (that's Corso's
+> `memory.md`).
 >
 > **When they conflict:** evaluation.md is the STATED baseline. Corso's memory.md is the earned
 > overlay. When they diverge, Corso names the tension rather than silently picking one.
+>
+> 🪦 **Pointer note (2026-12-12):** `job-market-roles.json` and `job-market-sources*.md` were tombstoned
+> 2026-11-22. Every reference below that used to point at them now points at the runbook or ClickUp.
+> Historical mentions in the amendment log are left as written.
 
 ---
 
 ## Career Thesis
+
+> 🔴 **Current standing position (Corso D12, `brain-config/super-agents/compass-corso/decision-log.md`):**
+> Michael stays in the UR seat; summer break (mid-May to mid-Aug) is the open window, and D13 adds
+> festival design-team seats. The runbook's Fit rubric is judged against D12, not against the arc
+> below. The thesis stays as the long arc; read it through D12.
 
 Moving FROM: Production Manager at a university program (UR International Theatre Program, Rochester NY).
 Moving TOWARD: Director of Production at a professional institution with scope, pay, and trajectory.
@@ -27,7 +39,7 @@ touring infrastructure, cultural institutions). However: educational and institu
 is credible work, and a non-academic position at a university or institution is not automatically
 disqualifying if the role itself is compelling. "Man's gotta do what a man's gotta do" energy:
 the filter exists to bias toward professional-track progression, not to wall off credible
-opportunities.
+opportunities. (K-12 employers are out entirely, J41.)
 
 > ⚠ **The thesis is the PRIMARY arc, not the only thing worth surfacing (clarified 2026-09-10).**
 > Two things now sit deliberately outside it and must not be filtered out for failing it:
@@ -48,7 +60,7 @@ opportunities.
   miles of Rochester (which reaches Syracuse and Buffalo) a role is *immediately actionable*: no
   relocation, no notice, no household disruption. That is a real advantage and the inventory had
   no way to express it. **This does not downweight anywhere else** — it adds a spotlight, it does
-  not move the search home. Radius is defined once, in `job-market-roles.json` → `global.home_base`.
+  not move the search home. Radius is defined once, in the runbook's Global constraints (**Home base**).
 - ⚠ **Honest note on the local market:** measured 2026-09-10 against Geva Theatre's own careers
   page — Rochester's flagship LORT B house had **nothing at or near Michael's level.** Its live
   postings were a costume First Hand, a Donor Engagement Officer, run crew at $16.50/hr and
@@ -71,6 +83,8 @@ opportunities.
 - **Aspirational band:** $150K+ (Director-level, institution-scale).
 - Weekly rates (SM/contract): convert and compare. $1,500/wk annualizes to ~$78K; needs to
   offer prestige access or unique experience that justifies being below the benchmark.
+  (Census rows carry the native unit in `Pay Rate` + `Pay Basis`; `Salary` holds only stated
+  annual/monthly USD.)
 
 ### Role Level
 
@@ -86,11 +100,10 @@ opportunities.
   as a primary move. **However:** ASM or PA on something cool is fine as availability work.
   Don't surface SM as a career-progression play; surface it as a network/experience side gig
   when the project is compelling.
-- **Administration, Creative Assistant, and adjacent office roles:** a potential lane under
-  consideration. Not yet active in the search config but may be added. Flag interesting finds
-  if they surface naturally.
+- **Administration, Creative Assistant, and adjacent office roles:** active since v21 as the
+  `creative-admin` lane (Lanes list). Flag interesting finds.
 - 🏠 **Overhire and show-by-show crew: EXCLUDED far away, QUALIFYING near home** (2026-09-10).
-  See the Noise-signals carve-out below and `global.exclude_overhire` in the roles config.
+  See the Noise-signals carve-out below and the runbook's **Overhire exception**.
 
 ### Flexibility
 
@@ -99,13 +112,13 @@ opportunities.
   <s>Remote and hybrid are worth noting but not required.</s> **Superseded.** Still not *required*
   — nothing is excluded for being onsite — but remote, hybrid, home-accessible and
   immediate-start roles now get called out explicitly in every pass summary under ⚡ **ACCESSIBLE**.
-  Four tags, defined in `global.highlight_tiers`: `remote` · `hybrid` · `home` · `immediate`.
+  Four tags, defined in the runbook's **Accessibility tiers**: `remote` · `hybrid` · `home` · `immediate`.
 - 🔴 **Read the diagnosis before trying to satisfy this, because the obvious fix is wrong.**
-  `include_remote` was **already true** and always had been. Remote work never appeared because
-  (a) not one keyword in any lane asks for it, and (b) every board in `job-market-sources.md` is
-  venue-bound by nature. **Measured: of 236 live rows on 2026-09-10, zero were remote or hybrid.**
-  This is a sources-and-keywords problem, not a filter problem, and it needs Scout Sage to find
-  new sources before it can be executed properly. Full directive: `global.remote_sweep`.
+  Remote was always allowed. Remote work never appeared because (a) not one keyword in any lane
+  asked for it, and (b) every board then registered was venue-bound by nature. **Measured: of 236
+  live rows on 2026-09-10, zero were remote or hybrid.** This is a sources-and-keywords problem,
+  not a filter problem. Current directive: the runbook's **Remote reality** paragraph and the
+  remote boards in Job Sources.
 - ⚠ **`remote` and `immediate` are DIFFERENT axes and must never be collapsed.** One is *where*,
   the other is *how fast to work*. A rolling-applications overhire call is `immediate` and not
   remote; a distributed CAD contract is `remote` and might have a six-week hiring process.
@@ -150,16 +163,17 @@ opportunities.
 
 - Pay below $70K with no prestige, experience, or institution justification
 - Pure academic faculty position (teaching-focused, tenure-track)
-- Manufacturing, logistics, industrial (wrong industry, should be caught by roles.json excludes)
+- Manufacturing, logistics, industrial (wrong industry, should be caught by each lane's `Exclude terms`)
 - "Production Manager" at a sub-50-seat venue with no budget
+- K-12 schools and districts (J41, out in every lane)
 - <s>Overhire or temp cover under 3 months</s> — 🏠 **AMENDED 2026-09-10. Still noise when it
   requires travel or relocation. NOT noise within ~90 miles of Rochester**, where it is
   availability income at zero relocation cost. Michael: *"i'm actually more interested in the
   geva per show overhire thing."* ⚠ **The trigger is worth remembering as a class of failure:**
-  Geva's show-by-show overhire was structurally invisible to the sweep because `exclude_overhire`
-  was a flat `true`, and Michael only saw it because he already knew about it from a July 2025
-  task. **A filter that hides a thing Michael wants is indistinguishable from that thing not
-  existing.**
+  Geva's show-by-show overhire was structurally invisible to the sweep because the old config's
+  overhire exclude was a flat `true`, and Michael only saw it because he already knew about it from
+  a July 2025 task. **A filter that hides a thing Michael wants is indistinguishable from that thing
+  not existing.**
 
 ### The prestige exception
 
@@ -170,7 +184,7 @@ opportunities.
 ### ⭐ The niche-craft exception (NEW 2026-09-10)
 
 **A rare, technically-deep role Michael is already tooled for is worth surfacing loudly even
-when it does nothing for the thesis.**
+when it does nothing for the thesis.** (In the census this is Fit `FORK`.)
 
 Established by the **Upstaging Rigging Designer** find (CAD draftsperson + project coordinator,
 $60-90K, Vectorworks + Braceworks + 50% coordination). Michael, unprompted: *"that rigging job
@@ -205,6 +219,7 @@ These are things this file CANNOT pre-seed because they require interaction:
 - <s>What "cool" means to Michael</s> — **partially answered 2026-09-10**, see the niche-craft
   exception. Working definition: rare + technically deep + already-tooled. One data point.
 - The line between "side work I'd take" and "too much distraction from the primary search"
+  (2026-12-12: Michael kept home-radius crew calls and adjunct seats in For Me, J40.)
 - 🔴 **NEW: how much the safety-credential build is actually worth pursuing.** Michael confirmed
   2026-09-10 he holds no ETCP / OSHA 30 / crowd-management certs and *wants* them: *"i don't hold
   those safety certs BUT I WANT TO."* So the OPS-safety half is a 12-18 month build, not an
@@ -228,6 +243,12 @@ These are things this file CANNOT pre-seed because they require interaction:
 
 ### Amendment log
 
+- **2026-12-12 (Michael: *"Finish the evaluation-file ... upkeep"*)** — pointer repair only, no
+  preference changed. References to the tombstoned `job-market-roles.json` (`global.home_base`,
+  `global.highlight_tiers`, `global.remote_sweep`, `global.exclude_overhire`, roles.json excludes)
+  and `job-market-sources.md` now point at the runbook (v23.2) and the Lanes / Job Sources lists.
+  Added pointers to Corso D12/D13 as the standing position, to the Fit rubric (FORK = niche-craft),
+  J40's crew-call and adjunct rulings, and J41 (K-12 out). `creative-admin` noted as an active lane.
 - **2026-09-10 (Michael, explicit approval — *"Yes, of course. Do all those things!"*)** — four
   changes, all traceable to one conversation: (1) ⚡ **accessibility highlight tier** added
   (`remote` / `hybrid` / `home` / `immediate`), superseding *"worth noting but not required"*;
