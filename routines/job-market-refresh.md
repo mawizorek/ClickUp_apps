@@ -9,8 +9,8 @@ lane_contracts: ClickUp Lanes tasks (one per role_id; description begins `Lane i
 legacy_state_dir: routines/job-market-state/ (FROZEN 2026-11-22, read-only, migrate-on-first-touch)
 last_run: routines/last-run/job-market.txt
 added: 2026-07-30
-version: 22
-model: search-first, loop-per-role, write-per-role, resumable-by-derivation
+version: 23
+model: search-first, loop-per-role, write-per-role, fit-on-write, resumable-by-derivation
 ---
 
 > ⚠️ **Frontmatter is metadata, never a switch.** `routines/schedule.md`'s table is the ONLY on/off switch
@@ -20,18 +20,24 @@ model: search-first, loop-per-role, write-per-role, resumable-by-derivation
 
 goal:       **find the jobs that are open today.** Every pass searches wide and deep for each lane, then
             restates the entire live market (same, new, disappeared) to one standing ClickUp thread, with
-            the ClickUp **Job Census** as the structured database behind it.
+            the ClickUp **Job Census** as the structured database behind it. Every row carries a `Fit`
+            call, so Michael can open **For Me** and see what applies to him, and **Wide Market** for
+            everything found.
 target:     **Job Census** list `1400600000006272` (source of truth, one task per posting per board) ·
             **Lanes** list `1400600000006271` (one task per lane: the lane's search contract + `Last Pass`) ·
             **Job Sources** list `901328152493` (one task per board) · the standing thread `86ajtgbt3`
             (read surface) · `routines/last-run/job-market.txt` (stamp).
             **Writes census rows, lane stamps, source rows and source sweep fields only. Sends nothing.**
+read views: **For Me** (Job Census view `12cwjm-70353`: Fit = ACT / SUMMER / FORK / SIDE, grouped by Fit,
+            sorted by Close Date) · **Wide Market** (view `12cwjm-70373`: every row, grouped by Fit,
+            sorted by Salary desc). Views are read surfaces; a pass never edits them.
 report-to:  DETAIL → the standing thread `86ajtgbt3`. ROLL-UP → 🧭 STANDING · Routine Ricky — Run Reports
-            · https://app.clickup.com/t/86ajuhw1d
+            · https://app.clickup.com/t/36074068/86ajuhw1d
 
 **What a cold executor reads. Nothing else.**
 
-- **This file**: the procedure, global constraints, sweep laws, evidence ladder, census schema, guardrails.
+- **This file**: the procedure, global constraints, sweep laws, evidence ladder, census schema, Fit
+  rubric, guardrails.
 - **`job-market-templates.md`**: output shape only.
 - **ClickUp, at run time**: each lane's task in [Lanes](https://app.clickup.com/36074068/v/li/1400600000006271) (keywords, levels, exclude terms,
   constraints) and the boards in [Job Sources](https://app.clickup.com/36074068/v/li/901328152493) that link that lane.
@@ -61,6 +67,7 @@ Michael: *"merge it so the next run doesn't try and store long for repo indexes.
   `production-manager` at cutover) loads its frozen TSV's `live` rows **once**, as the comparison
   baseline, the first time a pass reaches it. Reconcile the sweep against those rows, then write the
   result into the census. Graves (`gone` rows) do not migrate. After that, the TSV is never read again.
+  Lanes 10-12 (v23) never had a TSV; they start from an empty census.
 - ✅ **`production-manager` is migrated** (2026-11-21; strict recheck 2026-11-22).
 - Provenance: Decision Log **J9** and **J10**.
 
@@ -73,8 +80,8 @@ repo; ClickUp holds every piece of data the loop fills or reads.
   `Keywords`, `Levels`, `Exclude terms`, `Constraints`, source seams, dated ruling notes. Read it at the
   top of that lane. **Never read `roles.json`**; it is a tombstone.
 - 🔴 **Boards live in Job Sources.** A lane's board set = Job Sources tasks whose `Lane` relationship
-  links that lane (general boards link all nine). Entry URL, access, tier, alternate doors and yield notes
-  are on the source task.
+  links that lane (general boards link every lane). Entry URL, access, tier, alternate doors and yield
+  notes are on the source task.
 - **Global constraints, sweep laws and the evidence ladder** moved into this file (below).
 - **Contract edits** (keywords, levels, excludes) happen on the Lanes task, between passes, never mid-pass.
   A dated one-line note on the task names who ruled and when; the ruling itself goes in the Decision Log.
@@ -97,6 +104,27 @@ it all."*
   `Engagement Start`, `Engagement End`. Filled at the source for every row whose posting states them.
 - Relationship IDs of the `17tuuc…` form need the `task:` prefix when written (`task:17tuucr17h1`).
 - Provenance: Corey's census review 2026-12-09 (Agent Index row `86ajtqmqj`).
+
+## 🎯 v23: every row gets a Fit, and three lanes widen the net (2026-12-12, Michael)
+
+Michael: *"I want to make sure that after this run, I can open our job census and get a meaningful list
+of what's actually applicable to me and what's been found across a wide range. Maybe we should find some
+other lanes."*
+
+- 🔴 **`Fit` is set on every census row the pass writes, at write time.** Never blank. A row without a
+  Fit is a broken write, same as a blank `Source`. Rubric below (**🎯 Fit rubric**).
+- 🔴 **Fit is re-judged on SAME rows when the facts changed** (new pay, new window, new close date,
+  level clarified). Otherwise a SAME row keeps its Fit.
+- **No companion "why" field** (Michael ruled it out). Fit options and every field value are plain
+  words, **never emoji**.
+- **Three new lanes, appended as 10-12:** `festival-seasonal`, `industry-vendors`, `teaching-training`.
+  The fixed order grew; it did not reshuffle, so lanes 1-9 keep their positions.
+- **Excludes added to existing contracts** (on the Lanes tasks, not here): `creative-admin` drops
+  development/fundraising seats (P9); `electrician` and `audio-sound` drop shipboard and theme-park
+  crew pools (P10).
+- Provenance: Decision Log **J39** (https://app.clickup.com/36074068/docs/12cwjm-54133/12cwjm-81593). Corso's lens: `routines/job-market-evaluation.md`
+  plus `brain-config/super-agents/compass-corso/decision-log.md` D10-D13 (D12: stay in the UR seat,
+  summer-break focus; D13: festival design-team seats).
 
 ---
 
@@ -158,12 +186,16 @@ This list IS the loop. Each `role_id` maps to exactly one Lanes task (descriptio
 7. `drafting-design`
 8. `creative-admin`
 9. `producing-artistic`
+10. `festival-seasonal` (v23)
+11. `industry-vendors` (v23)
+12. `teaching-training` (v23)
 
 ⚠️ **Changing this order mid-pass corrupts a resume.** Order changes happen in a build session only.
+New lanes are appended at the end, never inserted.
 
 **Adding a lane:** Michael approves it. Create one Lanes task (status `active`, description
-`Lane id: <role_id>` + the contract fields), link its boards in Job Sources, add the id to this list in a
-build session. **No TSV, no JSON.**
+`Lane id: <role_id>` + the contract fields), link its boards in Job Sources, append the id to this list
+in a build session. **No TSV, no JSON.**
 **Retiring a lane:** requires Michael. See the no-lane-is-ever-skipped lock.
 
 ```
@@ -174,14 +206,16 @@ for each lane in the fixed order (from the resume point):
     2. read this lane's census rows         <- NOW. the thing you compare to (frozen TSV on first touch)
     3. apply exclude terms + global constraints
     4. reconcile -> SAME / NEW / GONE       <- liveness by Rule 7 only
-    5. post the lane's comment block        <- leaves E1 (anchor), E5 (timestamp), E7 (zero-yield)
-    6. MINT missing Source rows, WRITE the census, then set Last Pass <- leaves E2 + E6, the boundary
-    7. move to next lane
+    5. FIT every NEW row (and changed SAME) <- J39 rubric, never blank
+    6. post the lane's comment block        <- leaves E1 (anchor), E5 (timestamp), E7 (zero-yield)
+    7. MINT missing Source rows, WRITE the census, then set Last Pass <- leaves E2 + E6, the boundary
+    8. move to next lane
 ```
 
 **Single-lane invocation:** *"do job search for stage manager"* → resolve the name against Lanes task
-names. Same template, same depth, same census write. Does NOT stamp and does NOT satisfy the density
-floor. **Mark its header `top-up`.** A top-up sets that lane's `Last Pass` only if the sweep was complete.
+names. Same template, same depth, same census write, same Fit. Does NOT stamp and does NOT satisfy the
+density floor. **Mark its header `top-up`.** A top-up sets that lane's `Last Pass` only if the sweep was
+complete.
 
 ---
 
@@ -212,7 +246,7 @@ looking at what happened, not by reading a note that says what happened.**
    Disagreement → **trust your scan and edit the checkpoint** (Template 9).
 
 **State the outcome in your first line, with the arithmetic**, e.g. *"RESUME at `operations-safety`:
-pass 2026-08-04 13:20 has headers for 4 of 9 lanes, no PASS COMPLETE, newest comment 41 minutes ago so
+pass 2026-08-04 13:20 has headers for 4 of 12 lanes, no PASS COMPLETE, newest comment 41 minutes ago so
 it is live not abandoned."*
 
 🚫 **Never resume from a checkpoint's CONTENT.** What is captured lives in the census.
@@ -269,17 +303,19 @@ qualify.
 
 **Remote reality.** Remote never appeared because no keyword asked for it and the venue boards are
 venue-bound; the fix was sources, not a flag. Plausible remote lanes: drafting-design (strongest),
-creative-admin, producing-artistic (partial). Electrician has only a narrow show-programming exception
-(show files, timecoded pixel/LED, previz). Audio has a file-deliverable exception. Stage-manager and
-operations-safety are in-room (one narrow safety-planning probe per pass). Calibration: **3-8** remote
-rows across all lanes in a venue-board sweep.
+industry-vendors (software, support, training and inside-sales seats), teaching-training (online
+adjunct, course authoring), creative-admin, producing-artistic (partial). Electrician has only a narrow
+show-programming exception (show files, timecoded pixel/LED, previz). Audio has a file-deliverable
+exception. Stage-manager, operations-safety and festival-seasonal are in-room (one narrow
+safety-planning probe per pass). Calibration: **3-8** remote rows across all lanes in a venue-board
+sweep.
 
-**Portfolio breadth** (secondary; must not eat the nine-lane budget). Teaching targets: online adjunct,
-curriculum/instructional design, course authoring, software training, portfolio review, SME/AI
-training. Gate: Michael holds a BS and a BA, no MFA/PhD; terminal-degree postings are flagged, never
-presented as fit. Audio/writing targets: remote audio post, audio QA/listening evaluation, annotation,
-technical writing, audio SME/AI training. Gate is portfolio, not credentials. Production paperwork as a
-service and paid trade editorial returned no real market; do not re-sweep them.
+**Portfolio breadth.** Since v23 teaching and training have their own lane (`teaching-training`); its
+Lanes task holds the targets. Gate stays: Michael holds a BS and a BA, no MFA/PhD; terminal-degree
+postings are rowed with the requirement named and Fit `OUT` unless the posting waives it. Audio/writing
+targets (secondary; must not eat the lane budget): remote audio post, audio QA/listening evaluation,
+annotation, technical writing, audio SME/AI training. Gate is portfolio, not credentials. Production
+paperwork as a service and paid trade editorial returned no real market; do not re-sweep them.
 
 **Candidate credentials (for requirement matching, never for invention).**
 
@@ -300,7 +336,39 @@ engagement window has passed, it is NOTABLE prose, never a live row. Undetermine
 unconfirmed"*.
 
 **Density floor.** Under **40** total live = DECLARED FAILURE, no stamp. A tripwire, not a target; judge
-depth by source coverage. Old counts measure sweep reach, never the market.
+depth by source coverage. Old counts measure sweep reach, never the market. Rows with Fit `OUT` still
+count toward the floor; they are real live postings.
+
+---
+
+## 🎯 Fit rubric (J39), set on write
+
+`Fit` answers one question: **what does this posting mean for Michael right now?** Michael's standing
+position (Corso D12): he stays in the UR seat; summer break (mid-May to mid-Aug) is the open window.
+
+Walk the values in this order and take the **first** that applies:
+
+1. `ACT`: apply now. It fits as he stands and the application window is open.
+2. `SUMMER`: a paid seat that lands inside mid-May to mid-Aug 2027 (festival, summer stock, summer
+   opera, design-team seats per D13).
+3. `FORK`: a rare seat built on a craft he already holds (Braceworks, Eos programming, Lightwright,
+   audio engineering, Vectorworks drafting). Rare enough to weigh even against the UR seat.
+4. `SIDE`: concurrent work he can take while staying at UR: inside the home radius (overhire exception
+   included) or remote by body quote. Adjunct and part-time teaching land here when they fit.
+5. `WATCH`: a real full-time seat that would mean leaving UR. Tracked, not chased.
+6. `CONTEXT`: ED, AD, managing-director and C-suite seats. Market signal, not a target.
+7. `OUT`: everything else that still qualified as a row (terminal-degree gate, wrong discipline,
+   credential he does not hold and cannot get in the window, excluded by a lane note after rowing).
+
+- **Fit is a judgment on facts captured at the source.** Never on vibes, never on salary alone.
+- **The views do the sorting.** For Me = ACT / SUMMER / FORK / SIDE. Wide Market = all.
+- **Corso can overrule.** `job-market-evaluation.md` is the deeper lens; a Corso ruling on a row wins
+  over the executor's Fit, and the executor keeps it on later passes unless the facts change.
+- **Option ids** (for writes): ACT `b4ddd91f-16f0-4808-a8e5-504ad9af6b92` · SUMMER
+  `7c5baf94-a099-4539-8921-e977007d6349` · FORK `971124ab-5d80-4376-b692-0690b1bbe71e` · SIDE
+  `f42d913a-ea5f-4cc8-a7a3-a2ee94207b70` · WATCH `62800e6a-b75e-42d2-82f0-b6fef9c41b7b` · CONTEXT
+  `89d7158f-bc47-412e-bd43-e8050a826a5a` · OUT `0c642a54-3a42-4aa3-b7d6-1bebaa61f732`. Field id
+  `30805c08-ecd4-4450-a713-c578379a6bf5`.
 
 ---
 
@@ -331,10 +399,20 @@ re-post, not a new seat.
 - **Drafting / Design:** read theatre, experiential and remote boards before calling it thin. Sweep
   rigging vendors, employer ATSs and drafting-service routes.
 - **Creative Administration:** sweep the remote development/grants/marketing routes before calling it
-  thin. Remote is not location-free.
+  thin. Remote is not location-free. Development/fundraising seats are excluded (P9, v23).
 - **Producing / Artistic:** remote is narrow: literary/programming and explicit remote contract-producer
   routes only.
 - **Electrician / Audio / Stage Manager:** no general remote sweep; only the explicit exceptions above.
+  Shipboard and theme-park crew pools are excluded from electrician and audio (P10, v23).
+- **Festival & Summer Seasonal (v23):** summer stock, festival, summer opera and Shakespeare-festival
+  employer careers pages are the primary door; the general boards under-report them. Hiring opens in
+  winter for May-August seats, so a December pass is peak season. Capture the engagement window on
+  every row.
+- **Industry Vendors & Software (v23):** manufacturer, integrator and software-company ATSs (lighting,
+  audio, rigging, CAD/previz). Read the duties: field service, support, training, testing and
+  application-engineering seats qualify; pure sales quotas and manufacturing floor work do not.
+- **Teaching & Training (v23):** college and community-college HR portals, HigherEdJobs-style boards,
+  online adjunct and vendor-training routes. Apply the terminal-degree gate on every row.
 
 **Source upkeep (the one ClickUp write besides census and lanes).** After sweeping a board, set its
 Job Sources `Last Swept` (date) and `Last Yield` (qualifying rows this pass). If a door changed, fix
@@ -348,7 +426,8 @@ Never a markdown list, never a question to Michael.
 
 **One task per listing per board, in Job Census.** Cross-posted between boards = two tasks.
 Cross-LANE = one task with several `Lane` links. **Shared fields are defined at the Space level** (CV and
-Applications) and inherited; the v22 pay and window fields are list-scoped on Job Census.
+Applications) and inherited; the v22 pay and window fields and the v23 `Fit` field are list-scoped on
+Job Census.
 
 **Task name:** `Org · Title`. Add `(Board)` only to tell apart two board rows of the same seat.
 
@@ -360,6 +439,8 @@ from the list, use `expired` and flag it in NOTABLE; never invent a status.
 
 - `Posting URL` (url): **THE validity gate AND the dedupe key. No URL = no row.** Before creating a
   row, query the census for that URL; a match is SAME, never a second row.
+- `Fit` (dropdown, v23): `ACT` / `SUMMER` / `FORK` / `SIDE` / `WATCH` / `CONTEXT` / `OUT`, per the
+  **🎯 Fit rubric**. 🔴 **Never blank on a row the pass wrote.** Plain words, no emoji, no "why" field.
 - `Lane` (relationship → Lanes, multi): the home lane first, plus every other lane it serves. A real
   job no lane covers = no row; it goes in NOTABLE with the config gap named.
 - `Source` (relationship → Job Sources): 🔴 **never blank (v22).** The board it was found on, or
@@ -400,6 +481,7 @@ reported that lane. Never set it for a partial sweep. The description is the lan
 `Posting URL` · `salary` → verbatim in the description + `Salary` floor · `level` / `friction` /
 `accessibility` → the same-named fields · `status` `live` → `live`, `acted` → `live` + `Application`,
 `gone` → not migrated. **`Last Verified` stays blank on migration** unless a Rule 7 check is run.
+Migrated rows get a `Fit` on write like any other.
 
 - ⚠️ **The schema and the lane contracts may only change in a BUILD session, never inside a pass**
   (README rule 7). Minting a missing relationship TARGET (a Job Sources row) is not a schema change.
@@ -410,9 +492,9 @@ Board codes (descriptions and legacy ids) are the `Code` field on each Job Sourc
 
 ## 🎯 Target profile
 
-**Per lane:** the Lanes task contract. **Across lanes:** Global constraints above. Evaluation (what makes
-a listing INTERESTING rather than QUALIFYING) lives in `routines/job-market-evaluation.md`, Corso's, not
-the executor's.
+**Per lane:** the Lanes task contract. **Across lanes:** Global constraints above. **For Michael:** the
+Fit rubric above. Evaluation (what makes a listing INTERESTING rather than QUALIFYING) lives in
+`routines/job-market-evaluation.md`, Corso's, not the executor's.
 
 - **Geography: ANYWHERE.** Relocation live. Remote included. Part-time and contract are IN.
 - **Level: ALL** except pure overhire/day-call (outside the home exception).
@@ -426,7 +508,7 @@ the executor's.
 ### Pre-loop
 
 1. 🔀 **RUN THE RESUME SCAN.** State FRESH or RESUME-at-`<role_id>` in your first line, with the arithmetic.
-2. **Read the nine Lanes tasks in the fixed order** (one query on the Lanes list; descriptions are the
+2. **Read every active Lanes task in the fixed order** (one query on the Lanes list; descriptions are the
    contracts). Dated rulings: the Decision Log, only when proposing a change someone may have settled.
 3. **If RESUMING:** start at the derived lane. Do NOT re-sweep a lane with a header AND `Last Pass` =
    the current anchor. Keep the ORIGINAL pass anchor on every remaining header. Edit any stale checkpoint
@@ -451,6 +533,7 @@ the executor's.
      Sweep laws.
    - 🏷️ **Capture `Accessibility`, requirements, pay basis/rate and live-window facts AT THE SOURCE**,
      while the posting is open. None can be reconstructed later, and `remote` cannot be inferred at all.
+     They are also what the Fit call stands on.
 7. **NOW read this lane's census rows**: `query_tasks` on Job Census where `Lane` links this lane's
    task and status = `live`. Every row with more than one `Lane` link is an `↔️ ALSO` pointer.
    **First touch** (no census rows for the lane): read its frozen TSV's `live` rows once instead.
@@ -463,24 +546,29 @@ the executor's.
    - Existing row simply not re-found = a GONE *candidate* for NOTABLE. **Never GONE off a missed
      search, an unreachable board or a stale cache.**
    - Qualifies but no lane fits = NOTABLE, with the config gap named. **No row.**
+9a. 🎯 **FIT (v23).** Every NEW row gets a Fit from the rubric. Every SAME row whose captured facts
+    changed gets re-judged; an unchanged SAME row keeps its Fit. A SAME row found with Fit blank (a
+    pre-v23 straggler) gets one now. A Corso-ruled Fit stands unless the facts changed.
 10. **Post the lane's comment block** per `job-market-templates.md`: header as ROOT **including the
     zero-yield line and the machine anchor** (capture its comment ID), then SAME · ALSO · each NEW
-    individually · GONE · NOTABLE as threaded replies. Each NEW reply links its census task. If the sweep
-    turns up more after the header goes up, **edit the header.**
+    individually · GONE · NOTABLE as threaded replies. Each NEW reply links its census task and names
+    its Fit. If the sweep turns up more after the header goes up, **edit the header.**
 11. 💾 **WRITE THE CENSUS, then stamp the lane.** In this order:
     a0. 🔗 **Mint missing relationship targets first (v22).** Every board this lane's NEW rows cite that
        has no Job Sources task gets one now, with its `Lane` links. No confirmation.
     a. **NEW** → one Job Census task per row, status `live`, every field the posting supports, `Source`
-       always set. Check the `Posting URL` dedupe first.
+       and `Fit` always set. Check the `Posting URL` dedupe first.
     b. **First touch only** → create the baseline's still-live rows the same way, with a `Legacy id:`
-       line. Graves stay in the TSV.
+       line and a `Fit`. Graves stay in the TSV.
     c. **SAME verified** → `Last Verified` = today. **SAME unverified** → leave it, or clear a stale one.
+       Either way, write any Fit change from 9a.
     d. **GONE** → status `gone` (or `expired` if the close date passed), dated one-line closure-proof
-       note in the description, `Last Verified` cleared.
+       note in the description, `Last Verified` cleared. Fit stays as it was (history).
     e. **Sources** → `Last Swept` and `Last Yield` on every board swept for this lane.
     f. Bulk changes go through `query_tasks UPDATE` (preview, then apply; inside a scheduled pass the
-       routine's own write authority applies; interactively, follow the 5+ confirmation rule).
-       Relationship and per-row number/date fields cannot go through UPDATE; write them per row.
+       routine's own write authority applies; interactively, follow the 5+ confirmation rule). Fit is a
+       single-value dropdown, so batch Fit changes as one UPDATE per Fit value. Relationship and
+       per-row number/date fields cannot go through UPDATE; write them per row.
     g. **Only after a0-e land:** set this lane's `Last Pass` = the pass anchor, and only if the sweep was
        complete. That stamp IS the boundary.
 12. **Repeat from step 6.** **A lane with a header but no block, or a block but no `Last Pass`, is a
@@ -491,8 +579,12 @@ the executor's.
 13. **Density check.** Under 40 total live = **DECLARED FAILURE**: name which sources were blocked or
     thin and what retry was attempted, and do NOT stamp. Written census rows stay written.
 14. **Lane-misfits**: list them in the PASS SUMMARY with the config gap named.
+14a. 🎯 **Fit sweep (v23).** Query live census rows with `Fit` blank. Any found: fit them now and name
+     the count in the summary. Zero blank is the only passing state.
 15. **Post 📋 PASS SUMMARY** as a ROOT comment (Template 6) **carrying the pass anchor**. Compute
-    `Sessions` and both elapsed figures from comment timestamps. Include ⚡ Spotlight and ACCESSIBLE.
+    `Sessions` and both elapsed figures from comment timestamps. Include ⚡ Spotlight, ACCESSIBLE and a
+    **FOR ME** block: every live ACT row named and linked, then the SUMMER / FORK / SIDE rows new this
+    pass, then a link to the For Me view.
 16. **Post 🔌 SOURCES** as a reply to the summary, then edit the summary to add the link. Build it from
     E6 and E7, not from memory. Keep ✅ yielded · ⚪ swept-zero · 🕐 stale · ⚠️ degraded · ❌ not-hit
     **all distinct.** Name every Job Sources row minted this pass.
@@ -501,8 +593,8 @@ the executor's.
     `YYYY-MM-DD HH:MM` ET **of when it landed.** Per THE STAMP LAW: complete pass stamps · blocked board
     with the inventory landed is a PARTIAL and stamps with the gap named · **below-floor, aborted or
     top-up does NOT stamp.** This one-line file is the only repo write a pass makes.
-19. **Post the roll-up** to 🧭 STANDING · Routine Ricky — Run Reports (https://app.clickup.com/t/86ajuhw1d), linking the pass
-    summary and the Job Census. Include the `Ledger:` line.
+19. **Post the roll-up** to 🧭 STANDING · Routine Ricky — Run Reports (https://app.clickup.com/t/36074068/86ajuhw1d), linking the pass
+    summary, the Job Census and the For Me view. Include the `Ledger:` line.
 
 ### If you must stop mid-loop
 
@@ -545,6 +637,17 @@ checkpoint; write it to the census.
   target).** Don't ask. Create it, link it, name it in SOURCES.
 - 🔴 **You are about to put a weekly/hourly/monthly rate into `Salary`.** `Pay Basis` + `Pay Rate`.
 - **You are about to guess a day for a month-only engagement window.** Leave the date fields blank.
+
+**The v23 fit and lane rules:**
+
+- 🔴 **You are about to write a census row with `Fit` blank.** Run the rubric first.
+- 🔴 **You are about to add an emoji to a Fit option, a field value or any proposed label.** Plain words.
+- 🔴 **You are about to add a "why" field or a Fit rationale field.** Ruled out.
+- **You are about to mark a seat `ACT` whose window is closed, or `SUMMER` whose engagement falls
+  outside mid-May to mid-Aug.** Re-walk the rubric.
+- **You are about to overwrite a Corso-ruled Fit when the facts have not changed.** Leave it.
+- **You are about to stop the loop at lane 9.** The order runs to 12.
+- **You are about to insert a new lane mid-list instead of appending it.** Append only.
 
 **Standing:**
 
@@ -589,10 +692,11 @@ checkpoint; write it to the census.
 
 - **Pick this up** ("pick this up" on the standing task): Resume Scan first, then a fresh full loop or a
   resume. The primary door.
-- **Full loop** ("run job market refresh", or the cadence is due): all nine lanes in the fixed order.
-- **Single lane** ("do job search for [lane]"): one lane, same depth, `top-up`, no stamp.
+- **Full loop** ("run job market refresh", or the cadence is due): every lane in the fixed order, 1
+  through 12.
+- **Single lane** ("do job search for [lane]"): one lane, same depth, same Fit, `top-up`, no stamp.
 - **Add lane** ("add [lane] to job search"): Michael approves → create the Lanes task + Job Sources
-  links → add to the fixed order in a build session → run that lane.
+  links → append to the fixed order in a build session → run that lane.
 
 ---
 
@@ -608,6 +712,14 @@ checkpoint; write it to the census.
 
 ## Changelog
 
+- **v23 (2026-12-12):** `Fit` dropdown (ACT / SUMMER / FORK / SIDE / WATCH / CONTEXT / OUT) set on every
+  row at write time, re-judged on SAME rows when facts change, never blank; no "why" field, no emoji
+  (Michael). Fit rubric section, step 9a, step 14a Fit sweep, FOR ME block in the pass summary, v23
+  guardrails. For Me and Wide Market views named as read surfaces. Lanes 10-12 appended:
+  `festival-seasonal`, `industry-vendors`, `teaching-training`, with source seams. P9 (creative-admin
+  development/fundraising) and P10 (electrician/audio shipboard and theme-park pools) excludes noted;
+  they live on the Lanes tasks. Portfolio-breadth teaching targets moved to the teaching lane.
+  Provenance: J39.
 - **v22 (2026-12-09):** `Source` never blank; Employer-direct (ATS) row for employer routes; missing
   Job Sources rows (and any missing relationship target) minted on the spot before the row that needs
   them, without asking (Michael). New list-scoped fields `Pay Basis`, `Pay Rate`, `Engagement Start`,
