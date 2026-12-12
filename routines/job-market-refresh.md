@@ -9,7 +9,7 @@ lane_contracts: ClickUp Lanes tasks (one per role_id; description begins `Lane i
 legacy_state_dir: routines/job-market-state/ (FROZEN 2026-11-22, read-only, migrate-on-first-touch)
 last_run: routines/last-run/job-market.txt
 added: 2026-07-30
-version: 23.1
+version: 23.2
 model: search-first, loop-per-role, write-per-role, fit-on-write, resumable-by-derivation
 ---
 
@@ -147,6 +147,18 @@ applied rows still showed as asks.
 - Provenance: Decision Log **J40**; session record: Mira + Workshop, Job Census usefulness review
   (https://app.clickup.com/t/36074068/17tuucr1tr4).
 
+## 🏫 v23.2: K-12 is out (2026-12-12, Michael)
+
+Michael, on the Penfield spring musical PM: *"definitely NOT doing that Penfield job,"* then ruled it
+applies to every K-12 seat.
+
+- 🔴 **K-12 schools and districts are `OUT` in every lane.** Public and private schools, charter and
+  arts-magnet schools, school districts, BOCES, and district-run programs (summer ones included). Row
+  them if they otherwise qualify (the density floor counts them), Fit `OUT`, never For Me.
+- Not K-12: colleges, universities, conservatories and community colleges (teaching-training lane),
+  and theatres that run youth education alongside a professional season.
+- Provenance: Decision Log **J41**.
+
 ---
 
 ## 🔴 THE THREE RULES v18 EXISTS FOR (2026-08-31)
@@ -227,7 +239,7 @@ for each lane in the fixed order (from the resume point):
     2. read this lane's census rows         <- NOW. the thing you compare to (frozen TSV on first touch)
     3. apply exclude terms + global constraints
     4. reconcile -> SAME / NEW / GONE       <- liveness by Rule 7 only
-    5. FIT every NEW row (and changed SAME) <- J39/J40 rubric, never blank, Michael's calls locked
+    5. FIT every NEW row (and changed SAME) <- J39/J40/J41 rubric, never blank, Michael's calls locked
     6. post the lane's comment block        <- leaves E1 (anchor), E5 (timestamp), E7 (zero-yield)
     7. MINT missing Source rows, WRITE the census, then set Last Pass <- leaves E2 + E6, the boundary
     8. move to next lane
@@ -297,7 +309,7 @@ it is live not abandoned."*
 
 **Search scope.** Geography anywhere · relocation live · remote, part-time and contract IN · academic
 not excluded (tenure-track only if a genuine step up) · internships OUT · overhire, day-call and
-show-by-show crew work OUT by default.
+show-by-show crew work OUT by default · **K-12 schools and districts OUT (v23.2)**.
 
 **Overhire exception (Michael, 2026-09-10).** Inside the home radius, show-by-show work QUALIFIES and
 gets rowed: no relocation, no notice, availability income Michael can take. Rate is not the test and
@@ -362,13 +374,14 @@ count toward the floor; they are real live postings.
 
 ---
 
-## 🎯 Fit rubric (J39, tightened by J40), set on write
+## 🎯 Fit rubric (J39, tightened by J40 and J41), set on write
 
 `Fit` answers one question: **what does this posting mean for Michael right now?** Michael's standing
 position (Corso D12): he stays in the UR seat; summer break (mid-May to mid-Aug) is the open window.
 
 Walk the values in this order and take the **first** that applies:
 
+0. **K-12 gate (J41).** A K-12 school, district, BOCES or district-run program is `OUT`. Stop here.
 1. `ACT`: apply now. It fits as he stands, AND the application window closes within about three weeks or
    is rolling. **Never a full-time annual seat** (that is WATCH, or FORK for rare craft). ACT is this
    week's homework, nothing else.
@@ -379,12 +392,12 @@ Walk the values in this order and take the **first** that applies:
 3. `FORK`: a rare seat built on a craft he already holds (Braceworks, Eos programming, Lightwright,
    audio engineering, Vectorworks drafting). Rare enough to weigh even against the UR seat.
 4. `SIDE`: concurrent work he can take while staying at UR: inside the home radius (overhire exception
-   included) or remote by body quote. Adjunct and part-time teaching land here when they fit.
+   included) or remote by body quote. Adjunct and part-time college teaching land here when they fit.
 5. `WATCH`: a real full-time seat that would mean leaving UR. Tracked, not chased.
 6. `CONTEXT`: ED, AD, managing-director and C-suite seats. Market signal, not a target.
-7. `OUT`: everything else that still qualified as a row (terminal-degree gate, wrong discipline,
-   credential he does not hold and cannot get in the window, crew-level summer seat, excluded by a lane
-   note after rowing).
+7. `OUT`: everything else that still qualified as a row (K-12 employer, terminal-degree gate, wrong
+   discipline, credential he does not hold and cannot get in the window, crew-level summer seat,
+   excluded by a lane note after rowing).
 
 - **Fit is a judgment on facts captured at the source.** Never on vibes, never on salary alone.
 - **ACT decays.** A SAME row whose window has slipped past three weeks out, or closed, is re-walked.
@@ -443,7 +456,8 @@ re-post, not a new seat.
   audio, rigging, CAD/previz). Read the duties: field service, support, training, testing and
   application-engineering seats qualify; pure sales quotas and manufacturing floor work do not.
 - **Teaching & Training (v23):** college and community-college HR portals, HigherEdJobs-style boards,
-  online adjunct and vendor-training routes. Apply the terminal-degree gate on every row.
+  online adjunct and vendor-training routes. Apply the terminal-degree gate on every row. K-12 school
+  and district boards are not swept (v23.2).
 
 **Source upkeep (the one ClickUp write besides census and lanes).** After sweeping a board, set its
 Job Sources `Last Swept` (date) and `Last Yield` (qualifying rows this pass). If a door changed, fix
@@ -534,7 +548,8 @@ Fit rubric above. Evaluation (what makes a listing INTERESTING rather than QUALI
 - **Geography: ANYWHERE.** Relocation live. Remote included. Part-time and contract are IN.
 - **Level: ALL** except pure overhire/day-call (outside the home exception).
 - **OUT:** manufacturing/industrial/logistics · crew calls, single-day overhire, internships · academic
-  tenure-track (unless a genuine step up) · each lane's `Exclude terms`.
+  tenure-track (unless a genuine step up) · K-12 schools and districts (v23.2) · each lane's
+  `Exclude terms`.
 
 ---
 
@@ -581,11 +596,11 @@ Fit rubric above. Evaluation (what makes a listing INTERESTING rather than QUALI
    - Existing row simply not re-found = a GONE *candidate* for NOTABLE. **Never GONE off a missed
      search, an unreachable board or a stale cache.**
    - Qualifies but no lane fits = NOTABLE, with the config gap named. **No row.**
-9a. 🎯 **FIT (v23, v23.1).** Every NEW row gets a Fit from the rubric. Every SAME row whose captured facts
-    changed gets re-judged, and every ACT row is re-checked against the three-week window. An unchanged
-    SAME row keeps its Fit. A SAME row found with Fit blank (a pre-v23 straggler) gets one now. A
-    Corso-ruled Fit stands unless the facts changed. 🔴 **A Michael-set Fit is never touched**; changed
-    facts on it go to NOTABLE.
+9a. 🎯 **FIT (v23, v23.1, v23.2).** Every NEW row gets a Fit from the rubric, K-12 gate first. Every
+    SAME row whose captured facts changed gets re-judged, and every ACT row is re-checked against the
+    three-week window. An unchanged SAME row keeps its Fit. A SAME row found with Fit blank (a pre-v23
+    straggler) gets one now. A Corso-ruled Fit stands unless the facts changed. 🔴 **A Michael-set Fit is
+    never touched**; changed facts on it go to NOTABLE.
 10. **Post the lane's comment block** per `job-market-templates.md`: header as ROOT **including the
     zero-yield line and the machine anchor** (capture its comment ID), then SAME · ALSO · each NEW
     individually · GONE · NOTABLE as threaded replies. Each NEW reply links its census task and names
@@ -696,6 +711,11 @@ checkpoint; write it to the census.
 - **You are about to name a row `<platform> client (confidential)`.** Name the deliverable.
 - **You are about to point someone outside at For Me.** Share Wide Market.
 
+**The v23.2 K-12 rule:**
+
+- 🔴 **You are about to give a K-12 school, district, BOCES or district-run program any Fit but `OUT`.**
+  K-12 is out in every lane (Michael, J41).
+
 **Standing:**
 
 - **You are about to write a status into prose.** Only a board swept with zero yield needs stating.
@@ -759,6 +779,10 @@ checkpoint; write it to the census.
 
 ## Changelog
 
+- **v23.2 (2026-12-12):** K-12 schools, districts, BOCES and district-run programs are `OUT` in every
+  lane (Michael, after ruling out the Penfield spring musical PM). K-12 gate added as step 0 of the Fit
+  rubric, to the search scope, the target profile and the teaching-training seam, plus a guardrail.
+  Provenance: J41.
 - **v23.1 (2026-12-12):** Workshop review of For Me (Mira + the seven + Corso + Corey), verdict ADJUST.
   ACT gets a time test (window inside about three weeks or rolling) and never covers a full-time annual
   seat; SUMMER gets a lead-seat level floor (crew-level summer seats are OUT); a Michael-set Fit is
