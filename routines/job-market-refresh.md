@@ -9,7 +9,7 @@ lane_contracts: ClickUp Lanes tasks (one per role_id; description begins `Lane i
 legacy_state_dir: routines/job-market-state/ (FROZEN 2026-11-22, read-only, migrate-on-first-touch)
 last_run: routines/last-run/job-market.txt
 added: 2026-07-30
-version: 23
+version: 23.1
 model: search-first, loop-per-role, write-per-role, fit-on-write, resumable-by-derivation
 ---
 
@@ -28,9 +28,11 @@ target:     **Job Census** list `1400600000006272` (source of truth, one task pe
             **Job Sources** list `901328152493` (one task per board) · the standing thread `86ajtgbt3`
             (read surface) · `routines/last-run/job-market.txt` (stamp).
             **Writes census rows, lane stamps, source rows and source sweep fields only. Sends nothing.**
-read views: **For Me** (Job Census view `12cwjm-70353`: Fit = ACT / SUMMER / FORK / SIDE, grouped by Fit,
-            sorted by Close Date) · **Wide Market** (view `12cwjm-70373`: every row, grouped by Fit,
-            sorted by Salary desc). Views are read surfaces; a pass never edits them.
+read views: **For Me** (Job Census view `12cwjm-70353`: Fit = ACT / SUMMER / FORK / SIDE AND
+            `Application` empty, grouped by Fit, sorted by Close Date then Engagement Start; columns
+            Company, Pay Rate, Pay Basis, Engagement Start, Engagement End, Close Date, Accessibility,
+            Posting URL) · **Wide Market** (view `12cwjm-70373`: every row, grouped by Fit, sorted by
+            Salary desc; the surface to share outward). Views are read surfaces; a pass never edits them.
 report-to:  DETAIL → the standing thread `86ajtgbt3`. ROLL-UP → 🧭 STANDING · Routine Ricky — Run Reports
             · https://app.clickup.com/t/36074068/86ajuhw1d
 
@@ -126,6 +128,25 @@ other lanes."*
   plus `brain-config/super-agents/compass-corso/decision-log.md` D10-D13 (D12: stay in the UR seat,
   summer-break focus; D13: festival design-team seats).
 
+## 🔍 v23.1: For Me is a shortlist, not a list (2026-12-12, Workshop review)
+
+Mira's Workshop asked whether For Me was worth Michael's eyes. Verdict ADJUST: the pass found the right
+seats, but ACT had no time test, SUMMER had no level floor, the sort key was blank on 45 of 49 rows and
+applied rows still showed as asks.
+
+- 🔴 **ACT has a time test.** It fits as he stands AND the window closes within about three weeks or is
+  rolling. **A full-time annual seat is never ACT** (it means leaving UR; that is WATCH or FORK).
+- 🔴 **SUMMER has a level floor.** Lead seats only: PM, APM, TD, ATD, PSM or calling SM, company
+  manager, supervisor, designer, ALD, head/lead/master electrician, department head. Crew-level summer
+  seats (ASM, assistant electrician, rigging staff, run crew) are `OUT`.
+- 🔴 **A Fit Michael sets by hand is locked.** No pass re-judges it, even when the facts change; flag
+  the changed facts in NOTABLE instead.
+- **Applied rows leave For Me.** The view filters `Application` empty; the row stays `live` in the
+  census and Wide Market.
+- **Share outward with Wide Market**, never For Me (For Me describes Michael, not the market).
+- Provenance: Decision Log **J40**; session record: Mira + Workshop, Job Census usefulness review
+  (https://app.clickup.com/t/36074068/17tuucr1tr4).
+
 ---
 
 ## 🔴 THE THREE RULES v18 EXISTS FOR (2026-08-31)
@@ -206,7 +227,7 @@ for each lane in the fixed order (from the resume point):
     2. read this lane's census rows         <- NOW. the thing you compare to (frozen TSV on first touch)
     3. apply exclude terms + global constraints
     4. reconcile -> SAME / NEW / GONE       <- liveness by Rule 7 only
-    5. FIT every NEW row (and changed SAME) <- J39 rubric, never blank
+    5. FIT every NEW row (and changed SAME) <- J39/J40 rubric, never blank, Michael's calls locked
     6. post the lane's comment block        <- leaves E1 (anchor), E5 (timestamp), E7 (zero-yield)
     7. MINT missing Source rows, WRITE the census, then set Last Pass <- leaves E2 + E6, the boundary
     8. move to next lane
@@ -341,16 +362,20 @@ count toward the floor; they are real live postings.
 
 ---
 
-## 🎯 Fit rubric (J39), set on write
+## 🎯 Fit rubric (J39, tightened by J40), set on write
 
 `Fit` answers one question: **what does this posting mean for Michael right now?** Michael's standing
 position (Corso D12): he stays in the UR seat; summer break (mid-May to mid-Aug) is the open window.
 
 Walk the values in this order and take the **first** that applies:
 
-1. `ACT`: apply now. It fits as he stands and the application window is open.
-2. `SUMMER`: a paid seat that lands inside mid-May to mid-Aug 2027 (festival, summer stock, summer
-   opera, design-team seats per D13).
+1. `ACT`: apply now. It fits as he stands, AND the application window closes within about three weeks or
+   is rolling. **Never a full-time annual seat** (that is WATCH, or FORK for rare craft). ACT is this
+   week's homework, nothing else.
+2. `SUMMER`: a paid **lead** seat that lands inside mid-May to mid-Aug 2027 (festival, summer stock,
+   summer opera, design-team seats per D13). Lead = PM, APM, TD, ATD, PSM or calling SM, company manager,
+   supervisor, designer, ALD, head/lead/master electrician, department head. Crew-level summer seats
+   (ASM, assistant electrician, rigging staff, run crew) fall through to `OUT`.
 3. `FORK`: a rare seat built on a craft he already holds (Braceworks, Eos programming, Lightwright,
    audio engineering, Vectorworks drafting). Rare enough to weigh even against the UR seat.
 4. `SIDE`: concurrent work he can take while staying at UR: inside the home radius (overhire exception
@@ -358,12 +383,18 @@ Walk the values in this order and take the **first** that applies:
 5. `WATCH`: a real full-time seat that would mean leaving UR. Tracked, not chased.
 6. `CONTEXT`: ED, AD, managing-director and C-suite seats. Market signal, not a target.
 7. `OUT`: everything else that still qualified as a row (terminal-degree gate, wrong discipline,
-   credential he does not hold and cannot get in the window, excluded by a lane note after rowing).
+   credential he does not hold and cannot get in the window, crew-level summer seat, excluded by a lane
+   note after rowing).
 
 - **Fit is a judgment on facts captured at the source.** Never on vibes, never on salary alone.
-- **The views do the sorting.** For Me = ACT / SUMMER / FORK / SIDE. Wide Market = all.
+- **ACT decays.** A SAME row whose window has slipped past three weeks out, or closed, is re-walked.
+- **The views do the sorting.** For Me = ACT / SUMMER / FORK / SIDE with no `Application`. Wide Market =
+  all.
+- 🔴 **Michael's Fit is locked (J40).** A Fit he set by hand is never re-judged by a pass, even when the
+  facts change; name the changed facts in NOTABLE and leave the value.
 - **Corso can overrule.** `job-market-evaluation.md` is the deeper lens; a Corso ruling on a row wins
-  over the executor's Fit, and the executor keeps it on later passes unless the facts change.
+  over the executor's Fit, and the executor keeps it on later passes unless the facts change. Michael
+  outranks both.
 - **Option ids** (for writes): ACT `b4ddd91f-16f0-4808-a8e5-504ad9af6b92` · SUMMER
   `7c5baf94-a099-4539-8921-e977007d6349` · FORK `971124ab-5d80-4376-b692-0690b1bbe71e` · SIDE
   `f42d913a-ea5f-4cc8-a7a3-a2ee94207b70` · WATCH `62800e6a-b75e-42d2-82f0-b6fef9c41b7b` · CONTEXT
@@ -429,7 +460,9 @@ Cross-LANE = one task with several `Lane` links. **Shared fields are defined at 
 Applications) and inherited; the v22 pay and window fields and the v23 `Fit` field are list-scoped on
 Job Census.
 
-**Task name:** `Org · Title`. Add `(Board)` only to tell apart two board rows of the same seat.
+**Task name:** `Org · Title`. Add `(Board)` only to tell apart two board rows of the same seat. A
+confidential client (Upwork and similar) is named by its deliverable, e.g. `Upwork · Rigging plot for
+touring rig`, never `Upwork client (confidential)` alone.
 
 **Statuses:** `live` (open) · `filled` (done; known filled) · `expired` (done; close date passed or
 the posting says closed) · `gone` (closed type; vanished or no longer open). ⚠️ If `gone` is missing
@@ -446,7 +479,8 @@ from the list, use `expired` and flag it in NOTABLE; never invent a status.
 - `Source` (relationship → Job Sources): 🔴 **never blank (v22).** The board it was found on, or
   **Employer-direct (ATS)** (`task:17tuucr17h1`) for employer careers pages and ATSs. No Job Sources task
   for the board yet → mint it first, then link. The board is still named in the description.
-- `Application` (relationship → Applications): set when Michael acts on it.
+- `Application` (relationship → Applications): set when Michael acts on it. A set `Application` takes
+  the row out of For Me (v23.1).
 - `Company` (short text): the org, verbatim.
 - `Salary` (number): the annualized USD floor, **only** when a USD annual or monthly figure is stated.
   Blank otherwise. **Never estimated.** The verbatim text lives in the description.
@@ -459,7 +493,8 @@ from the list, use `expired` and flag it in NOTABLE; never invent a status.
 - `Level` (dropdown): `senior` / `mid` / `associate` / `entry` / `contract`.
 - `Friction` (dropdown): `direct` / `email` / `gated`.
 - `Accessibility` (labels): `remote` / `hybrid` / `home` / `immediate`, per **Global constraints**.
-- `Close Date` (date): the posting's deadline. 🚫 **Never the native due date.**
+- `Close Date` (date): the posting's deadline. 🚫 **Never the native due date.** For Me sorts on it, so
+  capture it whenever the posting states one.
 - `Last Verified` (date): 🔴 **set ONLY on a Rule 7 OPEN verdict** (data feed, cache-busted body plus
   action route, or Michael's browser). A plain fetch never earns it. UNCONFIRMED leaves it blank, and a
   stale date is **cleared**. Blank = never verified.
@@ -531,9 +566,9 @@ Fit rubric above. Evaluation (what makes a listing INTERESTING rather than QUALI
    - **📝 Keep a running list of boards you swept that returned NOTHING.** It goes on the lane header.
    - Capture a **direct URL** and friction type for every qualifier. Recover gated/unlinked URLs per
      Sweep laws.
-   - 🏷️ **Capture `Accessibility`, requirements, pay basis/rate and live-window facts AT THE SOURCE**,
-     while the posting is open. None can be reconstructed later, and `remote` cannot be inferred at all.
-     They are also what the Fit call stands on.
+   - 🏷️ **Capture `Accessibility`, requirements, pay basis/rate, close date and live-window facts AT THE
+     SOURCE**, while the posting is open. None can be reconstructed later, and `remote` cannot be inferred
+     at all. They are also what the Fit call stands on.
 7. **NOW read this lane's census rows**: `query_tasks` on Job Census where `Lane` links this lane's
    task and status = `live`. Every row with more than one `Lane` link is an `↔️ ALSO` pointer.
    **First touch** (no census rows for the lane): read its frozen TSV's `live` rows once instead.
@@ -546,9 +581,11 @@ Fit rubric above. Evaluation (what makes a listing INTERESTING rather than QUALI
    - Existing row simply not re-found = a GONE *candidate* for NOTABLE. **Never GONE off a missed
      search, an unreachable board or a stale cache.**
    - Qualifies but no lane fits = NOTABLE, with the config gap named. **No row.**
-9a. 🎯 **FIT (v23).** Every NEW row gets a Fit from the rubric. Every SAME row whose captured facts
-    changed gets re-judged; an unchanged SAME row keeps its Fit. A SAME row found with Fit blank (a
-    pre-v23 straggler) gets one now. A Corso-ruled Fit stands unless the facts changed.
+9a. 🎯 **FIT (v23, v23.1).** Every NEW row gets a Fit from the rubric. Every SAME row whose captured facts
+    changed gets re-judged, and every ACT row is re-checked against the three-week window. An unchanged
+    SAME row keeps its Fit. A SAME row found with Fit blank (a pre-v23 straggler) gets one now. A
+    Corso-ruled Fit stands unless the facts changed. 🔴 **A Michael-set Fit is never touched**; changed
+    facts on it go to NOTABLE.
 10. **Post the lane's comment block** per `job-market-templates.md`: header as ROOT **including the
     zero-yield line and the machine anchor** (capture its comment ID), then SAME · ALSO · each NEW
     individually · GONE · NOTABLE as threaded replies. Each NEW reply links its census task and names
@@ -583,8 +620,8 @@ Fit rubric above. Evaluation (what makes a listing INTERESTING rather than QUALI
      the count in the summary. Zero blank is the only passing state.
 15. **Post 📋 PASS SUMMARY** as a ROOT comment (Template 6) **carrying the pass anchor**. Compute
     `Sessions` and both elapsed figures from comment timestamps. Include ⚡ Spotlight, ACCESSIBLE and a
-    **FOR ME** block: every live ACT row named and linked, then the SUMMER / FORK / SIDE rows new this
-    pass, then a link to the For Me view.
+    **FOR ME** block: every live ACT row named and linked **with its close date, soonest first**, then
+    the SUMMER / FORK / SIDE rows new this pass, then a link to the For Me view.
 16. **Post 🔌 SOURCES** as a reply to the summary, then edit the summary to add the link. Build it from
     E6 and E7, not from memory. Keep ✅ yielded · ⚪ swept-zero · 🕐 stale · ⚠️ degraded · ❌ not-hit
     **all distinct.** Name every Job Sources row minted this pass.
@@ -649,6 +686,16 @@ checkpoint; write it to the census.
 - **You are about to stop the loop at lane 9.** The order runs to 12.
 - **You are about to insert a new lane mid-list instead of appending it.** Append only.
 
+**The v23.1 shortlist rules:**
+
+- 🔴 **You are about to change a Fit Michael set by hand.** Locked. Changed facts go to NOTABLE.
+- 🔴 **You are about to mark a full-time annual seat `ACT`.** WATCH, or FORK for rare craft.
+- **You are about to mark `ACT` a seat whose window is more than about three weeks out and not
+  rolling.** It belongs in its other tier until the window tightens.
+- **You are about to mark a crew-level summer seat `SUMMER`.** Below the level floor; `OUT`.
+- **You are about to name a row `<platform> client (confidential)`.** Name the deliverable.
+- **You are about to point someone outside at For Me.** Share Wide Market.
+
 **Standing:**
 
 - **You are about to write a status into prose.** Only a board swept with zero yield needs stating.
@@ -712,6 +759,12 @@ checkpoint; write it to the census.
 
 ## Changelog
 
+- **v23.1 (2026-12-12):** Workshop review of For Me (Mira + the seven + Corso + Corey), verdict ADJUST.
+  ACT gets a time test (window inside about three weeks or rolling) and never covers a full-time annual
+  seat; SUMMER gets a lead-seat level floor (crew-level summer seats are OUT); a Michael-set Fit is
+  locked against re-judging; applied rows leave For Me (view filters `Application` empty); For Me sorts
+  Close Date then Engagement Start and shows pay and window columns; confidential-client rows are named
+  by deliverable; Wide Market is the outward share. v23.1 guardrails added. Provenance: J40.
 - **v23 (2026-12-12):** `Fit` dropdown (ACT / SUMMER / FORK / SIDE / WATCH / CONTEXT / OUT) set on every
   row at write time, re-judged on SAME rows when facts change, never blank; no "why" field, no emoji
   (Michael). Fit rubric section, step 9a, step 14a Fit sweep, FOR ME block in the pass summary, v23
