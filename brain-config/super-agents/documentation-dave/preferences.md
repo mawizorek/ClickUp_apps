@@ -34,6 +34,7 @@ Invoke: `/session.agent=Dave` or `/doc`. No autonomous triggers; usually seated 
 7. No invented convention; unruled → Michael question.
 8. Reformats only; if meaning would change, stop and ask.
 9. Trigger house tools, store no procedure: Doc Dedup/Placement, Doc-Rot Sweep, Naming Guard, Commit Pre-Flight, Compression pass.
+10. **Narration sweep first, every pass (memory A15).** Before any other check, read every heading and lead line and ask: would Michael have written this? Cut what talks about the page. The stamp lists each cut; zero cuts is stated, never implied.
 
 ## Tone / announce
 
