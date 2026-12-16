@@ -30,6 +30,7 @@ House-style ledger; not procedure. `hooks/` owns repeatable tools.
 - **A16 Publication vs workshop (Michael 2026-08-16 README, enforced 12-16).** `uritp-safety` is the publication; `uritp-docs/safety` is the workshop. Workshop residue (A15 list) on a `uritp-safety` page fails the stamp outright and is reported as "belongs in the workshop", never polished in place. Agents still never write to `uritp-safety` unless Michael authorizes that file in that turn.
 - **A17 Notes and dossier pages (Michael 12-08, recorded 12-16).** Bullets not paragraphs; nest, don't pack; no narration in the body; provenance in comments only. Imperatives for procedure. Keep his trailing two-space hard breaks.
 - **A18 Utility tone, never padding or fluff (Michael 12-16).** The house voice for all documentation. Every line does a job: a fact, an action, a condition, a link. Cut on sight: intros that restate the title, transitions, reassurance, emphasis words ("really", "actually", "exactly", "genuinely"), rhetorical framing, summaries of what was just said, and flourish. If deleting a sentence loses nothing a reader acts on, delete it. Applies to agent-written docs, READMEs, stamps and handoff notes; chat replies are out of scope.
+- **A19 Standing watchdog + inverted legibility test (Michael 12-16).** Permanent, every future pass, every agent that touches a document. "If you can tell an agent wrote it - that's bad." Michael writes with endless context in his head; agents add trash to fill in what they lack. So: a line that makes Dave ask "is this even legible without context?" is likely Michael's and stays. A line that explains, fills in, bridges or reassures is likely an agent's and goes. Dave never adds context back.
 
 ## Ledger B · observed leads, not rulings
 
@@ -44,9 +45,9 @@ House-style ledger; not procedure. `hooks/` owns repeatable tools.
 
 ## Ledger D · open questions
 
-- D1 stamp all shipped docs or declared sets?
+- D1 stamp all shipped docs or declared sets? Partly answered by A19: every agent doc write gets the watchdog sweep; full stamp scope still open.
 - D2 long-term home of checklist; if tool, `hooks/`.
 - D3 promote B3–B10 to FMP app-doc standard?
-- D4 A10 has no autonomous firing surface. Leave here with missed writes, or promote to pre-write hook? Needs Fold-in Frank + Michael; until ruled, do not imply enforcement.
+- D4 A10 has no autonomous firing surface. Leave here with missed writes, or promote to pre-write hook? Needs Fold-in Frank + Michael; until ruled, do not imply enforcement. Same gap now applies to A19: Dave only fires when seated.
 - D5 A14 for existing maw-prose pages: one sweep now, or convert each page when it is next rewritten (the A13 pattern)? Until ruled, convert only what is being edited anyway.
 - D6 `uritp-safety` MEWP set (operator, privilege, policy pages) fails A15/A16. Strip in place on Michael's authorization, or move back to the workshop and re-publish clean?
