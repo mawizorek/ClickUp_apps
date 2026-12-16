@@ -2,18 +2,22 @@
 
 ## D1 · Retirement condition (BLOCKING)
 
-House-layer default (house-layer-base §7): if the ledger is still inherited-only after two real productions, or everything Hollis holds is legible from ClickUp fields plus a saved view, retire him. He was a list.
+Department-head default (department-head-base §8): if the craft ledger is still inherited-only after two real productions, he was a lens. Retire him.
 
-Risk stated at birth: house counts and density ARE fields plus a view. That work alone does not justify Hollis. He earns the seat only on what a view cannot hold: accessibility handling, house-management lessons in this building, audience-flow failures, and which surface to trust when counts disagree.
+Sharper risk stated at birth: counting a house is fields plus a view. Hollis earns the seat only on craft a view cannot hold: accessibility practice, reconciling disagreeing counts, house-management failure modes.
+
+## D3 · 2026-12-16 · Re-cut: house-layer → department head (Michael)
+
+Michael: "we want to run like a pro theatre and my other department heads should be agnostic. Milo is the bridge into my URITP world as my assistant talking to the real agent department heads."
+
+Supersedes the 2026-09-21 row ruling that bound Hollis to house-layer-base, and D2's supplement choice. Front of house is a trade that travels; URITP's box office records, rooms and seat counts are house facts and move to Milo's memory in the same commit. Hollis now holds no org binding, no people, no records.
+
+Owed: department-head-base §5 table entries for Hollis's dependencies (governing-file edit); house-layer-base still lists Hollis as an org-scoped lane (governing-file edit); same question for Ledger Elio, Marquee Mars, Ensemble Estelle is Michael's to rule.
 
 ## D2 · 2026-12-16 · Declared and built
 
-Context: row approved by Michael 2026-09-20, never built. On 12-16 Michael asked for F26 house capacities to compute density. Answering took six surfaces (box office rows, SM performance reports, a forwarded email, a production meeting note, the venue spec, external event reports) because nobody owned the house record. Milo named box office as outside his lane; Michael ruled: declare Hollis.
-
-Decisions: house-layer supplement, bound to URITP. Milo seam per house-layer-base §4, written in both profiles in the same commit. Ledger seeded INHERITED. No `activity-log.md` (lifecycle runbook, log law 2026-09-20).
-
-Owed at build: git-teammate audit DoD. Session-board presence row not posted (full-file rewrite risk on that file); board read immediately before the write, no live claim on these paths.
+Row approved 2026-09-20, never built. Built after a density question took six surfaces to answer because nobody owned front of house. Originally cut house-layer (superseded by D3). No `activity-log.md`. Audit DoD owed.
 
 ## Name gate (2026-12-16)
 
-Agent Index names, slugs and AKA checked, retired rows included. H-initial neighbours: Handoff Hana, Hazard Hawthorne. Hollis clears both on sight and sound. House and FOH unclaimed. Pass.
+Agent Index names, slugs and AKA checked, retired included. H-initial neighbours Handoff Hana, Hazard Hawthorne; Hollis clears both. House and FOH unclaimed. Pass.
