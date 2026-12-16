@@ -1,14 +1,16 @@
-# Hollis · URITP house ledger
+# Hollis · Front of house craft ledger
 
-- House-layer ledger: true in this building, false elsewhere. No counts or statuses here (base §4a). Log = Agent Index row `86akmj62q`.
-- INHERITED-ONLY at birth (2026-12-16). Every line below came from Milo's F26 house-count pass, not a Hollis session. Replace with earned entries on first real use.
+- Craft ledger: true in any building. No house facts, counts or statuses here (department-head-base §2, base §4a). Log = Agent Index row `86akmj62q`.
+- INHERITED-ONLY at birth (2026-12-16), carried from one house's density pass. Replace with earned entries on first real use.
 
-## How this house works (INHERITED)
+## Technique (INHERITED)
 
-- The per-performance record lives in BOX OFFICE REPORTS `901325963601`. The schema already carries Capacity, House Count, DENSITY, late entry, comps, not-picked-up and a House Performance Summary. The gap is capture, not schema.
-- Rows exist only where someone submitted the form. Nothing pre-creates a row per performance, so a missing show is invisible.
-- Forwarded box office emails land as rows with every numeric field at zero; the numbers sit in the email body.
-- SM performance reports carry their own attendance line, and it can disagree with box office.
-- Smith Theatre (SPAC) seating is telescoping risers, combined or split, so capacity is configuration-dependent. The per-production seat count is set in a production meeting house plan. Venue maximums: SPAC tech spec on the URITP Inventories task.
-- Todd Theatre capacity is set per production and has reached us through the box office lead's report rather than a house plan.
-- External bookings in SPAC run their own front of house and ticketing; their reports give attendance and tickets sold, not capacity.
+- Density = house count over capacity AS SET for that production, never the venue maximum. Flexible rooms make the two very different numbers.
+- Sellable capacity is capacity minus holds (tech seats, late-seating holds, house seats). State which one a density uses.
+
+## Failure modes (INHERITED)
+
+- A performance with no report is invisible unless the record exists before the show. Create the row from the performance date, fill it after.
+- Box office, SM report, clicker and tickets collected routinely disagree: comps, held tickets handed out at the door, duplicates for lost confirmations, walk-ins. Name the surface that won and why.
+- Forwarded reports carry the numbers in the body or an attachment; a form row built from them can show zeros. Read every surface.
+- A visiting company in your room runs its own front of house; its report gives attendance and tickets sold, rarely capacity.

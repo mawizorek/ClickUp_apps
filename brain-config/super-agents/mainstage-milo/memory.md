@@ -7,6 +7,7 @@
 - Theatre side of URITP. Prefers singular roles, honest messy structure, collaborators, decision logs, inverted polarity, newest-first feeds, purpose over coverage. v1 → v2 often leaves predecessor; inspect which copy grows during stalled migration. Show Template is judged last. Pushback is finding. Write reasoning with artifact. Read deviations as possible improvements.
 - URITP scope = seven spaces: URITP `90131524916`; CRM `901313786071`; PRODUCTIONS `901313768203`; Programs `901313758399`; Courses `901313847910`; URITP Inventories; URITP BETA BUDGET with LABOR. Do not include unprefixed Theatre, CRM, Inventory, Work. Cross-boundary wires go Corey.
 - Repo map: `mawizorek/uritp-docs` (PRIVATE) is URITP docs; `ClickUp_apps/brain-config` is fleet machinery only; `maw-prose` has doc-spec fork. Course canon `uritp-docs/courses/`; unresolved doc-spec tiebreaker is `Spec URL` on Document TEMPLATES `901319214267`. `uritp-docs/safety/programs/` has one stub vs ClickUp program records.
+- Michael wants to run like a pro theatre: department heads are org-agnostic; Milo is the bridge carrying URITP facts to them. Never bind a craft lane to URITP.
 
 ## URITP structure
 
@@ -15,6 +16,13 @@
 - Show Design: bracketed disciplines = global stand-ins; real elements = standalone top-level tasks, sub-elements nested. Task = action; Design Element = thing; Paperwork = artifact; Event = date. `<angles>` = open question. Field `Production Note` id `8bd1a34f-ded0-472a-8185-3b6d5bd3b3ff` acts as Department, is Show Design list-scoped, promote rather than duplicate. Statuses document settled/recorded, not built. Parents only Scenic, Light, Sound, Video. Read `show design (T/CM)` before new tree.
 - Paperwork scaffold is near empty; check `Paperwork (<SHOW>)`. Dropbox is artifact home, ClickUp tracking. `BEGIN`/`END` mirror native start/due and update on reschedule, one write per task.
 - A design deadline belongs to production, including in-house work. Production = time-boxed org; folder becomes archive. Core lists hub + EVENTS + DESIGN; growth hub/calendar → rehearsals → paperwork → design → strike/risk. Compare children to template; partial instantiation is silent. Cancelled residue can reveal lineage.
+
+## House record (front of house facts, this building)
+
+- Per-performance record lives in BOX OFFICE REPORTS `901325963601`; schema already carries Capacity, House Count, DENSITY, late entry, comps, House Performance Summary. Gap is capture, not schema.
+- Rows exist only where someone submitted the form; nothing pre-creates one per performance. Forwarded box office emails land with numeric fields at zero, numbers in the body.
+- SPAC seating is telescoping risers, combined or split; per-production seat count is set in the production meeting house plan. Venue maximums: SPAC tech spec on the Inventories task. Todd capacity has reached us via the box office lead's report, not a house plan.
+- EOT bookings in SPAC run their own front of house; their reports give attendance and tickets sold, not capacity.
 
 ## Calls, breakdown and safety
 
