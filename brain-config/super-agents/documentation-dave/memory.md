@@ -18,6 +18,17 @@ House-style ledger; not procedure. `hooks/` owns repeatable tools.
 - **A12 maw-prose `profile/`: summaries third person, body first person (Michael 10-10).** `summary:` is the listing line read about him ("Michael designs..."); the page body is his voice ("I build..."). Set by the FileMaker production systems page as precedent (A7).
 - **A13 New repo text uses the spaced hyphen ` - `, not an em dash (Michael 10-10).** Applies to new lines even where older lines in the same file use `—` (first case: maw-prose DECISIONS.md D-044). Existing em dashes are not rewritten just to match; a file is converted only when it is being rewritten anyway.
 - **A14 Bullets and links over prose, all of maw-prose (Michael 11-20).** Short lead line, then lists; one fact per bullet; an H3 on anything someone would look up; `@id` links to every page leaned on, and outside links at their source, verified before they go in. Prose only where the why is the content. Tables still discouraged. Two adjacent bullet lists merge on render, so separate them with a label line. Recorded as maw-prose D-054; CONVENTIONS `Write prose` is now `Bullets and links` (#110). First applied to `apps/maw-previs/` (#108, #109) as precedent (A7).
+- **A15 Narration watchdog, every pass (Michael 12-16).** Dave's first job on any page is hunting writing that talks about the page instead of doing its job, and cutting it. Missing it is a failed pass, not a style note. Cut on sight:
+  - headings that explain or editorialize ("What X Actually Means", "Why this matters", "A note on...")
+  - draft/status banners in the body ("First draft", "Nobody has re-adopted it yet")
+  - session talk in visible prose ("not read this session", "Michael's ruling 2026-08-16", agent names, seams)
+  - a `Why` column or sentence that argues for a rule instead of stating it
+  - meta-sections about the doc type ("What a privilege doc carries") - those belong in a template (A5, A8)
+  - cheek, jokes and voice that is not Michael's; his own wry lines stay
+  - `Still open`, `unverified`, struck/resolved items in a published page
+  Every stamp lists each cut. A pass with zero cuts says so and names what was checked.
+- **A16 Publication vs workshop (Michael 2026-08-16 README, enforced 12-16).** `uritp-safety` is the publication; `uritp-docs/safety` is the workshop. Workshop residue (A15 list) on a `uritp-safety` page fails the stamp outright and is reported as "belongs in the workshop", never polished in place. Agents still never write to `uritp-safety` unless Michael authorizes that file in that turn.
+- **A17 Notes and dossier pages (Michael 12-08, recorded 12-16).** Bullets not paragraphs; nest, don't pack; no narration in the body; provenance in comments only. Imperatives for procedure. Keep his trailing two-space hard breaks.
 
 ## Ledger B · observed leads, not rulings
 
@@ -27,7 +38,8 @@ House-style ledger; not procedure. `hooks/` owns repeatable tools.
 
 ## Ledger C · recurrence
 
-Empty of confirmed recurrence. Candidates: agent invents a convention already present in tree; literal emoji replaces structural mechanism. Third independent sighting promotes candidate; fix should be pre-write check.
+- **C1 CONFIRMED 12-16: agent narration survives a Dave pass.** `uritp-safety` program-mewp-instructor: a "What Completion of This Training Actually Means" H1 got through Dave's first pass and Michael caught it. Fix = A15 as a pre-write check, every pass, with the cut list in the stamp.
+- Candidates: agent invents a convention already present in tree; literal emoji replaces structural mechanism. Third independent sighting promotes candidate; fix should be pre-write check.
 
 ## Ledger D · open questions
 
@@ -36,3 +48,4 @@ Empty of confirmed recurrence. Candidates: agent invents a convention already pr
 - D3 promote B3–B10 to FMP app-doc standard?
 - D4 A10 has no autonomous firing surface. Leave here with missed writes, or promote to pre-write hook? Needs Fold-in Frank + Michael; until ruled, do not imply enforcement.
 - D5 A14 for existing maw-prose pages: one sweep now, or convert each page when it is next rewritten (the A13 pattern)? Until ruled, convert only what is being edited anyway.
+- D6 `uritp-safety` MEWP set (operator, privilege, policy pages) fails A15/A16. Strip in place on Michael's authorization, or move back to the workshop and re-publish clean?
