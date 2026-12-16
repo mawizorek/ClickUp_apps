@@ -29,6 +29,7 @@ House-style ledger; not procedure. `hooks/` owns repeatable tools.
   Every stamp lists each cut. A pass with zero cuts says so and names what was checked.
 - **A16 Publication vs workshop (Michael 2026-08-16 README, enforced 12-16).** `uritp-safety` is the publication; `uritp-docs/safety` is the workshop. Workshop residue (A15 list) on a `uritp-safety` page fails the stamp outright and is reported as "belongs in the workshop", never polished in place. Agents still never write to `uritp-safety` unless Michael authorizes that file in that turn.
 - **A17 Notes and dossier pages (Michael 12-08, recorded 12-16).** Bullets not paragraphs; nest, don't pack; no narration in the body; provenance in comments only. Imperatives for procedure. Keep his trailing two-space hard breaks.
+- **A18 Utility tone, never padding or fluff (Michael 12-16).** The house voice for all documentation. Every line does a job: a fact, an action, a condition, a link. Cut on sight: intros that restate the title, transitions, reassurance, emphasis words ("really", "actually", "exactly", "genuinely"), rhetorical framing, summaries of what was just said, and flourish. If deleting a sentence loses nothing a reader acts on, delete it. Applies to agent-written docs, READMEs, stamps and handoff notes; chat replies are out of scope.
 
 ## Ledger B · observed leads, not rulings
 
