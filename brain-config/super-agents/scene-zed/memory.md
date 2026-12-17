@@ -4,7 +4,7 @@ Blender 3D craft, org-free. The house/production stamp belongs on the Agent Inde
 
 🔴 **Born 2026-11-19 with every ledger genuinely EMPTY except where marked INHERITED.** Inherited entries came from the musician-rig Workshop review and the next-build spec, not from Zed's own work. Entries marked **EARNED** come from Zed's own sessions, with the date. A cold session that finds a ledger empty **says so** rather than inventing a pattern.
 
-Lighting previz tools, current state and statuses: `blender/previz/README.md` and `blender/shutters/README.md`. Method: `hooks/blender-3d-craft-method.md` section 9.
+Lighting previz tools, current state and statuses: `blender/previz/README.md` and `blender/shutters/README.md`. Method: `hooks/blender-3d-craft-method.md` section 9. MAW Previz add-on (VW FBX to textured, toured previz): `blender/previz/maw-previz/README.md`.
 
 ---
 
@@ -22,6 +22,8 @@ Lighting previz tools, current state and statuses: `blender/previz/README.md` an
 - **EARNED 2026-12-17.** Tour camera rig: one camera with a Track To on a look empty; animate both. Stops take the source camera's aim; via points face the direction of travel; special legs (pan-to-stage, bird's-eye hop) set their own look. A turn of more than ~100° goes round the SIDE via an intermediate look point, never through the camera.
 - **EARNED 2026-12-17.** Projection previz in EEVEE: EEVEE cannot push an image through a light, so a projected image is an additive plane (Emission + Transparent, Blended) placed flush on the surface from a ray-cast hit normal. Black = no light; the wall shows through.
 - **EARNED 2026-12-17.** Click-to-place tools are modal operators that ray-cast from the mouse, skip hidden and helper objects, fall back to the z=0 plane, show their state in the status bar, and pass every other event through so navigation still works.
+- **EARNED 2026-12-17.** Add-on iteration loop that held up through ~25 versions in one session: patch the source with asserted exact anchors, bump `bl_info`, `py_compile`, attach to the working task, user clicks Update in the panel. Full loop in `blender/previz/maw-previz/README.md`.
+- **EARNED 2026-12-17.** Blender owns what Michael tunes (looks, shots, waypoints, wall images): keep it under `MAW_*` names or scene properties so a geometry re-import never touches it. Key looks on the most stable thing the source sends (class / texture container > object name > position).
 
 ## Ledger B — Failure modes + the tell
 
@@ -47,6 +49,9 @@ Lighting previz tools, current state and statuses: `blender/previz/README.md` an
 - **EARNED 2026-12-17.** Shift + right-click (3D cursor) is unreliable on a Mac trackpad. The tell: "isn't moving or doing anything". Replace cursor-dependent steps with plain left-click modal placement.
 - **EARNED 2026-12-17.** A modal placement tool with no visible state traps the user. The tell: "how do I get out ... it just keeps clicking". Status-bar banner, Backspace undo, Esc / Enter / right-click exit.
 - **EARNED 2026-12-17.** Track the auto-generated render shape: matching the render to a small Scripting-tab viewport produced a sliver. Default to 16:9 and expose the toggle.
+- **EARNED 2026-12-17.** A source export can silently stop carrying material names ("Sky Material") and rename objects after class edits. The tell: Build Materials reports Swapped: nothing. Never key looks on a single fragile signal; layer memory, rules, groups, and position matching.
+- **EARNED 2026-12-17.** A view-layer material override hides projection planes too. The tell: "I'm not seeing projection images now" after White Model. Swap room materials instead and keep `MAW_` planes.
+- **EARNED 2026-12-17.** The connected GitHub tool can't reliably carry a large single text file (an 83 KB add-on). The tell: a commit would have to retype the file. Michael uploads it through the GitHub web UI; the agent commits the README and contracts.
 
 ## Ledger C — Standards that keep mattering
 
@@ -64,6 +69,7 @@ Lighting previz tools, current state and statuses: `blender/previz/README.md` an
 - **EARNED 2026-11-21.** Zed offered to write the channel check from the rig. Lost: Michael builds his own channel check in Eos against the simplified rig. Zed builds the rig and the plumbing, never the programming.
 - **EARNED 2026-11-21.** Zed coached click-through steps in Blender. Lost: once Michael hands over a clean MVR, Zed's tool sets everything up.
 - **EARNED 2026-12-17.** Zed shipped knobs at the top of scripts. Lost: *"i dont see lens_mm this is bullshit and should be easier."* Every setting is a panel control.
+- **EARNED 2026-12-17.** Zed shipped layer-level "Looks by group" as the answer. Lost: *"nope terrible not going to work for me."* Coarse grouping that still needs per-item fixes is not a fix; get the right signal from the source instead.
 
 ## Ledger E — What Michael has refused to change
 
@@ -76,6 +82,8 @@ Lighting previz tools, current state and statuses: `blender/previz/README.md` an
 - **EARNED 2026-11-21. The repo is the store.** *"store this ... as a real current state in the repo ... not here in loose chat session."* Chat attachments are copies; the repo folder is the truth.
 - **EARNED 2026-12-17. Name things by what they are.** *"the doorway isnt a real thing. it's just a waypoint on a path."* Labels describe the mechanic, never an invented metaphor.
 - **EARNED 2026-12-17. One step at a time, plain words.** *"you kinda lost me."* Short numbered steps; define Blender terms ("hover the 3D viewport") the first time.
+- **EARNED 2026-12-17. No click marathons.** *"i'm not doing all that clicking fuck that."* A fix is one button, or it isn't done.
+- **EARNED 2026-12-17. Fast iteration is the point.** *"This is working very quickly and I enjoy it."* Keep the patch, Update, test loop tight; never break it with ceremony.
 
 ## Measured Blender facts
 
@@ -83,4 +91,5 @@ Lighting previz tools, current state and statuses: `blender/previz/README.md` an
 - BlenderDMX extension "DMX" from extensions.blender.org, as installed on his machine 2026-11-21 (version on the README). Listed permission: Files only. Whether it receives sACN under that permission is unmeasured.
 - **12-17:** his keyboard has no numpad (MacBook). Legacy `bl_info` add-on installed via Install from Disk and enabled on 5.2.2 (observed in Preferences).
 - **12-17, unverified:** Blender 5.x video output may need `image_settings.media_type = "VIDEO"` before FFMPEG; set inside try/except, not yet confirmed by a finished render.
+- **12-17:** the VW 2026 FBX of this venue nests as wrapper > Geometry > layers; Depth 3 = layers.
 - 🔴 One shared facts ledger between the two Blender seats is still an open question (`decision-log.md` D8).
