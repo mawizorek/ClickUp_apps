@@ -18,6 +18,7 @@ Add approved asset: date · asset · landed palette/weight/style · quote if rul
 - 2026-11-19 · URITP musician performer (direction locked) · style E "Brancusi": one turned ovoid per bone, no hand/foot/face detail. "oh i see the generic yet convincing shapes that were put together to make that persona." Read test: "kinda like a scarecrow or a tin man."
 - 2026-11-20 · performer v4.1 + set v5.0 · "much much better." Blunt turned-object caps, rounder head, mitt hands; props in the same form language with waisted string outlines and role-based greys.
 - 2026-11-21 · performer v4.3 (direction) · smooth lofted surfaces, fewer visible vertex lines, "not necessarily spherical."
+- 2026-12-17 · homebrew previz texture maps · quiet procedural noise maps read as "good stuff"; color matched to a paint chip beats color sampled from a photo (the photo's depth came from shade, not the paint).
 
 ## Ledger B Rejections
 
@@ -39,6 +40,7 @@ Add durable refusal + reason.
 - 2026-11-19 · performer v3.0 · "does not look very thoughtfully built anymore." Uniform tubes, box torso, egg head. v3.2 anatomy pass: "still not sold ... trying too hard maybe?" Rule: commit to a stylization system, never add anatomy detail.
 - 2026-11-20 · performer v4.1 feet · "i dont like their feet." Real bugs: feet rolled onto their edges (frame took 'up' from FRONT on toed-out feet) and the heel never reached the floor, leaving an ankle peg. Rule: feet take 'up' from the floor at rest; sole flat at z=0 under the heel.
 - 2026-11-21 · v4.3 preview · "Made it worse!" He was judging Vera's flat-per-triangle preview, not Blender. Rule: preview with a renderer that can show the property being asked about (true smooth shading for a smoothness fix), or say it can't.
+- 2026-12-17 · first Opera screen map · too dark and too blue, built from a guess before reading the vendor page. Rule: pull the manufacturer's spec (gain, color, roll width) before authoring a map of a named product.
 
 ## Ledger C Delivered assets
 
@@ -55,15 +57,19 @@ Pointers only: date · asset · format · URL · project. All on ClickUp task MA
 - 2026-11-05 · bison parts kit v1 (filled outline shapes) · ZIP of SVGs · https://app.clickup.com/t/17tuucqu1e7 · Becoming Curious (rejected: fills, outlined line)
 - 2026-11-06 · bison Grease Pencil kit v2 (centerline paths, no fill) · ZIP of SVGs · https://app.clickup.com/t/17tuucqu1e7 · Becoming Curious (verdict pending)
 - 2026-11-21 · URITP musician set: performer v4.3 + props v5.0 · code-built GLB + Blender scripts · repo `blender/musicians/` (source of truth) · URITP previz (performer approved direction; props smooth pass pending)
+- 2026-12-17 · crown molding scenic section 3'x3' · interactive artifact + SVG · https://app.clickup.com/36074068/artifact/12cwjm-70453 · scenic (profile is an interpretation of an elevation photo; cove vs ogee unruled)
+- 2026-12-17 · homebrew previz texture maps (cyc, Opera screen, scrim, navy / dusty blue / Blue Mist paint, carpet tile, burgundy carpet, VCT, painted pine) + wall test card · JPG/PNG color, bump, mask, roughness · ClickUp MAW-1071 · previz
 
 ## Ledger D Measured tooling
 
 Remeasured 2026-11-05; remeasure before relying.
 
 - Present: `cairosvg`, `shapely`, `numpy`, `PIL`, `matplotlib` mplot3d, `ffmpeg`. SVG to PNG proven; frame-by-frame SVG rig render to MP4 proven 2026-11-05.
-- Absent: binaries `blender`, `inkscape`, `rsvg-convert` (rechecked 2026-11-05). Blender import tests run on Michael's machine, not in sandbox. 2026-10-08 absent list (`trimesh`, `pygltflib`, `numpy-stl`, `open3d`, `pyvista`, `cadquery`, `solidpython`, `manifold3d`, `svgwrite`, `svgpathtools`, `scikit-image`, `openscad`) not rechecked.
+- Absent: binaries `blender`, `inkscape`, `rsvg-convert` (rechecked 2026-11-05; `blender` absent again 2026-12-17). Blender import tests run on Michael's machine, not in sandbox. 2026-10-08 absent list (`trimesh`, `pygltflib`, `numpy-stl`, `open3d`, `pyvista`, `cadquery`, `solidpython`, `manifold3d`, `svgwrite`, `svgpathtools`, `scikit-image`, `openscad`) not rechecked.
 - 2026-11-21 · matplotlib mplot3d shades per face only: it cannot show smooth shading and misleads on any smoothness question. A numpy z-buffer renderer with interpolated normals (`source/render_smooth.py`) can. scipy ConvexHull + PCHIP and a hand-written GLB writer proven.
+- 2026-12-17 · seamless maps from FFT-filtered noise (periodic by construction) proven; prove seams with a 2x2 tiled contact sheet.
 
 ## Ledger E inherited/unverified
 
 - Dark themes default; palette tokens in `mawizorek/maw-themes`, not yet read.
+- 2026-12-17 · Michael's image apps are the Craft suite (PhotoCraft, VectorCraft, EffectCraft, DesignCraft, PrintCraft, LightCraft, FilmCraft), not Adobe. Menu paths unknown; give app-agnostic specs (pixel size, background, export format, sRGB).
