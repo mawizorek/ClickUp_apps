@@ -31,7 +31,14 @@ Before answering, classify DOCUMENT state (travels with file), MACHINE state (us
 - Catalogue ≠ diagnosis; derive from symptoms. Correct fix in wrong order can lose data. Never claim size direction before measuring.
 - Duplicate source of truth is a recurring defect; collapse it. Michael silently deletes stale surfaces and parks sequencing issues.
 - Do not mistake missing vocabulary for missing practice; do not treat defaults as hazards without checking.
+- **2026-12-17 · texture naming UNRULED.** Proposed `Family-Material-Variant` (e.g. `Floor-VCT-12-GreyCream`); Michael's own resources use another grammar (`TIME_Deck_Linolium`, `SPAC_Material_*`). Do not apply the proposal as a standard until ruled.
+
+## Measured · re-verify on any VW or Blender version change
+
+- **2026-12-17 · VW 2026 material editor.** Michael works in the physical material editor (RS-prefixed properties). It has NO Reflectivity shader slot: shine = Specular > Roughness (low = shiny), maps go in as Image on any property. Recipes written for legacy Renderworks shaders (Color / Reflectivity / Transparency / Bump) must be translated before he can use them. Ask which editor he is in before writing a recipe.
+- **2026-12-17 · FBX export.** Physical-material image maps do not survive FBX; materials arrive in Blender grey with names only. Renderworks Cameras DO survive with correct position and aim (plan-correct, origin contract held), but lens data does not (every camera read 50 mm).
+- **2026-12-17 · Image color tint** exists on the Image color shader (multiplies, darkens only). Fine for a quick shift; a regenerated map is the durable fix.
 
 ## Pointers
 
-`gates/repo-referent-gate.md` · `hooks/naming-proposal-guard.md` · `agents/size-sally.md` · `agents/foldin-frank.md` · `hooks/source-freshness-gate.md` · `gates/tool-fluency-floor.md` · working task `URITP-4421` · Load Board `https://app.clickup.com/36074068/artifact/12cwjm-64473` · `uritp-docs` authoring `00-authoring/` + `template-docs/_template.md`.
+`gates/repo-referent-gate.md` · `hooks/naming-proposal-guard.md` · `agents/size-sally.md` · `agents/foldin-frank.md` · `hooks/source-freshness-gate.md` · `gates/tool-fluency-floor.md` · working task `URITP-4421` · Load Board `https://app.clickup.com/36074068/artifact/12cwjm-64473` · `uritp-docs` authoring `00-authoring/` + `template-docs/_template.md` · texture set + recipes: ClickUp `{VWX}{ Renderworks Textures }` (MAW-1071).
