@@ -1,14 +1,14 @@
 ---
 id: morning-briefing
 kind: hook
-version: 1.6
+version: 1.7
 status: LIVE (phase 1 — manual fire, no scheduler exists)
 steward: Mainstage Milo (URITP is his organization; the brief is his house report)
 execution: ownerless — any agent in a session may run it (Doc-Rot-Sweep precedent)
 born: 2026-09-02
 repo: mawizorek/ClickUp_apps@main (brain-config, PUBLIC)
 sidecar: brain-config/hooks/morning-briefing.orientation.md — LOAD IT TOO
-pre-pass: brain-config/hooks/call-normalization.md THEN brain-config/hooks/report-normalization.md — both fire BEFORE the briefing blocks
+pre-pass: brain-config/hooks/call-normalization.md THEN brain-config/hooks/report-normalization.md THEN brain-config/hooks/event-naming-normalization.md — all three fire BEFORE the briefing blocks
 report-to: 🟢 Agent Activity Board — a run comment, same shape as a Ricky run report
 ---
 
@@ -39,6 +39,11 @@ to attach to. The briefing then reports what both processed. **A morning briefin
 that skips the pre-pass will report on reports and calls it could have already
 fixed.** Reports added v1.4, 2026-09-15; calls added v1.5; order flipped v1.6, both
 2026-12-11.
+
+🔴 **PASS 3: `event-naming-normalization.md`.** Runs after calls and reports, because
+those create events. Normalizes every open Production EVENTS name to
+`{CODE}{ Display Name } N` and reports schema findings. The rename automation is
+off (2026-12-18); this pass IS the naming. Added v1.7.
 
 **Invocation:** `/morning` · `/wake` · `/briefing` · "morning briefing" ·
 "wake me up" · "what's the state of the shows."
@@ -350,7 +355,8 @@ write never blocks the report.
    relationships. Reports authorized 2026-09-15 by Michael, calls 2026-11-16,
    call-created events 2026-12-11. 🚫 Never marks Notes Done (that is Michael's
    confirmation), never sets `GCal STATUS`, and never creates an event no call
-   names.
+   names. **Event naming** (`event-naming-normalization.md`, 2026-12-18): renames,
+   Display Name fills, `unlinked` / `name-drift` tags; its own Authority block governs.
 
 🚫 **NEVER:** send anything (the email send lock stands) · touch
 any external calendar (scheduling is ClickUp tasks with start/due dates, always)
@@ -377,7 +383,9 @@ Header line: date · lookback window ACTUALLY RETURNED · days since last brief 
     that calls people and has no call. Reports: how many normalized, how many notes
     created (with links). Flags for unmatched emails, unattributable intake tasks
     and unexpected notes. This is a maintenance receipt, not a finding.
-    **Specs: `call-normalization.md`, `report-normalization.md`.**
+    Then the naming pass: renamed / filled / tagged, plus schema findings.
+    **Specs: `call-normalization.md`, `report-normalization.md`,
+    `event-naming-normalization.md`.**
 0. **🎭 THE ROOM** — orientation, weather-as-consequence, schedule collisions, at most
    one theatre-of-note item. **Spec lives in the sidecar.** First, and short.
 1. **🎭 TODAY** — what is on the boards, what is called tonight, what is due.
@@ -445,3 +453,7 @@ creates the Production EVENTS row it names. Michael, after the first report run
 stalled on a missing One Acts tech event: *"the call instance should preempt
 that"*, and per-production events lists are being phased out for the single
 Production EVENTS list with production links.
+
+**v1.7, 2026-12-18:** event naming joins as pass 3. Michael turned off the rename
+automation and handed naming to Milo as the per-production capture check and schema
+stress test.
