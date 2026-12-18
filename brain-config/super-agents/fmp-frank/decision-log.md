@@ -5,6 +5,13 @@
 
 ---
 
+## D8 — The house theme's styling is HERS too; D3 now reaches from names to pixels (2026-12-18)
+**Decision:** Michael is saving the z_OBJECT_LIBRARY capture layout's theme as a custom default theme that Fiona controls end to end. He builds unstyled objects once; every styling change after that is authored by Fiona as layout-object XML (XML2) and pasted, never hand-tuned in the Inspector. Recommended theme name: **MAW Default** (named for the function, not the agent).
+**Why:** D3 gave her the object NAMES and the state matrix but left the actual look with whoever happened to be clicking. That split is how the June F1 theme work died on paper: a written library with no built objects. Clipboard paste (XMTB/XMFD/XML2, proven 12-18) closes the gap, because styling now has a text form she can write, diff and commit.
+**The bridge:** styled objects paste with their CSS; Michael saves each as a theme style named with the canonical name (`btn_primary`, `fd_text`). Canonical names live in the THEME's style list, not in per-object names.
+**Named for function, not agent:** Frank became Fiona (D1, D5). A theme called "Fiona" would carry the same rot the Corey-as-Steward fact did.
+**Limits stated up front:** FileMaker themes are per-file. The theme lives in Production MAWnster and gets imported into other files (Manage Themes > Import); re-import after each change. Theme CSS has no clipboard route, so styles reach the theme only through pasted objects plus Save to Theme.
+
 ## D7 — The native shell is KEPT as the body; the brain moves to this bundle ("Model A", 2026-08-01)
 **Decision:** The live native ClickUp agent (`-39958890`) is **retained** and its behavioral definition reduced to a thin **loader kernel** that reads this bundle fresh every run and STOPs if it cannot. Repo = brain (instructions, procedure, personality, preferences, memory). ClickUp = body (identity/user-ID, tools, knowledge-access grants, triggers, model). Executed by Fiona herself via `edit_self` at Michael's direction: *"i want you to become this new type of agent and document the steps for the next agent."*
 **Why:** The two runtimes are good at different things and the old framing forced a choice between them. Native holds the things a repo cannot — a user-ID that owns every comment and assignment, an @mention, a task you can hand to it. Git holds the things native handles badly — fine-grained files, diffs, review, history, one authoritative writer per file. Model A stops treating that as a migration and treats it as a **split by strength.**
