@@ -1,44 +1,44 @@
 ---
 id: event-naming-normalization
 kind: hook
-version: 1.0
+version: 1.1
 status: LIVE
 steward: Mainstage Milo
 execution: ownerless; fires as pre-pass 3 of morning-briefing, and at the open of any working session that touches Production EVENTS
 born: 2026-12-18
 repo: mawizorek/ClickUp_apps@main (brain-config, PUBLIC)
-schema-of-record: Production EVENTS list description (ClickUp). This file is the mechanics; the list description is the law. If they disagree, the list wins and this file gets fixed.
+schema-of-record: Production EVENTS list description (ClickUp), section "Column contract" and "Normalization check". The list is the law; this file is the pointer and the history. If they disagree, the list wins and this file gets fixed.
 report-to: the morning-briefing run report (Activity Board)
 ---
 
 # Event naming normalization
 
-Michael turned off the Production EVENTS rename automation on 2026-12-18. Milo now owns instance naming by hand, every brief and every working session. Two jobs: every production's events are captured and linked, and the schema gets stress-tested against real rows. FileMaker will eventually compute names passively; until then this hook does.
+Michael turned off the Production EVENTS rename automation on 2026-12-18. Milo now owns the Normalized tier of that list by hand, every brief and every working session. Two jobs: every production's events are captured and linked, and the schema gets stress-tested against real rows. FileMaker will eventually compute this passively; until then this hook does.
+
+## Run it
+
+1. Read the Production EVENTS list description fresh. Do not run from memory or from this file.
+2. Pull every open row with: task type, tags, Canonical Event REVISION, Display Name, URITP Productions, URITP Production, start, due, Event Begins, Event Ends.
+3. Apply the list's Normalization check, Normalized tier only.
+4. Before flagging anything as a double link or a missing value, confirm with a direct task read. The search index holds stale alias ids (proven 2026-12-18: an old id of the Post-Mortem revision made two rows look double-linked).
+
+## Layers
+
+Instances link the Revisions layer (`| Display Name |`), which links Events (Canonical) (`[ Display Name ]`). Display Name comes from the linked revision. Never link an instance straight to Canonical.
 
 ## Grammar (ruled 2026-12-18)
 
-`{CODE}{ Display Name } N`
-
-- CODE: one short code per production, used everywhere. Current codes, read off live rows: TS, TIME, TIME-D, OA, SFANW, BC, Big Love, Candid. A production with no settled code is a schema finding, never a guess.
-- Display Name: exactly the linked canonical's Display Name.
-- N: only when the same canonical repeats within one production. Ordered by Event Begins, counting closed instances too, so numbers never shift when an early one closes.
-
-## Pass, per open instance in Production EVENTS
-
-1. No Canonical Event link: tag `unlinked`. Stop.
-2. Canonical Display Name empty: tag the canonical `needs-display-name`. Stop. Never fall back to the canonical task name.
-3. Instance Display Name empty: copy the canonical's. Differs only in case or spacing: resync. Differs otherwise: tag `name-drift`, do not overwrite, stop.
-4. Rebuild the expected name. If the task name differs, rename it. Anything carried only in the old name (a note, a qualifier) moves to a task comment first; never delete information to fit the grammar.
-5. Whatever the grammar cannot express goes in the run report as a SCHEMA FINDING with links.
+`{CODE}{ Display Name } N`. CODE comes from the production label, one per production. N only when a revision repeats within one production, ordered by start date, counting closed instances.
 
 ## Authority
 
-Renames, Display Name fills and resyncs, the two tags, and the preservation comment. Never edits a canonical record (tags only). Never changes dates, status, type or production label; those are findings.
+Switch non-Joins to Join, rename, fill or resync Display Name, add the tags `unlinked`, `name-drift`, `production-drift`, `needs-display-name`, and post a preservation comment before a rename drops information. Never edits a revision or canonical record (tags only). Never writes dates, status, publication fields, or the production pair.
 
 ## Report shape
 
-One block in the brief: renamed (count), filled (count), tagged unlinked / name-drift (links), schema findings (links, one line each). A clean pass ships as one line.
+One block in the brief: renamed, filled, tagged (links), schema findings (links, one line each). A clean pass ships as one line.
 
 ## Provenance
 
-2026-12-18, Michael, after the TS events migration exposed the rename automation writing blank `{ }` names off empty Display Names: disable the automation, let Milo watchdog naming "in our daily morning briefs and working sessions. it'll be how you make sure everything for each production is captured and we stress test our schemas." First fire was a stress test the same morning.
+- v1.0, 2026-12-18: Michael disabled the rename automation after it wrote blank `{ }` names off empty Display Names: "let you watchdog the naming normalization in our daily morning briefs and working sessions. it'll be how you make sure everything for each production is captured and we stress test our schemas." First fire was a stress test the same morning.
+- v1.1, 2026-12-18: every row is a Join; Begins/Ends mirror start/due (Michael edits start/due only); the label + relationship production pair is watched for drift; the link field is Canonical Event REVISION and targets the Revisions layer. Mechanics moved into the list description's column contract.
