@@ -1,14 +1,14 @@
 ---
 id: event-naming-normalization
 kind: hook
-version: 1.3
+version: 1.3.1
 status: LIVE
 steward: Mainstage Milo
 execution: ownerless; fires as pre-pass 3 of morning-briefing, and at the open of any working session that touches Production EVENTS. Never asks permission: normalizing this list IS the job.
 born: 2026-12-18
 repo: mawizorek/ClickUp_apps@main (brain-config, PUBLIC)
 schema-of-record: Production EVENTS list description (ClickUp), sections "Column contract" and "Normalization check". The list is the law; this file is the pointer and the history. If they disagree, the list wins and this file gets fixed.
-work-queue: 🧹 Normalize Queue view on Production EVENTS (https://app.clickup.com/36074068/v/l/12cwjm-70533)
+work-queue: Normalize Queue view on Production EVENTS (https://app.clickup.com/36074068/v/l/12cwjm-70533)
 report-to: the morning-briefing run report (Activity Board)
 ---
 
@@ -22,7 +22,11 @@ No pass, and no record Milo creates on any list, ends with a Normalized-tier fie
 
 ## HARD RULE: never tag missing data
 
-Missing data is a view, not a tag. The 🧹 Normalize Queue view shows every open row with a blank revision link, Display Name, production label, production relationship, or Event Begins. The pass works that queue to empty. When no sibling evidence exists (no revision to link), the row stays in the queue and the receipt names the missing revision. Tags are reserved for conflicting data only: `name-drift`, `production-drift`.
+Missing data is a view, not a tag. The Normalize Queue view shows every open row with a blank revision link, Display Name, production label, production relationship, or Event Begins. The pass works that queue to empty. When no sibling evidence exists (no revision to link), the row stays in the queue and the receipt names the missing revision. Tags are reserved for conflicting data only: `name-drift`, `production-drift`.
+
+## HARD RULE: no emoji in names
+
+Views, lists, tasks, fields, and tags Milo creates get plain-text names. No decorative emoji.
 
 ## Run it
 
@@ -52,4 +56,5 @@ One block in the brief: renamed, filled (with any inferred values named), confli
 - v1.0, 2026-12-18: Michael disabled the rename automation after it wrote blank `{ }` names off empty Display Names: "let you watchdog the naming normalization in our daily morning briefs and working sessions." First fire was a stress test the same morning.
 - v1.1, 2026-12-18: every row is a Join; Begins/Ends mirror start/due (Michael edits start/due only); the label + relationship production pair is watched for drift; the link field is Canonical Event REVISION and targets the Revisions layer.
 - v1.2, 2026-12-18: Milo left normalized fields blank "for Michael to rule." Michael: "how dare you leave normalized fields blank at any pass." Hard rule added: infer from siblings, fill, name the inference.
-- v1.3, 2026-12-19: Milo asked permission to normalize 39 moved T.I.M.E. rows. Michael: "THAT'S NEVER A QUESTION ... KEEP THAT LIST AS FILEMAKER NORMALIZED AS POSSIBLE." Then: "i HATE that unlinked tag ... we just need a view of untagged things that we normalize and clean. no need to TAG the lack of data." `unlinked` and `needs-display-name` retired and stripped from all rows; 🧹 Normalize Queue view created as the work surface. Also found: the pair automation does not fill the label from the relationship, so Milo fills either side.
+- v1.3, 2026-12-19: Milo asked permission to normalize 39 moved T.I.M.E. rows. Michael: "THAT'S NEVER A QUESTION ... KEEP THAT LIST AS FILEMAKER NORMALIZED AS POSSIBLE." Then: "i HATE that unlinked tag ... we just need a view of untagged things that we normalize and clean. no need to TAG the lack of data." `unlinked` and `needs-display-name` retired and stripped from all rows; Normalize Queue view created as the work surface. Also found: the pair automation does not fill the label from the relationship, so Milo fills either side.
+- v1.3.1, 2026-12-19: Milo named the view with a broom emoji. Michael: "you r fucking emojis in view titles. CUT THAT SHIT OUT." Renamed to plain Normalize Queue; no-emoji-in-names rule added.
