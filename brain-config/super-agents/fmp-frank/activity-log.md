@@ -153,7 +153,7 @@ FileMaker 19 permanently, so atomicity is hand-built. Build detail is archived, 
 ## 2026-12-18 — Object library built, layouts by paste, two Fiona themes
 
 Session opened in Brain ("new session with fiona") 16:27; no session task, notes on the
-[FMP Fiona](https://app.clickup.com/t/86afcbrw8) task, spine in Brain-Log chat. Ran parallel to the box office
+[FMP Fiona](https://app.clickup.com/t/36074068/86ajtqmup) task, spine in Brain-Log chat. Ran parallel to the box office
 Fiona session, which built real layouts on top of this work all evening.
 
 - 16:27 · Answered "can terminal commands paste layout objects": yes, XML2 class, same mechanism as
@@ -187,7 +187,7 @@ owns the spec · Layout Lux bundle missing at home · D8 notes the FIONA name ro
 
 ## 2026-09-16 — MAW Workouts schema design, two search failures, and a compliance audit of my own bundle
 
-Session [FMP Fiona · URITP Inventory — MAWster integration + ClickUp prototype plan](https://app.clickup.com/t/86ag1qv0e).
+Session [FMP Fiona · URITP Inventory — MAWster integration + ClickUp prototype plan](https://app.clickup.com/t/86akjxex5).
 Seated 13:03 on inventory; the subject turned five times and ended on my own files. **Written in one
 pass at 19:0x after an audit found this log empty for the whole session — which is itself the entry's
 worst finding, recorded rather than smoothed over.**
@@ -295,7 +295,7 @@ _(2026-07-26 birth entry rotated — see `decision-log.md` D1–D6 for the rulin
 
 ## 2026-08-09 → 08-10 — Production MAWster, the file's FIRST SCRIPTS
 
-Session [Production MAWster — DDR fix order](https://app.clickup.com/t/86afz3d1x), reopened ~21:35
+Session [Production MAWster — DDR fix order](https://app.clickup.com/t/86ajy56v3), reopened ~21:35
 after the afternoon handoff. Michael building in FileMaker, me documenting. **Four PRs merged in
 `uritp-docs` (#72, #78, #79, #82), one in `ClickUp_apps` (#785); two Decision Log blocks (J14, Q2).**
 
