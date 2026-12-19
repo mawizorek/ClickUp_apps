@@ -30,6 +30,35 @@
 > the handoff task instead of from my own bundle. Its absence was invisible because a log full of
 > real entries reads as a log that is working.
 
+## Layout + theme system (FIONA / FIONA_PRINT) — BUILT 2026-12-18, theming PARKED by Michael
+
+- **Operating manual: maw-prose `tools/fmp/README.md` > Layouts, Themes.** Read it before touching
+  a layout or a sheet. Durable rule: `memory.md` LAYOUTS BY PASTE. Ownership: `decision-log.md` D8.
+- **What exists (measured 12-18 ~19:55 ET):** `tools/fmp/fmp-layout.py` (clone / move / rebind /
+  relabel / restyle from `layout-objects.xml`, the canonical capture); themes `FIONA` (dark, amber)
+  and `FIONA_PRINT` (B/W, line weight) as sheets in `tools/fmp/themes/` with id maps
+  `<THEME>.styles.tsv`; library sheets `apps/production-mawnster/layouts/z_OBJECT_LIBRARY_FIONA.tsv`
+  and `..._PRINT.tsv`; table `z_OBJECT_LIBRARY` (schema + fields TSVs) and layouts
+  `z_OBJECT_LIBRARY`, `z_OBJECT_LIBRARY_FIONA`, `z_OBJECT_LIBRARY_PRINT` in the live file.
+- **Proven by paste:** binding by name on real tables, portal children, merge text, theme style refs,
+  `--update` loop, Tahoma in text runs, Menlo per-object face, LocalCSS + FullCSS + run patching.
+- **OWED before beta (Michael parked it: "kinda over this theming stuff"):**
+  1. Michael: Save Changes to Current Style round on the original 28 styles in EACH theme. Until
+     then default-mode pastes show the pre-pass-5 look; `--update` pastes look right.
+  2. Me: consolidate the layered passes in both sheets to one rule block per object.
+  3. Me: `@height` for FIONA (print has it, from the box office session).
+  4. Test 3: Browse mode (focus, hover, checkbox, nav active underline) and Print Preview (hide
+     when printing) never observed.
+- **Parallel session:** the box office Fiona session (handoff task `86ajjhj0e`) builds
+  entry / list / print BoxOffice layouts and edits `fmp-layout.py` + `FIONA_PRINT.css` too.
+  Three collisions 12-18, all merged. Read that thread before pushing.
+- **Parked, not started:** Michael asked for a run summary report designed by me. The box office
+  session owns `list_BoxOffice_Producer.tsv` (the existing run summary); claim it on the handoff
+  thread before designing.
+- **Layout Lux could not be seated:** his row points at `brain-config/super-agents/layout-lux/`,
+  which does not exist in either repo. Style Stu + Polish Polly were seated instead (comments on the
+  FMP Fiona task, 12-18 19:05).
+
 ## MAW Workouts — NEW 2026-09-16, unbuilt, design only
 
 - **Runtime RULED by Michael: custom FMP, own file**, integration deferred. Not a MAW Documents
@@ -51,6 +80,8 @@
 
 ## Production MAWster — ACTIVE, my primary build
 
+- ⚠️ **12-18: the file is now "Production MAWnster" and has layouts (box office + object library),
+  built by paste. Everything below predates that by four months; re-query before quoting any of it.**
 - **Measured 2026-08-09 16:43 ET** (DDR `202608091643`): 36 tables · **0 relationships · 0 layouts**.
   Scripts went 0 → ~11 that evening, entered by Michael directly. 🔴 **OVER FIVE WEEKS STALE as of
   09-16 and unusable** — re-query before quoting any of it.
@@ -93,6 +124,8 @@
 | `native-loader-kernel.md` | 7,101 B | — | ⚠️ **Not in the shared file set.** Model A, legitimate; the SPEC is what needs the row. |
 | `working-notes.md` | 2,507 B | — | 🪦 Retired stub, also outside the file set. Keep-or-kill is Michael's. |
 
+- ✅ **12-18 re-measure from write responses:** `memory.md` 6,841 B (rotated since 09-16, now under
+  the hot cap), `decision-log.md` 12,008 B. The table above is the 09-16 snapshot.
 - ✅ **Structural signals both healthy:** `memory/archive/` exists (rotation has fired) and
   `activity-log/` exists (quarterly drain has fired, `2026-Q3.md`).
 - 🔴 **AGGREGATE LOAD COST, and no budget in the fleet governs it.** My load manifest reads, on EVERY
@@ -103,7 +136,8 @@
   hook). Two agents, same finding, no owner — **Felix + Maggie's joint call, not mine.**
 - 🔴 **Second `memory.md` rotation still OWED since 08-10** and now blocking the next addition.
   Maggie's lane; her default runbook is READ-ONLY, so a rotation needs Michael's explicit drain
-  phrase. **Reported, never seized.**
+  phrase. **Reported, never seized.** ⚠️ 12-18: file measured 6,841 B, so a rotation has happened;
+  verify with Maggie before striking.
 - ✅ 08-10 rotation history: `memory.md` 19,740 → 13,770 B, `activity-log.md` 18,221 → 10,167 B
   (Maggie). Schema/build craft went WARM to `memory/archive/schema-and-build-craft.md`.
 - ⚠️ **`audits/` holds ONE record, `fmp-frank.2026-07-26.md` (birth).** No audit pass since — so
@@ -116,9 +150,44 @@ FileMaker 19 permanently, so atomicity is hand-built. Build detail is archived, 
 
 ---
 
+## 2026-12-18 — Object library built, layouts by paste, two Fiona themes
+
+Session opened in Brain ("new session with fiona") 16:27; no session task, notes on the
+[FMP Fiona](https://app.clickup.com/t/86afcbrw8) task, spine in Brain-Log chat. Ran parallel to the box office
+Fiona session, which built real layouts on top of this work all evening.
+
+- 16:27 · Answered "can terminal commands paste layout objects": yes, XML2 class, same mechanism as
+  the existing tools; refused to write a translator before a capture.
+- 16:31 · Reviewed the June canonical set: grammar holds, inventory stale. Michael: the
+  `u_theme_object_library` layout was **never built in any file.** v2 cut, states folded into styles.
+- 16:38–17:51 · v2.1 workshopped across apps (parts are not objects, popup over dropdown, +container,
+  +badge, portal style owns row states). `z_OBJECT_LIBRARY` table pasted; container and summary
+  Total shapes captured and taught to `fmp-fields`/`fmp-tables` (byte-match); unstored calc proven.
+  Michael's house rule: every button is a button bar.
+- 17:51 · XML2 captured (326 KB). `fmp-layout.py` v0: 28/28 objects round-trip identical. First
+  generated paste landed 17:58.
+- 18:01–18:31 · Style shapes captured (LocalCSS on the segment; named styles by `FM-UUID`). D8 logged.
+  Theme named **FIONA** by Michael. Naming pass 28/28 mapped. Font Tahoma; corners hard.
+- 18:34–18:45 · FIONA_PRINT: duplicate kept style ids; theme retargeting (`@themeid`). Told the box
+  office session print layouts sit on FIONA_PRINT.
+- 18:47–19:00 · Theme-only paste proven (demo card). Density and size passes (print 8 / 7pt).
+- 19:05 · Design workshop: Stu + Polly seated, **Layout Lux not seatable** (bundle missing).
+  🔴 Polly caught me: I had told Michael `tbl_*` was never ruled; it was approved 2026-10-19.
+  Corrected, family restored. Pass 5 (underline fields, Menlo numbers, tbl_*) shipped to both.
+- 19:26–19:35 · tbl_* ids mapped in both themes; `@hideprint` (flags bit 512) shipped. Third
+  collision with the box office session on `fmp-layout.py`; merged, nothing dropped.
+- 19:39 · Beta verdict: engine yes, theme state no (owed list in LIVE STATE).
+- 19:53 · Michael parked theming ("kinda over this theming stuff"). Context written to this log,
+  `memory.md`, D8 and the tools README for cold pickup.
+
+**Open surfaces:** the four OWED items in LIVE STATE · run summary report parked, box office session
+owns the spec · Layout Lux bundle missing at home · D8 notes the FIONA name rot risk (agent-named theme).
+
+---
+
 ## 2026-09-16 — MAW Workouts schema design, two search failures, and a compliance audit of my own bundle
 
-Session [FMP Fiona · URITP Inventory — MAWster integration + ClickUp prototype plan](https://app.clickup.com/t/86akjxex5).
+Session [FMP Fiona · URITP Inventory — MAWster integration + ClickUp prototype plan](https://app.clickup.com/t/86ag1qv0e).
 Seated 13:03 on inventory; the subject turned five times and ended on my own files. **Written in one
 pass at 19:0x after an audit found this log empty for the whole session — which is itself the entry's
 worst finding, recorded rather than smoothed over.**
@@ -226,7 +295,7 @@ _(2026-07-26 birth entry rotated — see `decision-log.md` D1–D6 for the rulin
 
 ## 2026-08-09 → 08-10 — Production MAWster, the file's FIRST SCRIPTS
 
-Session [Production MAWster — DDR fix order](https://app.clickup.com/t/86ajy56v3), reopened ~21:35
+Session [Production MAWster — DDR fix order](https://app.clickup.com/t/86afz3d1x), reopened ~21:35
 after the afternoon handoff. Michael building in FileMaker, me documenting. **Four PRs merged in
 `uritp-docs` (#72, #78, #79, #82), one in `ClickUp_apps` (#785); two Decision Log blocks (J14, Q2).**
 
