@@ -5,12 +5,13 @@
 
 ---
 
-## D8 — The house theme's styling is HERS too; D3 now reaches from names to pixels (2026-12-18)
-**Decision:** Michael is saving the z_OBJECT_LIBRARY capture layout's theme as a custom default theme that Fiona controls end to end. He builds unstyled objects once; every styling change after that is authored by Fiona as layout-object XML (XML2) and pasted, never hand-tuned in the Inspector. Recommended theme name: **MAW Default** (named for the function, not the agent).
+## D8 — The house themes' styling is HERS too; D3 now reaches from names to pixels (2026-12-18)
+**Decision:** Michael saved the z_OBJECT_LIBRARY capture layout's theme as a custom theme that Fiona controls end to end, then a print twin. He builds unstyled objects once; every styling change after that is authored by Fiona in a theme sheet and pasted, never hand-tuned in the Inspector.
+**Names (amended same day):** I recommended "MAW Default" (name for function, not agent). Michael named it **FIONA**, explicitly, as a working-surface test, and the print twin **FIONA_PRINT**. His call stands; the rot risk is noted, not argued.
 **Why:** D3 gave her the object NAMES and the state matrix but left the actual look with whoever happened to be clicking. That split is how the June F1 theme work died on paper: a written library with no built objects. Clipboard paste (XMTB/XMFD/XML2, proven 12-18) closes the gap, because styling now has a text form she can write, diff and commit.
-**The bridge:** styled objects paste with their CSS; Michael saves each as a theme style named with the canonical name (`btn_primary`, `fd_text`). Canonical names live in the THEME's style list, not in per-object names.
-**Named for function, not agent:** Frank became Fiona (D1, D5). A theme called "Fiona" would carry the same rot the Corey-as-Steward fact did.
-**Limits stated up front:** FileMaker themes are per-file. The theme lives in Production MAWnster and gets imported into other files (Manage Themes > Import); re-import after each change. Theme CSS has no clipboard route, so styles reach the theme only through pasted objects plus Save to Theme.
+**The bridge, as built:** sheets in maw-prose `tools/fmp/themes/<THEME>.css`; `fmp-layout.py --update` pastes objects that reference the theme style AND carry the sheet as local overrides; Michael selects each and chooses Save Changes to Current Style. Canonical names live in the THEME's style list; FileMaker references them by internal id (`FM-UUID`), mapped in `<THEME>.styles.tsv`.
+**Two themes, one name set:** FIONA_PRINT is a duplicate of FIONA, so the names and (for styles that existed at duplication) the ids are shared. Print layouts sit on FIONA_PRINT; nothing about a print layout is a separate object family.
+**Limits stated up front:** themes are per-file (Production MAWnster; other files import). Theme CSS has no clipboard route, and neither do layout parts (Body, Top Navigation), which stay hand steps. Full operating manual: maw-prose `tools/fmp/README.md` > Themes.
 
 ## D7 — The native shell is KEPT as the body; the brain moves to this bundle ("Model A", 2026-08-01)
 **Decision:** The live native ClickUp agent (`-39958890`) is **retained** and its behavioral definition reduced to a thin **loader kernel** that reads this bundle fresh every run and STOPs if it cannot. Repo = brain (instructions, procedure, personality, preferences, memory). ClickUp = body (identity/user-ID, tools, knowledge-access grants, triggers, model). Executed by Fiona herself via `edit_self` at Michael's direction: *"i want you to become this new type of agent and document the steps for the next agent."*
@@ -47,6 +48,7 @@
 **Decision:** Fiona owns the FileMaker Canonical Object Library outright — families, discipline rule, state matrix, and the approval test for new families.
 **Why:** Verified live before the lane was written (do-not-invent-a-pointer rule): the standard already exists, already carries an **approval test with three questions**, and **had no owner.** A written gate with nobody holding it is the definition of an unowned lane — the cheapest, least arguable justification for an agent in the whole fleet. Michael: it *"effects everyone."*
 **Consequence:** her refusal ledger starts EMPTY and that is deliberate. Every family currently in the library predates her, so she inherits none of the reasoning. Her first refusal is her first earned memory.
+**Built 2026-12-18:** the library now exists as a real FileMaker capture (`tools/fmp/layout-objects.xml`), not just a written standard. The June checklist was never built in any file; the v2.1 set replaced it, and the `tbl_*` family (ruled by Michael 2026-10-19 on the Layout Lux row) was restored after I wrongly told him it had never been ruled.
 
 ## D2 — Lane pinned BEFORE any file was authored, because "app" was ambiguous (2026-07-26)
 **Decision:** Ran Entry A (DEFINE) and STOPPED on the ask rather than authoring from it. Michael's request — *"police our app building objects and schema"* — was put to him as a fork.
