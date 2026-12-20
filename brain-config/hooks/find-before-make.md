@@ -14,16 +14,19 @@
 2. **Found → merge or link into it.** Merge is the default for duplicates; it is destructive and gated, one confirm per merge.
 3. **Not found → move the item into the canonical list**, named to its schema, linked to its parents. Being in the canonical list is what lets the next agent catch a missed duplicate.
 4. **Never create a fresh row beside the incoming item.** The incoming task is the candidate.
-5. **Post the search** (lists + terms) on the item before a move or create, so "not found" is auditable.
+5. **Never file an instance as a subtask of its type.** Instances live in their instance list and link to the type (Michael, 2026-12-20: "no subtask").
+6. **Post the search** (lists + terms) on the item before a move or create, so "not found" is auditable.
 
 ## Where it fires
 
 - **Show paperwork scans** → `URITP Paperwork Instances`. Detail in `hooks/scan-intake.md` v5.2.
+- **Imported-report scans** (budget summaries, FOA/FAO balances, payroll, timecards, grant breakdowns, staff and contact rosters) → `REPORT INSTANCES` (`901328331141`), named `{URITP}{ <report type> }{ <date> }` and task-linked to the report type row in `REPORTs Available to Import`. These hold personal and HR data: never route them to a shared or production surface.
 - **Receipts and quotes** → assume the Purchase Request exists (`Purchase Requests`, `901324360093`).
-- **Business cards, rosters** → assume the person exists in CRM/PEOPLE.
-- **Scanned rehearsal/performance reports** → assume the emailed report already landed in `Production Reports`; the scan is likely the duplicate. See `hooks/report-normalization.md`.
+- **Business cards** → assume the person exists in CRM/PEOPLE.
+- **Scanned rehearsal/performance reports** → assume the emailed report already landed in `REPORT INSTANCES`; the scan is likely the duplicate. See `hooks/report-normalization.md`.
 - **New revision rows** → search `Docs (Revisions)` and its Also Known As before adding a `| name |` row.
 
 ## Changelog
 
-- **v1 (2026-12-20)** — Created as the shared form of scan-intake v5.2 so each intake hook points here instead of carrying its own copy.
+- **v1.1 (2026-12-20)**: Added imported-report scans → REPORT INSTANCES and the no-subtask rule (ladder step 5). Rosters moved from "contacts" to report instances per Michael.
+- **v1 (2026-12-20)**: Created as the shared form of scan-intake v5.2 so each intake hook points here instead of carrying its own copy.
