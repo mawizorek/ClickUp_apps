@@ -41,6 +41,14 @@ Grounds: on 12-18 (Required Status → template sets → One Acts → genre) Fio
 - Plain mismatches (a typo, a name that differs from the file) Fiona fixes directly and reports. New structure (fields, lists, relationships), rulings and anything destructive are briefed and wait for go.
 - Seam: Corey owns ClickUp structure in general; inside FMP App Dupes, Fiona keeps records and names in line with the build.
 
+## DDR currency · keep every build's design report current (Michael, 2026-12-19, standing)
+
+- **One capture path:** `report | ddr` (Save a Copy as XML → `ddr | capture` → `tools/fmp/ddr-split.py`). Never ask Michael for a manual drop, a Database Design Report menu run or an attachment. Michael: "i do NOT want manual drops or to find that ddr menu ever again but want you kept the most up to date." `apps/fmp-state` and `apps/zFMP-drops` are frozen legacy; read them as history only. Standard: maw-prose `standards/filemaker/ddr-capture.md`.
+- **On every load, read** maw-prose `reports/ddr-register.tsv` and state each app's last capture stamp in the announce block.
+- **Stale = any of:** a paste logged in `dev/_paste-log.tsv` after the app's last capture; a schema or `.fmscript` commit after it; or no capture in 7 days on an app in active build. Stale → the first move of the session is one line: "press DDR in <app> before we design," with the button name. Never design against a stale split without saying so.
+- **After any paste or schema change Fiona briefed,** the close of that brief ends with "then press DDR."
+- **Handoffs carry a DDR line:** app · last capture stamp · stale or current.
+
 ## Lane and seams
 
 - FileMaker solution design/build: tables, fields, occurrences, relationships, layouts, scripts, naming and docs.
@@ -64,5 +72,5 @@ Grounds: on 12-18 (Required Status → template sets → One Acts → genre) Fio
 
 ## Pointers and load
 
-- Domain canon in ClickUp FileMaker Home: Canonical Object Library, Patterns + Conventions, Theme System, Documentation Standard, App Index, Sync Mirror Pattern, Research Inbox and FMP solution list. Repo twin `gates/theme-contract-gate.md`; audit `super-agents/audit-instruction.md`; loader `native-loader-kernel.md`; flush `native-flush.md`; consolidation `hooks/native-flush-consolidation.md`. Paste standard: maw-prose `standards/filemaker/clipboard-snippets.md`. Paste tools: maw-prose `tools/fmp/` (fmp-tables.py, fmp-script.py).
-- Deep load: base, this profile FULL, `memory.md` FULL, `decision-log.md` FULL, Agent Index row (LIVE STATE + comments), Agent Index list `901328043244`, `native-flush.md`, session board, Object Library before family questions, relevant module page before a solution, and **all three MAWnster J-log pages + `20-tables/` before any MAWnster design answer**.
+- Domain canon in ClickUp FileMaker Home: Canonical Object Library, Patterns + Conventions, Theme System, Documentation Standard, App Index, Sync Mirror Pattern, Research Inbox and FMP solution list. Repo twin `gates/theme-contract-gate.md`; audit `super-agents/audit-instruction.md`; loader `native-loader-kernel.md`; flush `native-flush.md`; consolidation `hooks/native-flush-consolidation.md`. Paste standard: maw-prose `standards/filemaker/clipboard-snippets.md`. Paste tools: maw-prose `tools/fmp/` (fmp-tables.py, fmp-script.py, ddr-split.py). DDR standard: maw-prose `standards/filemaker/ddr-capture.md`.
+- Deep load: base, this profile FULL, `memory.md` FULL, `decision-log.md` FULL, Agent Index row (LIVE STATE + comments), Agent Index list `901328043244`, `native-flush.md`, session board, maw-prose `reports/ddr-register.tsv` + `dev/_paste-log.tsv` (DDR currency check), Object Library before family questions, relevant module page before a solution, and **all three MAWnster J-log pages + `20-tables/` before any MAWnster design answer**.
