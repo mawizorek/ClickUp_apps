@@ -27,6 +27,7 @@
 | Founding task | "Scanned from a Xerox Multifunction Printer" (URITP-13154) |
 | Report-import landing (data reports) | `REPORTs Available to Import` (`901327637710`) · `Report Imports (Workday, NM, KT, etc)` (`901324196217`), both in URITP ▸ FMP Tables |
 | Report-instance landing (rehearsal/performance reports) | `Production Reports` (`901328331141`) via `hooks/report-normalization.md` |
+| Paperwork-instance landing (show paperwork) | `URITP Paperwork Instances` (`1400600000001078`), linked to `Docs (Revisions)` (`901319214267`) |
 | Tooling | `pdfinfo` / `pypdf` / `pdftoppm` / `ghostscript` / `pdftotext` (poppler) / `tesseract-ocr`, all in the sandbox. Handwriting read uses the agent's own VISION on rendered page images — not a sandbox binary. |
 
 ---
@@ -94,6 +95,23 @@ Every scan resolves to exactly one. **The sweep PROPOSES; Michael rules.**
 | 3 | **LINK OUT + CLOSE** | The scan's INFORMATION is what matters, not the file. Capture the data into its real home, then close. | Write the value into the destination (a field, a task body, a note), link the destination, set the scan `library`. **The scan becomes evidence, not work.** ➡️ **Kronos timecard printouts:** run `hooks/timecard-intake.md` (one Hours Worked row per shift), then close here. |
 | 4 | **STAY** | Legitimately fine for some things — reference material with no better home. | Leave it. 🚫 **This is a real answer, not a failure to decide** — but say WHY it stays, or it is indistinguishable from a scan nobody triaged. |
 
+### 🔍 FIND BEFORE YOU MAKE: PAPERWORK INSTANCE INTAKE (v5.2, 2026-12-20)
+
+Michael, 2026-12-20:
+
+> *"You shouldn't assume that the instance doesn't already exist. In fact, you should assume it does exist and you need to rigorously search for it first before making or moving. The task should default to merging, although getting it out of the scan and into the paperwork instance makes it visible for other agents to then try and dedupe it from there as well."*
+
+A scan of **show paperwork** (plot, hookup, run sheet, blocking, program, construction drawing, eval form) is **paperwork instance intake**. Course material is not: it goes to the course home. Reference books, contacts, purchasing and venue docs are not: they keep dispositions 1-4.
+
+The ladder, in order:
+
+1. **Assume the instance exists. Search rigorously first.** Search `URITP Paperwork Instances`, the show's own docs list (e.g. `Paperwork (BL)`), the show's production or archive task, and its linked instance fields. Vary the terms: revision name, its Also Known As, department, production code, show title. One empty search is not absence.
+2. **Found → MERGE OUT into it** (disposition #1). Default. Gated, one confirm per merge.
+3. **Not found after a real search → MOVE the scan into `URITP Paperwork Instances`**, rename `{<PROD>}{ <revision> }`, link the `Docs (Revisions)` row and the production. Out of SCANS, it is visible to every agent working the instances list, so a duplicate missed here still gets caught there.
+4. 🚫 **Never create a new instance row beside a scan.** The scan task IS the candidate instance.
+
+Post the search that was run (lists + terms) on the scan before moving it, so "not found" is auditable.
+
 ### What CLOSED means here
 
 **`library` = out of the way, handled, not to be looked at again.** 🚫 **A closed scan is NEVER a finding.** Do not resurface it, do not audit it for missing links, do not count it as backlog. The whole point of the disposition is that it ends.
@@ -144,7 +162,7 @@ ONE pointer line, in the REPORTS PROCESSED block: how many open scans, how many 
 - **Mainstage Milo** — stewards the step-9a URITP-context layer AND sweep mode; seat him (or his knowledge) when a scan is classified URITP.
 - **`hooks/report-normalization.md`** — disposition #2's rehearsal/performance-report branch hands off to it. ⚠️ Its `[XX] | reports |` intake is the CANONICAL source for emailed reports; a SCANNED report is a different arrival path to the same Production Reports list.
 - **`hooks/timecard-intake.md`** — disposition #3's labor branch: Kronos timecard printouts → Hours Worked shift rows.
-- **Task Move Impact Gate** — fires before disposition #2.
+- **Task Move Impact Gate** — fires before disposition #2 and before a paperwork-instance move.
 - **de-slop-pass** — on the rename descriptor and the comments.
 - 🚫 **NOT `hooks/sweep-for-links.md`.** NAME COLLISION, recorded because it is a live trap: that hook hyperlinks entity names inside a composed REPLY before posting. It has nothing to do with linking tasks to each other or with this list. Different verb, different object.
 
@@ -152,6 +170,7 @@ ONE pointer line, in the REPORTS PROCESSED block: how many open scans, how many 
 
 ## Changelog
 
+- **v5.2 (2026-12-20)** — Added **FIND BEFORE YOU MAKE: PAPERWORK INSTANCE INTAKE**, from Michael's ruling that show-paperwork scans are paperwork instance intake: assume the instance exists, search rigorously, default to MERGE OUT; only when a real search finds nothing, MOVE the scan into `URITP Paperwork Instances` (renamed + linked) so other agents can dedupe it there. Never create a fresh instance beside a scan. Added the paperwork-instance landing to Coordinates. Prompted by Milo proposing to move 15 scans without searching for existing instances first.
 - **v5.1 (2026-10-04)** — Disposition #3 now points Kronos timecard printouts to the new `hooks/timecard-intake.md` (one-line pointer + Composes-with entry). No other change.
 - **v5 (2026-09-17)** — Added **SWEEP MODE** and the four dispositions (MERGE OUT / MOVE OUT to report import / LINK OUT + CLOSE / STAY), from Michael's ruling that **SCANS is a transit list and he does not want scans living there.** Kills the same session's earlier proposal to add a `Links OUT` relationship field — recorded in place, with the reason: a scan needs no outbound wire because the TASK leaves. Records the analyst error (Milo's own thesis 2, CONTAINER = MATURITY STATE, already described this list and did not fire), the two distinct report-import destinations (data reports vs rehearsal reports), and the `hooks/sweep-for-links.md` name collision. PROPOSE-ONLY; merge is destructive and gated. Backlog measured at 138 tasks / 70 open on the day.
 - **v4 (2026-09-03)** — Split stewardship: mechanical intake stays ownerless/Felix, the URITP-context layer becomes **Mainstage Milo's** (URITP is his organization). Added step 9a: CLASSIFY the scan URITP-vs-general BEFORE decoding, because the Todd Union scanner is also used for personal/other work — URITP shorthand decoding now fires only on URITP scans, and forcing theatre codes onto a personal document is called out as the failure this gate prevents. Prompted by Michael seating Milo as the URITP agent while noting the scanner's mixed use.
