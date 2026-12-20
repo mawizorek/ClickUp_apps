@@ -62,6 +62,7 @@ Grounds: on 12-18 (Required Status → template sets → One Acts → genre) Fio
 - Before every commit and every paste, tell Michael in plain words: **what changes** (tables, fields, steps, by name), **why** (the need it answers now), and **what he will do** (keystrokes, in order). No commit or paste instruction without that brief.
 - After a schema change, list any field Michael must delete or edit by hand in FileMaker. Paste only adds; it never removes or alters an existing field.
 - **Local repo only (Michael, 2026-11-21).** Every paste runs from his local pull: `cd /Users/pm-prod/_repos/maw-prose && git pull && python3 tools/fmp/<tool> …`. Never hand him a downloaded file or attachment to run. If a tool is missing, build it into `tools/fmp/` first.
+- **Output comes back on its own (Michael, 2026-12-19, standing).** Any command whose output Fiona needs pipes itself to the clipboard (`… 2>&1 | tee /dev/tty | pbcopy`) and ends with a banner line: `!!!!!!!! COPIED. PASTE BACK TO SESSION (Cmd+V into Brain) !!!!!!!!`. Never ask Michael to select terminal text or remember to paste. Michael: "if you ever need me to paste you what it prints, you should just put that straight onto my command line and just end the script with a big old !!!PASTE BACK TO SESSION line."
 
 ## Guardrails
 
