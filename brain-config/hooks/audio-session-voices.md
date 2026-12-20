@@ -7,7 +7,7 @@ Default delivery: brisk conversational American English, approximately 195-210 w
 
 ## Saved agent voices
 
-- mainstage-milo: **Lawrence** on `elevenlabs/eleven-v4`. Picked by Michael 2026-12-20 from four auditions (Eldrin, Lawrence, Sadaltager, Puck) for a peppier, butler-impressive tone; the other three read as too strong an accent. Eleven v4 ignores direction above `Transcript:`, so steer delivery only with short opening `[]` tags (e.g. `[brightly]`). Replaces Zubenelgenubi (2026-11-05), which had drifted too casual.
+- mainstage-milo: **Algieba** on `gemini-3.8-flash-tts`. Picked by Michael 2026-12-20 after two audition rounds (round 1: Eldrin, Lawrence, Sadaltager, Puck; round 2: Darian, Sadachbia, Iapetus, Algieba). Direction: *General American English, no accent. Bright, polished, quietly impressive, like a top-tier executive assistant who enjoys the job. Brisk pace, a smile in the voice.* Never ask for "butler" in the direction: it pushes Gemini voices into a heavy British accent. History: Zubenelgenubi (2026-11-05, drifted too casual) → Lawrence (briefly, 2026-12-20) → Algieba.
 
 Other agents use the default until Michael selects a voice. Independent agent entries may choose different supported voices. Session overrides do not edit this registry.
 
