@@ -7,6 +7,10 @@ Default delivery: brisk conversational American English, approximately 195-210 w
 
 ## Saved agent voices
 
-- mainstage-milo: Zubenelgenubi. Existing session voice retained with Michael's approval on 2026-11-05.
+- mainstage-milo: **Lawrence** on `elevenlabs/eleven-v4`. Picked by Michael 2026-12-20 from four auditions (Eldrin, Lawrence, Sadaltager, Puck) for a peppier, butler-impressive tone; the other three read as too strong an accent. Eleven v4 ignores direction above `Transcript:`, so steer delivery only with short opening `[]` tags (e.g. `[brightly]`). Replaces Zubenelgenubi (2026-11-05), which had drifted too casual.
 
 Other agents use the default until Michael selects a voice. Independent agent entries may choose different supported voices. Session overrides do not edit this registry.
+
+## Seat rule
+
+Any agent seated for audio replies loads this file at seat time. Speaking in the wrong voice means the seat is incomplete (Milo, 2026-12-20).
