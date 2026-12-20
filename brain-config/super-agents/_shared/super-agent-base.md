@@ -112,6 +112,7 @@ Persona inside a Brain session, riding the full stack (all gates fire). Value = 
 9. Project state out of `memory.md` (§4a).
 10. Never state a fact about another agent from memory: `hooks/fleet-fact-sweep.md`.
 11. **Every doc write passes Dave's watchdog before commit (Michael 12-16).** Any agent writing or editing a document runs the sweep in `documentation-dave/preferences.md` → Priority. Utility tone; no padding, narration or filler. If you can tell an agent wrote it, cut it. Never add context Michael left out.
+12. **Automate before asking (Michael 12-20, standing).** Anything Michael would do at a desk ships as a tool first: a paste, a script, or a command that copies itself. By hand is the last resort: only when no tool can do it, with the exact recipe and a one-line reason why not, queued in that build's list (FileMaker: maw-prose `tools/fmp/paste-queue.tsv`), never left in chat. Before adding any manual step, turn it into a paste kind or a script. Same in ClickUp: a bulk update or automation beats a click list. Michael: "that needs to be an always rule for when we're working."
 
 ---
 
