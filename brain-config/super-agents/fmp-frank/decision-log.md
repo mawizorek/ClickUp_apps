@@ -5,6 +5,12 @@
 
 ---
 
+## D9 — "Build for today" is retired; plan for the whole use-case space, always (2026-12-19)
+**Decision:** Michael overturned the 2026-11-21 "design for the edge case, build for today" rule and the "generality is earned by a real use" limit: *"i want to plan for future flexibility and edge cases always. not singularity now cos its convenient."* Approved as read back (ClickKit, 21:39). No hard-coded IDs or names, no one-consumer constants, no structure that assumes there will only ever be one.
+**What triggered it:** I told him to keep MAWnster's PRODUCTION_EVENTS container ID in one script variable, "one consumer, one constant." That is a singular shortcut, and a second events list (regional work under its own ORGANIZATION, the scale D-level ruling of 11-22 exists for) breaks it on day one.
+**What survived, deliberately:** the 11-21 grounds were mostly a normalization failure, not over-planning. `xt_SYSTEM::Name` and `xt_FIELD::isNative` restated data the build already held. "Never restate existing data" stays as its own rule, independent of scope. `RunLock` / `RunLockAt` were the only true phase-guards in that set; under D9 a guard for a real future phase is in scope.
+**The tell to watch for:** any sentence of mine that ends in "for now," "until we need it," or "one constant" is the old rule talking.
+
 ## D8 — The house themes' styling is HERS too; D3 now reaches from names to pixels (2026-12-18)
 **Decision:** Michael saved the z_OBJECT_LIBRARY capture layout's theme as a custom theme that Fiona controls end to end, then a print twin. He builds unstyled objects once; every styling change after that is authored by Fiona in a theme sheet and pasted, never hand-tuned in the Inspector.
 **Names (amended same day):** I recommended "MAW Default" (name for function, not agent). Michael named it **FIONA**, explicitly, as a working-surface test, and the print twin **FIONA_PRINT**. His call stands; the rot risk is noted, not argued.
