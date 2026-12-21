@@ -7,6 +7,8 @@
 > **Handoff rule:** if the working session is interrupted, another agent should be able to read this file top-to-bottom and resume the brainstorm with full context. Keep it current. New decisions prepend to the Decisions Log (newest at top, D-018); open items live in Open Questions.
 >
 > **Companion:** [`README.md`](./README.md) is the phase-plan map (phases + where we are) · [`BUILD-PLAN.md`](./BUILD-PLAN.md) is the one-page build-from artifact. This file is the journal (what we decided, when, why).
+>
+> **Craft standard moved (2026-12-21):** the general Vectorworks craft standard is published at [Theatre Notes · reference/vectorworks](https://github.com/mawizorek/theatre-docs/blob/main/reference/vectorworks/index.md). This log stays the record for the base-show-file build.
 
 ---
 
@@ -16,7 +18,7 @@ URITP has a long-standing effort to build an accurate **base show file** in Vect
 
 **The problem it's solving:** the project spins its wheels. There are no defined goals or endpoints, so every work session is just "open the file and start poking." We want a plan that defines what the file **is**, what it's **trying to accomplish**, and **what we're going to build**, so the next time we sit in Vectorworks we know exactly how to make what we have match what we actually need.
 
-**Educational-version caveat:** the file is currently being built in Vectorworks Educational. It will eventually have to be re-created in a licensed version, so documentation and notes must be thorough enough to rebuild from scratch. (Mitigation path: see D-008.)
+**Educational-version caveat:** the file is currently being built in Vectorworks Educational. It will eventually have to be re-created in a licensed version, so documentation and notes must be thorough enough to rebuild from scratch. (Mitigation path: see D-008, procedure D-026.)
 
 ---
 
@@ -70,7 +72,7 @@ Home: the **`mawizorek/ClickUp_apps`** repo. Git holds the **plan + documentatio
 
 **Integration principle:** the base file *conforms to* the general standards; the show package captures only what's venue-specific and **points up** to the general standard rather than duplicating it. **Exception (D-024):** naming conventions are seeded globally but kept as a **self-contained per-package copy** (allowed to drift, ships with the export) rather than a pure pointer-up.
 
-**File-topology principle (D-011):** the base file is a **dense MASTER** that department/show files **reference** (not copy) — technical method = referenced Design Layer Viewport (F-013). Venue geometry is authored once in the master and consumed downstream. See VWX-BEST-PRACTICES.md § S-2.
+**File-topology principle (D-011):** the base file is a **dense MASTER** that department/show files **reference** (not copy) — technical method = referenced Design Layer Viewport (F-013, ratified D-025). Venue geometry is authored once in the master and consumed downstream. See VWX-BEST-PRACTICES.md § S-2.
 
 **Direction-of-truth principle (D-015):** the plan is authored in git and the file is built to match it; see § 2b and S-5.
 
@@ -86,7 +88,7 @@ Full lifecycle, brainstorming → closing & archiving. Canonical detail + curren
 
 - **Phase 0 — Brainstorming & Planning** *(complete)*: define intent + structure; includes the best-practices deep dive (D-010), the VWX-reports export design (D-009), and defining package contents/schema.
 - **Phase 1 — Template Build** *(complete)*: reusable package skeleton; universal standards.
-- **Phase 2 — Base Show File Build (Smith Theatre)** *(active)*: the accurate file itself; carries the rebuild-risk mitigation (D-008). Plan authored in git (D-019..D-024); `.vwx` follows.
+- **Phase 2 — Base Show File Build (Smith Theatre)** *(active)*: the accurate file itself; carries the rebuild-risk mitigation (D-008, D-026). Plan authored in git (D-019..D-024); `.vwx` follows.
 - **Phase 3 — Package & Publish**: assemble the bundle; version docs in git (`.vwx` excluded, D-009).
 - **Phase 4 — Per-Show Instantiation**: clone template/base per production.
 - **Phase 5 — Production Use**: designers work on the shell. *(Ownership boundary = open question.)*
@@ -100,6 +102,8 @@ Full lifecycle, brainstorming → closing & archiving. Canonical detail + curren
 
 | ID | Date | Decision | Notes |
 |----|------|----------|-------|
+| D-026 | 2026-12-21 | **Ratify the DWG hedge as a procedure.** For any file that may need a rebuild or a DWG hand-off: keep resources embedded and laid out, name plug-ins, keep class names clean, and maintain a **saved class ↔ DWG-layer mapping set** (a DWG layer maps to a Vectorworks CLASS, not a layer). Run one real round-trip test before relying on it. | Ratified by Michael. Resolves candidate decision #3 in VWX-BEST-PRACTICES.md (F-006). Operationalizes D-008. Published as craft rule on Theatre Notes `vwx-file-setup` § The DWG hedge. The empirical round-trip test stays open. |
+| D-025 | 2026-12-21 | **Ratify referenced Design Layer Viewports as the S-2 referencing mechanism.** Department/show files reference the master through a referenced DLVP, never layer-import (Fundamentals default, copies everything in). Master and referencing files must be on the same Vectorworks version. | Ratified by Michael. Resolves candidate decision #2 in VWX-BEST-PRACTICES.md (F-013) and the Referencing-method open question. Published as craft rule on Theatre Notes `vwx-file-setup`. |
 | D-024 | 2026-07-16 | **Naming conventions = global seed + self-contained per-package copy.** The universal naming rule is **seeded in the template README** (the global starting point every package inherits). On clone, each package carries its **own local naming copy** (`standards/naming.md` + a summary surfaced in the package README) that is **allowed to drift per venue** and **travels with the package when exported** to the file viewer. The package-local copy is the source of truth for THAT file; it states the rule in full rather than pointing up to app-level notes (which don't ship with the export). | Confirmed by Michael. Deliberate exception to the "point up, don't duplicate" integration principle (§ 5): naming drift is intentional (showfile templates may legitimately differ) and the exported bundle must be self-contained. Applied to `_TEMPLATE/` (README seed + naming.md reframe) and `smith-theatre/` (README naming section + naming.md). Canonical research stays in VWX-BEST-PRACTICES.md § F-002/F-010. |
 | D-023 | 2026-07-16 | **Propose the object-class tree** (steel/wood/framing/masking + dash-nested children) in `smith-theatre/standards/classes.md` as a per-instance **PROPOSAL**, NOT promoted to a Standard, and NO `classes.csv` authored yet. | No authoritative source list exists; the tree is a structured proposal from D-012's shape. Highest-priority open candidate; awaiting Michael's ruling. S-1: category only, no elevation. |
 | D-022 | 2026-07-16 | **Draft the full Smith per-department sheet list** in `smith-theatre/standards/sheet-layers.md` from the existing ClickUp scheme (UR/S/L/A/R/V; `0` = department readme sheet; indent = viewport). Utility/PM route under UR/notes. | Remains an **F-016 DRAFT** — promotion to a Standard needs Michael's explicit ruling + a mirrored DECISION-LOG row. |
@@ -113,10 +117,10 @@ Full lifecycle, brainstorming → closing & archiving. Canonical detail + curren
 | D-014 | 2026-07-16 | **Adopt the datums & reference-planes documentation convention.** Document the **RULE** (which surface is the datum at each elevation), never the numbers, in a short **"Datums & Reference Planes"** note. Values live in the file + exported worksheets. Convention is universal; the specific Smith elevation rule (deck-off-trim / upper-off-wall) lives in the **Smith package**. | Confirmed by Michael. § S-4. Resolves F-009. |
 | D-013 | 2026-07-16 | **Adopt the origin / datum convention.** Smith is a blackbox rectangle (~50'×70' nominal); datum = **center of the room rectangle**, coincident with the Vectorworks **internal origin (0,0)**. Already built in the file. | Confirmed by Michael. § S-3. Internal-origin coincidence protects DWG round-trip precision (D-008) and shares one coordinate frame across referencing files (D-011). |
 | D-012 | 2026-07-16 | **Adopt the hybrid layer/class division.** **Classes = object-category filtering** (steel, wood, framing, masking…). **Layers = location + department routing + elevation band** (`0 NOTES / 1 DECK / 1.5 MEZZ / 2 TOE / 3 CATWALK`). **Elevation lives in layers, never classes.** Object-classes use dash-delimited ≤4-part naming (F-002). | Confirmed by Michael. § S-1. Diverges from Spotlight's lean-layer advice (multi-dept master, not a single plot). |
-| D-011 | 2026-07-16 | **Adopt the master-file reference model.** One dense **MASTER** base file holds all departments as layers; department/show files **reference** it (referenced Design Layer Viewport, F-013), pulling only the layers they need. | Confirmed by Michael. VWX-BEST-PRACTICES.md § S-2. Downstream files are thin consumers of the master. |
+| D-011 | 2026-07-16 | **Adopt the master-file reference model.** One dense **MASTER** base file holds all departments as layers; department/show files **reference** it (referenced Design Layer Viewport, F-013), pulling only the layers they need. | Confirmed by Michael. VWX-BEST-PRACTICES.md § S-2. Downstream files are thin consumers of the master. Mechanism ratified by D-025. |
 | D-010 | 2026-07-16 | **Do a Vectorworks best-practices deep dive + deep research as a brainstorming sub-session** before designing our workflow. | Build on established practice, not habit. Findings F-001..F-016 logged in VWX-BEST-PRACTICES.md. |
 | D-009 | 2026-07-16 | **`.vwx` files will NOT live in git. Git is solely the documentation trail.** Planning to **export documentation out of Vectorworks into git** (worksheet/report export → CSV/markdown). | Files live elsewhere; bundle references them. Export role refined by D-015 to a reconciliation check, not routine population. |
-| D-008 | 2026-07-16 | **Rebuild risk accepted** with a mitigation path: export **DWG** directly from the file; with resources embedded + laid out, re-importing the DWG should de-skin but bring content back. Keep resources embedded + cleanly laid out throughout. | No way around the Educational→licensed rebuild; DWG round-trip is the hedge. |
+| D-008 | 2026-07-16 | **Rebuild risk accepted** with a mitigation path: export **DWG** directly from the file; with resources embedded + laid out, re-importing the DWG should de-skin but bring content back. Keep resources embedded + cleanly laid out throughout. | No way around the Educational→licensed rebuild; DWG round-trip is the hedge. Procedure ratified by D-026. |
 | D-007 | 2026-07-16 | **Ratify the 7-phase lifecycle spine** (Phase 0–6), brainstorming → closing & archiving. | Approved by Michael. Detail in README. |
 | D-006 | 2026-07-16 | Create **one** exhaustive plan + decision-log document first; build the schema **later**. | Broad-strokes mode. |
 | D-005 | 2026-07-16 | Do **not** give every production a top-level spot; productions become sub-references elsewhere. Focus now = base show file only. | Anti-clutter guardrail. |
@@ -136,7 +140,7 @@ Full lifecycle, brainstorming → closing & archiving. Canonical detail + curren
 - **Object-class tree (D-012/S-1):** the specific categories (steel / wood / framing / masking / …) + dash hierarchy. **PROPOSED** in `smith-theatre/standards/classes.md` (D-023); awaiting Michael's ruling before promotion + a `classes.csv`.
 - **House layer list (D-012/S-1):** the department × elevation set is **AUTHORED as a working draft** in `smith-theatre/standards/layers.csv` (D-020). Lock + promote to Standard on Michael's ruling; resolve the `CUT?`/import candidates.
 - **Standard Naming registration (F-010):** register the house naming as a formal custom standard in the file? (Package-local naming now settled by D-024; Standard Naming registration in the VWX file still pending.)
-- **Referencing method (F-013):** confirm referenced Design Layer Viewports as the S-2 mechanism (+ same-version constraint).
+- **DWG round-trip test (D-026):** run one real export and re-import before relying on the hedge.
 - **Phase 5–6 ownership boundary.**
 - **Template location & naming** under `Vectorworks/`.
 - **Per-show sub-reference mechanism** (D-005), now framed by the master-reference model (D-011).
@@ -148,6 +152,8 @@ Full lifecycle, brainstorming → closing & archiving. Canonical detail + curren
 
 ### Resolved (moved out of Open Questions)
 
+- ~~**Referencing method (F-013):** confirm referenced Design Layer Viewports as the S-2 mechanism~~ → **D-025**.
+- ~~**DWG hedge as procedure (F-006)**~~ → **D-026**.
 - ~~**Class scheme:** object-based vs. graphic/linestyle-based~~ → **D-012**.
 - ~~**File topology:** one file vs. referenced department files~~ → **D-011**.
 - ~~**Origin / reference-line convention**~~ → **D-013**.
@@ -174,9 +180,9 @@ Full lifecycle, brainstorming → closing & archiving. Canonical detail + curren
 ## 10. Next actions
 
 1. **Michael's rulings on the Smith open candidates** (ranked): object-class tree (D-023) → promote + author `classes.csv`; sheet-numbering (D-022) → promote F-016 to a Standard; lock the house layer list (D-020) → promote from working draft.
-2. **Build the Smith `.vwx` from the authored plan** (Phase 2) — apply layers/classes/sheets, keep resources embedded + laid out for the D-008 DWG hedge.
-3. Confirm the **referenced Design Layer Viewport** mechanism as S-2 (+ same-version constraint, F-013).
+2. **Build the Smith `.vwx` from the authored plan** (Phase 2) — apply layers/classes/sheets, keep resources embedded + laid out for the D-008 / D-026 DWG hedge.
+3. Run the **D-026 DWG round-trip test** once.
 4. Settle the **reconciliation snapshot policy** (in-repo vs throwaway).
 5. Confirm **+X/+Y polarity + N/S/E/W** off the center datum (beams run E/W).
 
-*Last updated: 2026-07-16 (D-024: naming = global seed + self-contained per-package copy).*
+*Last updated: 2026-12-21 (D-025 referenced DLVP ratified; D-026 DWG mapping-set procedure ratified).*
