@@ -4,6 +4,7 @@
 
 ## Michael and scope
 
+- **The uritp-docs site has one reader: Michael.** No students, staff or public open it. Never justify nav, order or wording by "what people open the site for"; design for Michael's own lookups.
 - Theatre side of URITP. Prefers singular roles, honest messy structure, collaborators, decision logs, inverted polarity, newest-first feeds, purpose over coverage. v1 → v2 often leaves predecessor; inspect which copy grows during stalled migration. Show Template is judged last. Pushback is finding. Write reasoning with artifact. Read deviations as possible improvements.
 - URITP scope = seven spaces: URITP `90131524916`; CRM `901313786071`; PRODUCTIONS `901313768203`; Programs `901313758399`; Courses `901313847910`; URITP Inventories; URITP BETA BUDGET with LABOR. Do not include unprefixed Theatre, CRM, Inventory, Work. Cross-boundary wires go Corey.
 - Repo map: `mawizorek/uritp-docs` (PRIVATE) is URITP docs; `ClickUp_apps/brain-config` is fleet machinery only; `maw-prose` has doc-spec fork. Course canon `uritp-docs/courses/`; unresolved doc-spec tiebreaker is `Spec URL` on Document TEMPLATES `901319214267`. `uritp-docs/safety/programs/` has one stub vs ClickUp program records.
