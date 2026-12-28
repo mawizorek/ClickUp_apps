@@ -10,20 +10,34 @@ Feature requests for the MAW Previz add-on land here, not in comments. Flow: Scr
 
 ### Shot List (Tour v2)
 
-Raised 2026-12-28 by Michael (tour path and waypoints need updating; how do pros plan, track and point cameras?). Ruled same day: yes to a shot list; cut or glide are both options per transition; path and aim stay, because cut vs glide is just a timeline choice; walk-in is just a chain of glides (no special case); must be able to fly around in 3D and see the camera path and aim together. Pulling cameras from VW stays the starting point.
+Raised 2026-12-28 by Michael (tour path and waypoints need updating; how do pros plan, track and point cameras?). Ruled same day: yes to a shot list; cut or glide are both options per transition; path and aim stay, because cut vs glide is just a timeline choice; walk-in is a chain of glides (no special shot type); must be able to fly around in 3D and see the camera path and aim together; glides get walking pace and eye-height lock. Pulling cameras from VW stays the starting point.
 
 **Why change:** v1 is one camera with a Track To (a constraint that keeps the camera pointed at a target) on a look empty (an invisible target object), sliding between stops on interpolated waypoints. Every fix fights one shared path; the floor-stare and flip scars in Zed's ledger come from that. Pros split the job into shots.
 
 **Model (ruled):**
 
-- **Shot = a framing.** Each shot owns one camera position, one aim target and a hold length. Import VW Cameras makes one shot per VW camera.
+- **Shot = a framing.** Each shot owns one camera position, one aim target and a hold length (0 allowed, so a chain of glides can pass through a shot without stopping). Import VW Cameras makes one shot per VW camera.
 - **Transition = the timeline choice between two shots.** Each gap between shots is set to **Cut** or **Glide**, per transition, changeable any time without rebuilding anything.
   - **Cut:** a timeline marker (a labelled flag on the timeline) bound to the next shot's camera switches the view on that frame (Blender: Bind Camera to Markers).
-  - **Glide:** the camera travels from shot A to shot B along that transition's path, over a set number of seconds, with an ease preset (linear, ease in-out, slow arrival).
+  - **Glide:** the camera travels from shot A to shot B along that transition's path, with an ease preset (linear = constant speed, ease in-out, slow arrival).
 - **Path is kept and reused.** Every transition has a path, a Bezier curve (a drawn line with drag handles) the camera follows via Follow Path. It's built the first time a transition is set to Glide and kept if you flip it to Cut, so flipping back costs nothing. Reshape a glide by dragging the curve, not re-placing waypoints.
 - **Aim works the same way.** Each shot has its own draggable aim target. On a Cut, aim snaps to the next shot's target; on a Glide, aim travels between the two targets with the same ease (optional aim path for an arcing look). Where it looks stays decoupled from where it goes.
-- **Walk-in (ruled):** no special shot type; a continuous walk-in is a chain of shots joined by Glides.
+- **Walk-in (ruled):** no special shot type; a walk-in is a chain of glides, holds at 0, ease linear.
 - **Rigs, optional per glide:** dolly (camera on a track) or crane (camera on an arm that arcs). Model on Blender's free Add Camera Rigs extension.
+
+**Glide timing and height (ruled): scene default + per-glide override.**
+
+- **Defaults** live at the top of 2 · Shots and apply to every glide: Timing mode (Seconds or Pace), default pace (start at 4 ft/s, an easy walk), Eye-height lock on/off, eye height preset (Standing 5'4", Seated 3'10", Custom).
+- **Each glide** shows the same controls greyed out as "Default"; touching one overrides it for that glide only, with a reset arrow back to default. So the walk-in can be Pace + Standing lock while a sweeping reveal stays Seconds + free height.
+- **Pace mode:** glide length is computed from path length divided by pace, so redrawing a longer path makes the move longer instead of faster. Seconds mode keeps the length fixed.
+- **Eye-height lock:** holds the camera's height at the preset along the whole glide (path is flattened to that height; handles only move it sideways). Aim is not locked, so you can still look up at the grid or down at the deck.
+
+**Timeline (how it reads):**
+
+- **The panel shot list is the editable timeline.** Rows alternate shot and transition, e.g. S01 Lobby, hold 2s / Glide, Pace, 6.5s / S02 Aisle, hold 0 / Glide / S03 Seat, hold 3s / Cut / S04 Stage. Each row shows its computed seconds and start time; a running total sits at the bottom.
+- **Blender's Timeline mirrors it, read-only in spirit.** One marker per shot at its start frame, named after the shot (S01 Lobby); cuts are marker camera switches; glides are keyframes spanning from the end of the hold to the next shot's marker. Scene start and end frames are set to the total automatically.
+- **Rebuild, don't hand-key.** Any change in the panel rebuilds the keyframes and markers. Dragging a marker in Blender's timeline is read back as a new hold length for the shot before it; hand-made keyframes on MAW cameras are overwritten on rebuild (warn once).
+- **Scrubbing** the timeline moves the playhead camera, live in camera view and in Overview.
 
 **Overview: 3D flyover of path + aim together (ruled):**
 
@@ -41,8 +55,9 @@ One toggle, **Overview**, that pops out of the camera view into a free 3D viewpo
 
 **Panel:** 2 · Shots replaces 2 · Tour.
 
-- Shot list: Import VW Cameras, Add Shot from View, reorder, rename, delete, hold length, lens. Objects named `MAW_Shot_*`, `MAW_Aim_*`, `MAW_Path_*`.
-- Between each pair of shots: Cut / Glide switch, glide seconds, ease preset, Edit Path, Edit Aim.
+- Defaults block (timing mode, pace, eye-height lock and preset).
+- Shot list / timeline rows: Import VW Cameras, Add Shot from View, reorder, rename, delete, hold length, lens. Objects named `MAW_Shot_*`, `MAW_Aim_*`, `MAW_Path_*`.
+- Between each pair of shots: Cut / Glide switch, ease preset, timing and height overrides, Edit Path, Edit Aim.
 - Overview toggle (above) with its display options.
 - Scout: Lock Camera to View on/off, Walk mode button (MacBook, no numpad), Keep Shot (saves current framing to the selected shot).
 - Play All, plus the existing Export video buttons. Contact sheet (Futures) reads stops from this shot list.
@@ -50,7 +65,7 @@ One toggle, **Overview**, that pops out of the camera view into a free 3D viewpo
 
 **Steal, don't buy:** Previs Studio (paid) already does shot list + markers + lens maths; read it for ideas only.
 
-**Edge cases / risks:** reorder must rebuild paths for the two transitions it touches and keep markers in sync; Track To flip when aim passes straight overhead (use Damped Track or an up-axis guard, per ledger); glide speed along a curve isn't uniform unless the path is evaluated by length (use Fixed Position, 0 to 1 along the path); overview overlay must hide in renders and exports and stay fast with many shots (cap sight-line and ghost counts); not verified in real Blender, Blender 5.2.2 LTS target.
+**Edge cases / risks:** reorder must rebuild paths for the two transitions it touches and keep markers in sync; Track To flip when aim passes straight overhead (use Damped Track or an up-axis guard, per ledger); glide speed along a curve isn't uniform unless the path is evaluated by length (use Fixed Position, 0 to 1 along the path); Pace mode on a very short path gives a sub-second glide (floor at 0.5s); eye-height lock on a raked house or stairs needs a follow-floor option later (flag, don't build); overview overlay must hide in renders and exports and stay fast with many shots (cap sight-line and ghost counts); not verified in real Blender, Blender 5.2.2 LTS target.
 
 **Sources:** Blender Extensions, Add Camera Rigs: https://extensions.blender.org/add-ons/add-camera-rigs/ · CG Boost, Animate Cameras like a Pro: https://www.youtube.com/watch?v=COwENnPwWJ8 · marker camera binding: https://hackmd.io/@joeykhuang/Bk-kb0EXq · Previs Studio: https://superhivemarket.com/products/previs-studio
 
