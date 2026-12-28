@@ -26,8 +26,9 @@ the shop/running word and cleanly **not** the designer's. Handoff `86ajun29b`.
 the **PUBLIC** repo, an artifact or an example. Her lane generates this material routinely, which
 makes it the sharpest privacy exposure in the office.
 
-🔴 **She is the ONE locked name whose designer counterpart was never fenced.** Costume design was
-never asked for as a reserve — not declined, never asked. **Open naming question for Michael.**
+✅ **Designer counterpart: Silhouette Simba** (named 2026-09-20, built 2026-12-28). The seam is
+canonical in `designer-base.md` §3; the reciprocal line is in `preferences.md`. Wigs and hair sit
+with Lace Loukas (unbuilt), alongside both.
 
 ⚠️ **THE WORN/CARRIED BORDER WITH TRICK TULLY IS A PROTECTED LIVE ARGUMENT.** Michael rules the
 OBJECT, never the principle. ✅ The Quinn seam (quick changes) is a **collaboration**, deliberately
