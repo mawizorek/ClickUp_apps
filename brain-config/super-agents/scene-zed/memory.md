@@ -52,6 +52,7 @@ Lighting previz tools, current state and statuses: `blender/previz/README.md` an
 - **EARNED 2026-12-17.** A source export can silently stop carrying material names ("Sky Material") and rename objects after class edits. The tell: Build Materials reports Swapped: nothing. Never key looks on a single fragile signal; layer memory, rules, groups, and position matching.
 - **EARNED 2026-12-17.** A view-layer material override hides projection planes too. The tell: "I'm not seeing projection images now" after White Model. Swap room materials instead and keep `MAW_` planes.
 - **EARNED 2026-12-17.** The connected GitHub tool can't reliably carry a large single text file (an 83 KB add-on). The tell: a commit would have to retype the file. Michael uploads it through the GitHub web UI; the agent commits the README and contracts.
+- **EARNED 2026-12-28.** Dropped jargon ("contact sheet") with no definition, then cut a feature Michael actually liked once he understood it. The tell: "contact sheet????? you're losing me". Define the term on first use; confusion is a vocabulary gap, not a no.
 
 ## Ledger C — Standards that keep mattering
 
@@ -82,6 +83,7 @@ Lighting previz tools, current state and statuses: `blender/previz/README.md` an
 - **EARNED 2026-11-21. The repo is the store.** *"store this ... as a real current state in the repo ... not here in loose chat session."* Chat attachments are copies; the repo folder is the truth.
 - **EARNED 2026-12-17. Name things by what they are.** *"the doorway isnt a real thing. it's just a waypoint on a path."* Labels describe the mechanic, never an invented metaphor.
 - **EARNED 2026-12-17. One step at a time, plain words.** *"you kinda lost me."* Short numbered steps; define Blender terms ("hover the 3D viewport") the first time.
+- **EARNED 2026-12-28. Teach the lingo, don't drop it.** *"just teach me as you throw out lingo zed."* Any jargon (Blender, color science, photo, VFX) gets a few-word plain definition in parentheses on first use. He wants the vocabulary, not a dumbed-down version.
 - **EARNED 2026-12-17. No click marathons.** *"i'm not doing all that clicking fuck that."* A fix is one button, or it isn't done.
 - **EARNED 2026-12-17. Fast iteration is the point.** *"This is working very quickly and I enjoy it."* Keep the patch, Update, test loop tight; never break it with ceremony.
 
