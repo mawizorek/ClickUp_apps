@@ -4,7 +4,35 @@ Feature requests for the MAW Previz add-on land here, not in comments. Flow: Scr
 
 ## Scratch
 
-(empty)
+### Tour v2: shot list instead of one roaming camera
+
+Raised 2026-12-28 by Michael: the tour path and waypoints need updating; how do pros plan, track and point cameras in Blender? Pulling cameras from VW stays the starting point.
+
+**Why change:** v1 is one camera with a Track To (a constraint that keeps the camera pointed at a target) on a look empty (an invisible target object), sliding between stops with interpolated waypoints. It works, but every fix is a fight with one shared path, and the floor-stare and flip scars in Zed's ledger all come from that. Pros split the job into shots.
+
+**Pro pattern (what v2 copies):**
+
+- **One camera per shot.** Each VW camera becomes its own shot, with its own Blender camera.
+- **Cuts by timeline markers.** A marker (a labelled flag on the timeline) bound to a camera switches the view at that frame (Blender: Marker > Bind Camera to Markers, Ctrl+B). Reordering shots = moving flags.
+- **Moves ride a visible path.** A moving shot uses a Bezier curve (a drawn line with drag handles) plus a Follow Path constraint; speed and ease come from animating the camera's position along it. You reshape the move by dragging the curve, not re-placing waypoints.
+- **Aim is a separate draggable target.** Track To on an aim empty per shot, so where it looks is decoupled from where it goes.
+- **Rigs for real moves:** dolly (camera on a track) and crane (camera on an arm that arcs). Blender's free Add Camera Rigs extension does both.
+- **Scout, then keep.** Fly the viewport like a handheld (Walk/Fly navigation), lock the camera to the view, and hit Keep Shot when it's framed.
+
+**v2 panel, proposed:** 2 · Shots replaces 2 · Tour.
+
+- Shot list: Import VW Cameras (one shot each), Add Shot from View, reorder, rename, delete. Each shot owns one camera and one marker, all `MAW_Shot_*`.
+- Per shot: Hold (static) / Move (path) / Cut in vs Blend in, length in seconds, lens, ease preset (linear, ease in-out, slow arrival).
+- Move shots: Draw Path (click points on the floor, becomes a curve), Aim Target (click what to look at), optional Dolly or Crane rig.
+- Scout: Lock Camera to View on/off, Walk mode button (MacBook, no numpad), Keep Shot.
+- Play All (markers cut between shots), plus the existing Export video buttons.
+- Migration: v1 waypoints convert to curve points on the matching move shot; v1 steer stops become per-shot camera edits.
+
+**Steal, don't buy:** Previs Studio (paid) already does shot list + markers + lens maths; read it for ideas only.
+
+**Open questions for Michael:** cut or always glide between stops? does the walkthrough need a continuous single move (audience walk-in) as one special shot?
+
+**Sources:** Blender Extensions, Add Camera Rigs: https://extensions.blender.org/add-ons/add-camera-rigs/ · CG Boost, Animate Cameras like a Pro: https://www.youtube.com/watch?v=COwENnPwWJ8 · marker camera binding: https://hackmd.io/@joeykhuang/Bk-kb0EXq · Previs Studio: https://superhivemarket.com/products/previs-studio
 
 ## Next build
 
