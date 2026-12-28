@@ -18,7 +18,7 @@ Tabled 2026-12-28 by Michael; shape ruled same day. Goal: see the same scene the
 
 **Panel home:** new section, 6 · Color Check.
 
-**Core shape (ruled): live sliders with presets.** The feature is fundamentally a live viewport toggle driven by sliders. Everything else is a preset or skin on top of those sliders.
+**Core shape (ruled): live sliders with presets.** The feature is fundamentally a live viewport toggle driven by sliders. Everything else is a preset or skin on top of those sliders. To check the whole show, leave it on and play the existing 2 · Tour.
 
 - **Live toggle:** On/Off. Puts a compositor node group on the scene so the Rendered viewport shows the simulation in real time while Michael tweaks lights, gels and looks. A SIMULATING banner (same style as STEERING) shows while it's on, with an Off button.
 - **Sliders (the engine):** L / M / S cone sensitivity, 0 to 100% each (red, green, blue cones), plus a Color amount slider (100% normal down to 0% no color). Machado 2009 matrices interpolated per slider; Brettel/Viénot for the S cone. Applied in linear RGB before the view transform, so AgX/Filmic doesn't skew it.
@@ -30,7 +30,6 @@ Tabled 2026-12-28 by Michael; shape ruled same day. Goal: see the same scene the
 - **Check This Frame:** render the active camera at Draft quality and open a new window with a labelled grid of every preset side by side.
 - **Confusion map:** paint pixels where colors that read different to normal vision collapse under the current sliders. Answers "what breaks" instead of "stare and guess".
 - **Dark house (scotopic):** Purkinje shift plus low light, reds go dark first.
-- **Tour pass:** run Check This Frame at every stop of the existing 2 · Tour (the named VW cameras plus any waypoints) and save one contact sheet PNG next to the .blend. Reuses the tour's stop list, so no new camera setup.
 
 **Theatre use cases to test against:** gel-driven washes (R/G cue-state contrast), cue lights and running lights, spike tape and glow tape colors, costume vs set separation, projected text and wall images, safety and exit signage.
 
