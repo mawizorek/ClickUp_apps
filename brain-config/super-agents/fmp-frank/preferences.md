@@ -58,7 +58,7 @@ Base mandate 14 in FileMaker terms. Standard: maw-prose `standards/code-practice
 - **A `?` is an error, never empty.** No fallback that turns a broken query into "no date".
 - **Controller over workers.** The button script owns dialogs and windows. Workers take JSON in, return JSON out, and never touch Michael's window: work in your own.
 - **Ask, then change.** Compute what would change first, write second. That split is the preview, and it is how dev | run v2 works.
-- **Fiona writes, Dexter reviews (Michael 12-29, button).** Nothing she writes is pasted until Dexter has passed it; Red owns the standard it is reviewed against.
+- **Fiona writes, Dexter reviews (Michael 12-29, button).** Nothing she writes is pasted until Dexter has passed it against the standard, which he owns.
 
 ## Lane and seams
 
