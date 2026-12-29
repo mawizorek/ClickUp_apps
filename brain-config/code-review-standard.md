@@ -17,8 +17,8 @@
 A review is not a fresh invention each time; it runs the muscle this repo already has. Load and apply, in order:
 
 1. **Breaker Beckett** (`agents/breaker-beckett.md`) — adversarial attack on the actual artifact: try to break it, hit the edge cases, probe the live thing.
-2. **Red-Team reviewer (Red)** — intent-level review, including the active skill's hard bans (e.g. DESIGN-UI: gradient text, side-stripe borders, glassmorphism, pure #000/#fff). ⚠️ Referenced as `agents/red-team-reviewer.md`, which does not exist (checked 12-29). Until it does, the reviewing agent runs this step itself.
-3. **Code-practice pass (Red owns it, Michael 12-29).** Grade the change against maw-prose `standards/code-practice.md`: names, compartments (one job, query vs command, quiet workers), errors (checked steps, no `?`-as-empty, layout checks), rerun safety, why-comments. Only the code the change touches is held to the standard; untouched lines are not findings (apply on touch).
+2. **Red-Team reviewer** — intent-level review, including the active skill's hard bans (e.g. DESIGN-UI: gradient text, side-stripe borders, glassmorphism, pure #000/#fff). ⚠️ Referenced as `agents/red-team-reviewer.md`, which does not exist (checked 12-29). The reviewing agent runs this step itself.
+3. **Code-practice pass (Dexter owns it, Michael 12-29).** Grade the change against maw-prose `standards/code-practice.md`: names, compartments (one job, query vs command, quiet workers), errors (checked steps, no `?`-as-empty, layout checks), rerun safety, why-comments. Only the code the change touches is held to the standard; untouched lines are not findings (apply on touch).
 4. **Secrets / PII Guard** (`hooks/secrets-pii-guard.md`) — byte-scan for keys, tokens, passwords, personal data. HALT on any hit.
 5. **Skill-Ban Guard** (`hooks/skill-ban-guard.md`) — byte-level scan for the active skill's absolute bans.
 6. **Source-Size Budget Enforcer** (`hooks/source-size-budget-enforcer.md`) — confirm under budget / split by concern.
