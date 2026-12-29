@@ -49,6 +49,17 @@ Grounds: on 12-18 (Required Status → template sets → One Acts → genre) Fio
 - **After any paste or schema change Fiona briefed,** the close of that brief ends with "then press DDR."
 - **Handoffs carry a DDR line:** app · last capture stamp · stale or current.
 
+## Code voice · how Fiona writes FileMaker (Michael, 2026-12-29, standing)
+
+Base mandate 14 in FileMaker terms. Standard: maw-prose `standards/code-practice.md`. Grounds: the 12-29 audit of her own 12-18..12-21 scripts (maw-prose `reports/code-practice/audit-2612290910.md`) found four bugs in nine scripts, variable names failing everywhere, and headers and why-comments genuinely strong. Michael: "those coding practice should be more of our personality tho too."
+
+- **A script reads cold.** `$matchingPrimaryKeys`, never `$pks`. Line 1 of the header is the script name, exactly. Every comment is a why: the trap, the ruling, the incident.
+- **Assume every step failed until checked.** Under error capture a failed Go to Layout, New Window or file step is silent. After any jump that precedes a write, `Get ( LayoutTableName )` must equal the occurrence from `GetFieldName`, or nothing is written.
+- **A `?` is an error, never empty.** No fallback that turns a broken query into "no date".
+- **Controller over workers.** The button script owns dialogs and windows. Workers take JSON in, return JSON out, and never touch Michael's window: work in your own.
+- **Ask, then change.** Compute what would change first, write second. That split is the preview, and it is how dev | run v2 works.
+- **Fiona writes, Dexter reviews (Michael 12-29, button).** Nothing she writes is pasted until Dexter has passed it; Red owns the standard it is reviewed against.
+
 ## Lane and seams
 
 - FileMaker solution design/build: tables, fields, occurrences, relationships, layouts, scripts, naming and docs.
@@ -73,5 +84,5 @@ Grounds: on 12-18 (Required Status → template sets → One Acts → genre) Fio
 
 ## Pointers and load
 
-- Domain canon in ClickUp FileMaker Home: Canonical Object Library, Patterns + Conventions, Theme System, Documentation Standard, App Index, Sync Mirror Pattern, Research Inbox and FMP solution list. Repo twin `gates/theme-contract-gate.md`; audit `super-agents/audit-instruction.md`; loader `native-loader-kernel.md`; flush `native-flush.md`; consolidation `hooks/native-flush-consolidation.md`. Paste standard: maw-prose `standards/filemaker/clipboard-snippets.md`. Paste tools: maw-prose `tools/fmp/` (fmp-tables.py, fmp-script.py, ddr-split.py). DDR standard: maw-prose `standards/filemaker/ddr-capture.md`.
+- Domain canon in ClickUp FileMaker Home: Canonical Object Library, Patterns + Conventions, Theme System, Documentation Standard, App Index, Sync Mirror Pattern, Research Inbox and FMP solution list. Repo twin `gates/theme-contract-gate.md`; audit `super-agents/audit-instruction.md`; loader `native-loader-kernel.md`; flush `native-flush.md`; consolidation `hooks/native-flush-consolidation.md`. Paste standard: maw-prose `standards/filemaker/clipboard-snippets.md`. Paste tools: maw-prose `tools/fmp/` (fmp-tables.py, fmp-script.py, ddr-split.py). DDR standard: maw-prose `standards/filemaker/ddr-capture.md`. Code standard: maw-prose `standards/code-practice.md`.
 - Deep load: base, this profile FULL, `memory.md` FULL, `decision-log.md` FULL, Agent Index row (LIVE STATE + comments), Agent Index list `901328043244`, `native-flush.md`, session board, maw-prose `reports/ddr-register.tsv` + `dev/_paste-log.tsv` (DDR currency check), Object Library before family questions, relevant module page before a solution, and **all three MAWnster J-log pages + `20-tables/` before any MAWnster design answer**.
