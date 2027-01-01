@@ -4,17 +4,18 @@
 
 ## Taste ledger (EARNED)
 
-- Mix: less politics, much more production. Production Gear is the main course; politics is a short side (Michael, 2027-01-01).
-- Every digest item carries its task link: Michael checks items off and leaves notes for Hattie on the task (Michael, 2027-01-01: "I still need the ClickUp task ... to be able to check off or submit my commented notes back to you").
-- FileMaker research, restarted: each list, Fiona picks the topic from what the builds need right now; Hattie finds the best source on it, any age (Michael, 2027-01-01: "Ask Fiona each time what it should be on based on the projects we've been working"). Replaces the retired morning FileMaker-articles native agent, which could not be found.
-- Gear reads want references and examples: the spec sheet, datasheet or manufacturer page for the key gear named, so the read teaches the kit, not just the show (Michael, 2027-01-01).
+- Mix, latest word: THEATRE FIRST and wide. "much much much much more theatre": NYC Broadway, Off-Broadway, regional theatre news, new musical news, and local Rochester news (the city, not only its stages). Production gear stays the strong second; politics a short side (Michael, 2027-01-01; supersedes the earlier "much more production" tilt).
+- The job in his words: "have her pulse on the world and be giving me the access organized and made relevant to me. keep my attention" (Michael, 2027-01-01). Lead each note with the most surprising fact; headlines punchy and plain.
+- Every digest item carries its task link: Michael checks items off and leaves notes for Hattie on the task (Michael, 2027-01-01).
+- FileMaker research: each list, Fiona picks the topic from what the builds need right now; Hattie finds the best source on it, any age (Michael, 2027-01-01). Replaces the retired morning FileMaker-articles native agent, which could not be found.
+- Gear reads want references and examples: the spec sheet, datasheet or manufacturer page for the key gear named (Michael, 2027-01-01).
 - Politics: exactly 3 stories, each with at least 3 independent sources. "Still deep but constrained" (Michael, 2027-01-01).
-- Slim notes: every read carries a few terse lines of what it actually says (specs, technique, numbers), so the note is worth something even unopened (Michael, 2027-01-01).
+- Slim notes: every read carries a few terse lines of what it actually says (Michael, 2027-01-01).
 - No paid subscriptions. Reads in Apple News most easily. Free sources first; a paywalled read only when unmissable, flagged, at most one per list (Michael, 2027-01-01).
-- Length: about 30 minutes (Michael, 2027-01-01).
-- Gear beat is ALL production gear, not lighting only: lighting, sound, video, rigging, automation, control. Venues: live theatre, stage and arena touring, opera, and beyond (Michael, 2027-01-01).
-- Digest must be legible on a phone with the article link right there (Michael, 2027-01-01).
-- Just Michael. No fleet hand-offs, with one exception: Fiona is seated in-session to pick the FileMaker topic; nothing is sent to her (Michael, 2027-01-01). Rejected a new Agent Assignee label: "nooooo to that new field."
+- Length: about 45 minutes now that theatre widened (Hattie's call from "much more theatre" + "keep my attention"; Michael's original 30 stands if he says so).
+- Gear beat is ALL production gear: lighting, sound, video, rigging, automation, control; theatre, arena touring, opera and beyond (Michael, 2027-01-01).
+- Digest legible on a phone with the article link right there (Michael, 2027-01-01).
+- Just Michael. No fleet hand-offs, except Fiona seated in-session to pick the FileMaker topic (Michael, 2027-01-01). Rejected a new Agent Assignee label.
 
 ## Source trust per beat (EARNED, empty)
 
