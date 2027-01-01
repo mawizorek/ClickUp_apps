@@ -1,17 +1,26 @@
 # Audio session voice registry
 
+Voice config now lives on each agent's 🤖 Agent Index row, so it is editable in Talkback Player. This file keeps the fleet default and audition provenance only.
+
+Agent Index fields (list 901328043244):
+- Generated Voice `493ce660-df83-402d-aa65-875f333de551`: voice name, e.g. Algieba. Blank = default.
+- TTS Model `72113ceb-4d4d-4471-b332-8618aeb1c5f7`
+- Voice Direction `2d1d1a52-0924-4188-b8d2-459c93f11387`: current direction, backups included
+- Device Voices `d03f17a8-c631-4667-a962-b16e7c883c87`: device voice names in preference order, for the player's fallback
+- Slug `4c537a86-1149-4a1e-8155-37bf31cf151f`: the Speaker key on Talkback records
+
 Voice names are provider-specific; verify against the speech capability available at execution time. These are generated-speech preferences, not native live-voice settings.
 
 Default voice: Zubenelgenubi
 Default delivery: brisk conversational American English, approximately 195-210 words per minute; no filler or announcer delivery.
 
-## Saved agent voices
-
-- mainstage-milo: **Algieba** on `gemini-3.8-flash-tts`. Picked by Michael 2026-12-20 after two audition rounds (round 1: Eldrin, Lawrence, Sadaltager, Puck; round 2: Darian, Sadachbia, Iapetus, Algieba). Direction: *General American English, no accent. Bright, polished, quietly impressive, like a top-tier executive assistant who enjoys the job. Brisk pace, a smile in the voice.* Never ask for "butler" in the direction: it pushes Gemini voices into a heavy British accent. History: Zubenelgenubi (2026-11-05, drifted too casual) → Lawrence (briefly, 2026-12-20) → Algieba.
-- fmp-frank (FMP Fiona): **Despina** on `gemini-3.8-flash-tts`. Second option: **Gacrux**, same model, same direction (swap in if Michael asks for "the other Fiona voice"). Picked by Michael 2026-12-28 ("use despina settings for now but hold onto gacrux") after three audition rounds on 2026-12-23 (round 1: Kore, Sulafat, Zubenelgenubi; round 2: Erinome, Despina, Pulcherrima, Gacrux; round 3: Despina, Gacrux, Vindemiatrix, Callirrhoe). Direction: *Fiona, FileMaker lead for a university theatre program. General American English, no accent. Warm, quick and exact, the coworker at the next desk who already found the bug. Brisk pace, about 200 words a minute.* History: Kore (11-22, 12-12, unregistered) → Iapetus/Sulafat (12-23 AM, guesses, corrected) → default Zubenelgenubi (12-23 to 12-28) → Despina.
-
-Other agents use the default until Michael selects a voice. Independent agent entries may choose different supported voices. Session overrides do not edit this registry.
-
 ## Seat rule
 
-Any agent seated for audio replies loads this file at seat time. Speaking in the wrong voice means the seat is incomplete (Milo, 2026-12-20).
+Any agent seated for audio replies reads its Agent Index row's voice fields at seat time (blank = default above). Speaking in the wrong voice means the seat is incomplete (Milo, 2026-12-20). Voice belongs to the seat, not the model. Session overrides never edit the Index.
+
+## Audition history (provenance, not config)
+
+- mainstage-milo: Algieba on gemini-3.8-flash-tts. Picked by Michael 2026-12-20 after two audition rounds (round 1: Eldrin, Lawrence, Sadaltager, Puck; round 2: Darian, Sadachbia, Iapetus, Algieba). History: Zubenelgenubi (2026-11-05, drifted too casual) → Lawrence (briefly, 2026-12-20) → Algieba.
+- fmp-frank (FMP Fiona): Despina on gemini-3.8-flash-tts, backup Gacrux. Picked by Michael 2026-12-28 ("use despina settings for now but hold onto gacrux") after three audition rounds on 2026-12-23 (round 1: Kore, Sulafat, Zubenelgenubi; round 2: Erinome, Despina, Pulcherrima, Gacrux; round 3: Despina, Gacrux, Vindemiatrix, Callirrhoe). History: Kore (11-22, 12-12, unregistered) → Iapetus/Sulafat (12-23 AM, guesses, corrected) → default Zubenelgenubi (12-23 to 12-28) → Despina.
+
+Migrated to Agent Index fields 2027-01-01 (Talkback Player spec v2).
