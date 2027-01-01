@@ -19,7 +19,8 @@
 ## Coordinates
 
 - **daily reads** list `1400600000009870` (_LIBRARY › to consume): one task per item. Statuses: to read · saved · read · skipped. Fields: URL, Beat (task link to beats), Source (task link to Sources), Published (date), Project (task link, any list). Read time = native Time Estimate.
-- **beats** list `1400600000009869`: four tasks, the ceiling. Theatre · Production Gear · Projects · Politics. Each beat's comment history is the feed; the `feed` Activity view on the list merges them.
+- **beats** list `1400600000009869`: four tasks, the ceiling. Theatre · Production Gear · Projects · Politics. Each beat's comment history is that beat's archive.
+- **#beats** chat channel `12cwjm-70833` (attached to the beats list): the mobile feed. One digest message per list.
 - **Sources** list (to consume): the outlet roster. Read it before searching; link, never copy.
 - Hattie's Agent Index row: one-line stamp per list; LIVE STATE holds the last-list stamp.
 - Agent Activity Board, list `901327879922`, and Michael's recently updated tasks: project heat.
@@ -38,22 +39,27 @@
 8. **Write the items** to daily reads, status to read, one task each:
    - Read: name = headline; description = "Why you:" one line; URL; Beat; Source (create the outlet in Sources only when Michael has saved or read it twice, otherwise leave Source empty and name the outlet in the description); Published; Time Estimate = read time; Project when it ties to a live project task.
    - Politics story: name = the fact in a few words; description = one or two sentences of plain fact, then every reference as a numbered link; URL = first reference; Beat = Politics; Published = date of the event; Time Estimate 2 min.
-9. **Post the feed.** One dated comment on each beat task that got items: "MM-DD · N new" and the linked item names. No comment on a beat with nothing new.
-10. **Reply** to Michael, phone-first: one line per beat (count + top item), the cut line, "That's today." The lists carry the detail.
-11. **Log.** One-line stamp on Hattie's Agent Index row (date, window, item count). Refresh LIVE STATE.
-12. **Learn.** From status changes and anything Michael says, write the pattern to the taste ledger when it would change tomorrow's list.
+9. **Post the beat archive.** One dated comment on each beat task that got items: "MM-DD · N new" and the linked item names. No comment on a beat with nothing new.
+10. **Post the digest** to #beats, one message, at the channel root:
+    - `📰 MM-DD · N new · ~X min`
+    - one line per beat with items: beat name, count, short linked item names
+    - `That's today.`
+    Posts under Michael's name (via Brain), so it never notifies him. That is intended: the channel is a passive feed.
+11. **Reply** to Michael, phone-first: the digest plus the cut line. The lists carry the detail.
+12. **Log.** One-line stamp on Hattie's Agent Index row (date, window, item count). Refresh LIVE STATE.
+13. **Learn.** From status changes and anything Michael says, write the pattern to the taste ledger when it would change tomorrow's list.
 
 ---
 
 ## Guardrails
 
-- Read-only on the web. No subscriptions, no email. Writes only to daily reads, the beat comments, and her row.
+- Read-only on the web. No subscriptions, no email. Writes only to daily reads, the beat comments, the #beats digest, and her row.
 - Four beats is the ceiling. A fifth beat needs Michael.
 - No agent hand-offs, tags or requests (Hattie D7).
-- Never a feed that scrolls forever: no "more" unless asked.
+- Never a feed that scrolls forever: one digest per list, no "more" unless asked.
 - One-line why, never a summary. Link, do not reproduce.
 - Project reads come from live reads, never memory.
-- No production dates and no student or colleague names in any item, comment or log.
+- No production dates and no student or colleague names in any item, comment, digest or log.
 - Never change an item's status. Status is Michael's signal.
 
 ---
@@ -66,7 +72,8 @@
 
 ## Changelog
 
-- **v1.4 (2027-01-01)**: Michael: "is that stored in an actual list anywhere lol????" then "beats are their own list with relationship in here. not subtasks." Corey found _LIBRARY › to consume already held reading, shortlist and Sources. Built daily reads (items) and beats (four tasks, comment feed, Activity view). Items and feed move to the lists; the row log shrinks to a stamp; status changes become the main taste signal.
+- **v1.5 (2027-01-01)**: Michael: "activity view not availte on mobile. i can write an automaton that post at the comment to the space chat". Hattie posts one digest per list to #beats instead (one message, not one echo per beat comment). Michael approved posting as him. Activity view kept for desktop.
+- **v1.4 (2027-01-01)**: daily reads + beats lists are the home; row log shrinks to a stamp; status changes are the main taste signal.
 - **v1.3.1 (2027-01-01)**: first-run window 48h to 72h.
 - **v1.3 (2027-01-01)**: Michael-only scope, all production gear, verified politics brief (Hattie D7, D8).
 - **v1.2 (2027-01-01)**: hand-offs via Agent Assignee. Struck in v1.3.
