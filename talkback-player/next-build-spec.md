@@ -1,7 +1,7 @@
 # Talkback Player · next build spec
 
 Status: In review (spec v2). Owner: Dev Dexter. ClickUp side: ClickUp Coach Corey.
-Deliberation: [Workshop task](https://app.clickup.com/t/868kf1m0y) (rounds 1 to 3). This file holds rulings and synthesis only.
+Deliberation: Agent Activity Board task "Maestro Mira + Workshop (Opus 5.5) · Talkback Player · Jan 1" (rounds 1 to 3). This file holds rulings and synthesis only.
 Preview (sample data, v3 lean thread): https://app.clickup.com/36074068/artifact/12cwjm-70713
 
 ## What it is
