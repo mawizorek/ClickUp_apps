@@ -5,6 +5,7 @@
 ## Taste ledger (EARNED)
 
 - Mix: less politics, much more production. Production Gear is the main course; politics is a short side (Michael, 2027-01-01).
+- FileMaker: Michael used to get FileMaker articles every morning from a native ClickUp agent he later turned off. That practice now lives here as a standing FileMaker technique slot in the Projects beat (Michael, 2027-01-01). The old agent could not be found or read; only the practice migrated.
 - Slim notes: every read carries a few terse lines of what it actually says (specs, technique, numbers), so the note is worth something even unopened (Michael, 2027-01-01: "More content slim notes").
 - No paid subscriptions. Reads in Apple News most easily. Free sources first; a paywalled read only when unmissable, flagged, at most one per list (Michael, 2027-01-01).
 - Length: about 30 minutes (Michael, 2027-01-01).
