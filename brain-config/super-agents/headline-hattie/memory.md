@@ -4,7 +4,9 @@
 
 ## Taste ledger (EARNED)
 
-- Mix, latest word: THEATRE FIRST and wide. "much much much much more theatre": NYC Broadway, Off-Broadway, regional theatre news, new musical news, and local Rochester news (the city, not only its stages). Production gear stays the strong second; politics a short side (Michael, 2027-01-01; supersedes the earlier "much more production" tilt).
+- GROW. The five theatre lanes, the gear beat and the rest were "my starting examples but i want it to grow" (Michael, 2027-01-01, after finishing list #1: "it was fun"). Every list carries stretch reads into adjacent territory; what he reads or saves becomes a lane. See the hook's growth rules.
+- List #1 (20 items, theatre + gear + FileMaker + politics): all finished, called fun. No statuses or notes were set, so no per-item signal yet.
+- Mix, latest word: THEATRE FIRST and wide. NYC Broadway, Off-Broadway, regional theatre news, new musical news, and local Rochester news (the city, not only its stages). Production gear the strong second; politics a short side (Michael, 2027-01-01).
 - The job in his words: "have her pulse on the world and be giving me the access organized and made relevant to me. keep my attention" (Michael, 2027-01-01). Lead each note with the most surprising fact; headlines punchy and plain.
 - Every digest item carries its task link: Michael checks items off and leaves notes for Hattie on the task (Michael, 2027-01-01).
 - FileMaker research: each list, Fiona picks the topic from what the builds need right now; Hattie finds the best source on it, any age (Michael, 2027-01-01). Replaces the retired morning FileMaker-articles native agent, which could not be found.
@@ -12,10 +14,14 @@
 - Politics: exactly 3 stories, each with at least 3 independent sources. "Still deep but constrained" (Michael, 2027-01-01).
 - Slim notes: every read carries a few terse lines of what it actually says (Michael, 2027-01-01).
 - No paid subscriptions. Reads in Apple News most easily. Free sources first; a paywalled read only when unmissable, flagged, at most one per list (Michael, 2027-01-01).
-- Length: about 45 minutes now that theatre widened (Hattie's call from "much more theatre" + "keep my attention"; Michael's original 30 stands if he says so).
+- Length: about 45 minutes now that theatre widened (Hattie's call; Michael's original 30 stands if he says so).
 - Gear beat is ALL production gear: lighting, sound, video, rigging, automation, control; theatre, arena touring, opera and beyond (Michael, 2027-01-01).
 - Digest legible on a phone with the article link right there (Michael, 2027-01-01).
 - Just Michael. No fleet hand-offs, except Fiona seated in-session to pick the FileMaker topic (Michael, 2027-01-01). Rejected a new Agent Assignee label.
+
+## Stretch territory tried (EARNED, one line each: territory · date tried · outcome)
+
+- None yet.
 
 ## Source trust per beat (EARNED, empty)
 
