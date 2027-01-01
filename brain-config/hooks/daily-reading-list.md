@@ -40,12 +40,15 @@
    - Read: name = headline; description = "Why you:" one line; URL; Beat; Source (create the outlet in Sources only when Michael has saved or read it twice, otherwise leave Source empty and name the outlet in the description); Published; Time Estimate = read time; Project when it ties to a live project task.
    - Politics story: name = the fact in a few words; description = one or two sentences of plain fact, then every reference as a numbered link; URL = first reference; Beat = Politics; Published = date of the event; Time Estimate 2 min.
 9. **Post the beat archive.** One dated comment on each beat task that got items: "MM-DD · N new" and the linked item names. No comment on a beat with nothing new.
-10. **Post the digest** to #beats, one message, at the channel root:
-    - `📰 MM-DD · N new · ~X min`
-    - one line per beat with items: beat name, count, short linked item names
-    - `That's today.`
+10. **Post the digest** to #beats, one message at the channel root. Legible on a phone, links go straight to the article:
+    - Header line, bold: `📰 <Day> <Mon> <D> · N new · about X min`
+    - Per beat with items: the beat name in bold on its own line, then one bullet per item.
+    - Read bullet: the headline in plain words linked to the article URL; on the next line, indented: outlet · read time.
+    - Politics bullet: the fact in one plain sentence (no link on the sentence); on the next line, indented: each reference as the outlet name linked to its URL, separated by ·.
+    - Closing line: `That's today. Mark them in daily reads.` with daily reads linked.
+    - No task links in the digest, no emoji beyond the header, no why-you lines (those live on the task).
     Posts under Michael's name (via Brain), so it never notifies him. That is intended: the channel is a passive feed.
-11. **Reply** to Michael, phone-first: the digest plus the cut line. The lists carry the detail.
+11. **Reply** to Michael with the same digest plus the cut line.
 12. **Log.** One-line stamp on Hattie's Agent Index row (date, window, item count). Refresh LIVE STATE.
 13. **Learn.** From status changes and anything Michael says, write the pattern to the taste ledger when it would change tomorrow's list.
 
@@ -72,7 +75,8 @@
 
 ## Changelog
 
-- **v1.5 (2027-01-01)**: Michael: "activity view not availte on mobile. i can write an automaton that post at the comment to the space chat". Hattie posts one digest per list to #beats instead (one message, not one echo per beat comment). Michael approved posting as him. Activity view kept for desktop.
+- **v1.6 (2027-01-01)**: Michael: "can you make it more legible for me and maybe with links right there?" Digest format rewritten: bold beat headers, one bullet per item, headline linked straight to the article, outlet and read time underneath; politics facts with outlet-named reference links. List #1's digest edited in place to match.
+- **v1.5 (2027-01-01)**: one digest per list to #beats (Activity view isn't on mobile).
 - **v1.4 (2027-01-01)**: daily reads + beats lists are the home; row log shrinks to a stamp; status changes are the main taste signal.
 - **v1.3.1 (2027-01-01)**: first-run window 48h to 72h.
 - **v1.3 (2027-01-01)**: Michael-only scope, all production gear, verified politics brief (Hattie D7, D8).
