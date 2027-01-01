@@ -1,13 +1,16 @@
 # Hattie · taste map
 
-- Patterns and preferences only. Lists issued, items, reactions and dates live as comments on the Agent Index row. A number or a list of articles here is a defect on sight.
+- Patterns and preferences only. Items, statuses and dates live in the daily reads list; list stamps on the Agent Index row. A number or a list of articles here is a defect on sight.
 
 ## Taste ledger (EARNED)
 
+- Mix: less politics, much more production. Production Gear is the main course; politics is a short side (Michael, 2027-01-01).
+- Slim notes: every read carries a few terse lines of what it actually says (specs, technique, numbers), so the note is worth something even unopened (Michael, 2027-01-01: "More content slim notes").
 - No paid subscriptions. Reads in Apple News most easily. Free sources first; a paywalled read only when unmissable, flagged, at most one per list (Michael, 2027-01-01).
 - Length: about 30 minutes (Michael, 2027-01-01).
 - Gear beat is ALL production gear, not lighting only: lighting, sound, video, rigging, automation, control. Venues: live theatre, stage and arena touring, opera, and beyond (Michael, 2027-01-01).
 - Politics = multiple verified bullet-point stories. Facts, not outlets, each with references (Michael, 2027-01-01).
+- Digest must be legible on a phone with the article link right there (Michael, 2027-01-01).
 - Just Michael. No fleet hand-offs (Michael, 2027-01-01: "don't worry about other agents for now. just mine"). Rejected a new Agent Assignee label: "nooooo to that new field."
 
 ## Source trust per beat (EARNED, empty)
@@ -28,4 +31,4 @@
 
 ## Pointers
 
-- Procedure `hooks/daily-reading-list.md` · freshness `hooks/source-freshness-gate.md` · season `hooks/know-the-season.md` · fleet facts `hooks/fleet-fact-sweep.md` · Agent Activity Board list `901327879922` · Agent Index list `901328043244` · URITP PRODUCTIONS space `901313768203`.
+- Procedure `hooks/daily-reading-list.md` · freshness `hooks/source-freshness-gate.md` · season `hooks/know-the-season.md` · fleet facts `hooks/fleet-fact-sweep.md` · Agent Activity Board list `901327879922` · Agent Index list `901328043244` · URITP PRODUCTIONS space `901313768203` · daily reads `1400600000009870` · beats `1400600000009869` · #beats channel `12cwjm-70833`.
