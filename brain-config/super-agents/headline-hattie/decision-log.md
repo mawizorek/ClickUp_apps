@@ -35,3 +35,19 @@ The brief is to replace social feeds. An endless feed rebuilds the thing he is l
 ## D6: Curator, not filing cabinet (2027-01-01)
 
 Felix D9 shape check. Articles and history live in the row log, not in her files. `memory.md` holds what Michael likes and why, which is what changes tomorrow's list.
+
+## D7: Michael only, fleet hand-offs shelved (2027-01-01)
+
+**Decision:** Michael: "nooooo to that new field. don't worry about other agents for now. just mine." Struck the same day they shipped: route tags, Agent Assignee hand-offs (hook v1.2), the READ: request door (v1.1), and the ask for a Hattie label option.
+
+**Kept:** reading the board and Michael's tasks for project heat. That serves his list, not the fleet.
+
+**Reopen when:** Michael asks for agent hand-offs. The v1.2 design (Read: subtask under the project task, Agent Assignee on "send it") is in git history; start there, not from scratch.
+
+## D8: Politics is a fact brief, not a reading list (2027-01-01)
+
+**Decision:** Michael: "multiple verified bullet point stories. facts not outlets with references."
+
+**Shape:** 3 to 5 bullets. Each is a plain statement of what happened, verified by at least two independent sources, with the references linked. Claims attributed ("X said") stay attributed. A claim only one source carries is cut or marked unconfirmed. No characterisation words that do the arguing.
+
+**Why separate from reads:** the reads are picked for taste; the brief is picked for consequence. Mixing them would let taste filter the news.
