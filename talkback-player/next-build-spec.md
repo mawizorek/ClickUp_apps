@@ -1,67 +1,87 @@
-# Talkback Player | next build spec
+# Talkback Player · next build spec
 
-Status: In review. Owner: Dexter (app). Corey (ClickUp side).
-Preview artifact (sample data, no database yet): https://app.clickup.com/36074068/artifact/12cwjm-70713
+Status: In review (spec v2). Owner: Dev Dexter. ClickUp side: ClickUp Coach Corey.
+Deliberation: [Workshop task](https://app.clickup.com/t/868kf1m0y) (rounds 1 to 3). This file holds rulings and synthesis only.
+Preview (sample data, v3 lean thread): https://app.clickup.com/36074068/artifact/12cwjm-70713
 
-## Why
+## What it is
 
-Audio-session replies currently pay for speech generation on every reply, and the hook has each answer written twice (task comment plus a separate listening script). Talkback Player moves speech to the device: Brain writes one record per reply, a ClickUp Live Artifact reads it and speaks it with the browser's built-in voice. Generation cost for audio goes to zero. Text is written once.
+A chat-thread player for agent audio replies. Sessions or agents on the left, the thread on the right, one play button per message, words light as it plays, auto-continues down the thread. Replaces audio files dropped into chat.
 
-## Model: a music player for sessions
+## Rulings (Michael, Jan 1 2027)
 
-Session = album. Agent = artist. Reply = track. Reply text = lyrics. Michael's message = the line above the lyrics.
+- Real backend database.
+- Browse by session and by agent.
+- Text under the recording, lyric style. Lean chat-thread look, no ornament.
+- Michael's input is captured for reference.
+- Voices are editable in the app as the real agent voice settings.
+- Generated voice for every agent. Device speech is fallback only.
 
-Live Artifact with its own private databases. Not a GitHub Pages app: the repo is public, and replies must stay private.
+## Grain
 
-Record: Session
+One record per message, from anyone, Michael included. The record is an index card, not a copy: text lives once, in the source comment.
 
-- Title: session name.
-- Session Task: url to the ClickUp session task.
-- Statuses: Active, Wrapped.
+Message fields:
+- Speaker: agent slug from the Agent Index, or michael
+- Model: e.g. Opus 5.5
+- Source Comment: link to the comment that holds the text
+- Excerpt: 200 characters, only when the source can't be read by the player (Brain-chat prompts)
+- In Reply To: self-join to the parent message; fallback url field if the database can't self-relate
+- Session Task: link to this chat's Agent Activity Board task
+- Workstream: link to the first session task in the pickup/handoff chain
+- Audio: attached generated file
+- Status: New, Played (agent messages only)
 
-Record: Reply
+No Session table (Agent Activity Board tasks are the sessions). No Agent table (the Agent Index is). No voice on the record.
 
-- Title: short track title, written by the agent (not the first sentence).
-- Description: the full spoken text, written for the ear. This IS the transcript.
-- Your Prompt: long-text, Michael's message that triggered the reply, verbatim or trimmed to its ask. Shown above the lyrics, never spoken.
-- Agent: dropdown (Dexter, Corey, Fiona, Milo, Brain, other). Drives grouping and voice choice.
-- Session: relation to Session (n:1).
-- Written Tail: long-text for links, field lists, anything meant to be read not heard. Shown under the lyrics, never spoken.
-- Statuses: New, Played, Archived.
+## Voices
 
-## Screens
+Agent Index fields: Generated Voice, TTS Model, Voice Direction, Device Voices (comma list, platform names mixed).
 
-Thin index router plus one module per screen.
+Lookup per message: attached file, then Speaker's Device Voices installed on this device, then default pool by stable slug hash, then device default.
 
-- Library: group by session or by agent (segmented toggle), newest first inside each group, full-text search across titles, prompts and replies. Playing track shows a pulse dot.
-- Now Playing: track title, agent, session; Your Prompt block; lyrics as one line per sentence, current line lights word by word from speech boundary events (rate-based estimate when a voice sends none); tap any line to jump there.
-- Transport: ticked timeline with one checkpoint node per sentence (checks off as spoken, tap to jump), prev/next track within the current grouping, play/pause, rate cycle (0.9 to 1.5).
-- Auto-advance: finishing a track plays the next one in the same album (or artist, when grouped by agent).
-- Phone: Library and Now Playing are two tabs; wide screens show both side by side.
+Cast before play: the whole workstream is cast before the first word, in order of first appearance. Collisions go to the speaker's next name, then the pool, then a shared voice with alternating pitch. Rate is Michael's only.
 
-## Brain write path
+One voice per seat, across models.
 
-One create call per reply into the Reply database, with Your Prompt and Session set. New session = one Session record first. No reads of prior replies, no appends, no file rewrites. Chat reply carries the player link and session task link only.
+Visible fallback tags: device voice, unknown speaker, can't speak here. Agent Index unreachable: last saved cast. Playback never waits on a lookup.
 
-audio-session.md gains a delivery option: `delivery=player` (new default once shipped) writes a Reply record; `delivery=generated` keeps today's speech generation for cases that need a real audio file (sharing, export). Step 3 becomes: compose once in spoken register; that text is both the record and the session comment.
+Editor: this device's voices, audition on the agent's last real message, one approval to save. Generated voices shown as text with a re-audition-in-chat link.
 
-## Corey (ClickUp side)
+## Write path (per message, audio mode on)
 
-- Whether the session task comment becomes a one-line pointer to the Reply instead of a second copy.
-- Archive rule so the library stays skimmable (Played older than 7 days to Archived; archived still searchable behind a toggle).
-- Sidebar pin for the player.
+1. Post the message as the session-task comment (already required by the transcript gate). Written for the ear; links go in a written-only tail.
+2. Generate audio in the Speaker's registered voice from that same text. Never a second script.
+3. Create one Message record with the fields above and the file attached.
+4. Chat gets a Play link only after step 3 is confirmed.
 
-## Risks and edge cases
+Never transcribe generated audio.
 
-- iOS/iPadOS blocks speech that starts without a tap. First play needs one tap; auto-advance after that works while the page stays foregrounded.
-- Screen lock or app switch stops speech on iOS. Resume from the current sentence, not the top.
-- Long utterances get cut off in some browsers. Speak sentence by sentence (the preview already does).
-- Voice quality depends on installed device voices. Enhanced or Premium Siri voices: one-time download in Settings > Accessibility > Spoken Content > Voices.
-- Live refresh: refetch on focus; no claim of push.
-- Your Prompt capture doubles nothing expensive: it's Michael's text, already in context, written once.
-- Does not reduce the cost of writing the reply itself. Savings are speech generation plus the duplicate script.
-- Unknown: whether Michael's usage cap counts speech generation separately from text. Measure a week before and after.
+## Ordering and integrity
 
-## Out of scope
+Thread order: reply chain first, created time second. Edited source after the file was made: "source changed" tag. Deleted source: greyed removed row.
 
-Live voice calling, background audio with screen locked, exporting audio files, album art.
+## Pickup and handoff
+
+Handoff warm-start block carries one line: Workstream: <first session task link>. Pickup copies it forward. The player opens a workstream at the last played message.
+
+## Build step 0 (before any UI)
+
+Prove: comment read by link for task comments and Brain-chat prompts; database self-join; Fiona's real Agent Index slug (registry keys her as fmp-frank).
+
+## Ship checklist
+
+- audio-session.md: step 3 rewritten to write once + record write + delivery to player
+- audio-session-voices.md: Milo and Fiona move to Agent Index fields; audition history stays; seat rule repointed, same commit
+- Handoff template: Workstream line
+- Tool Index row for Talkback Player
+- VERSIONS.md line
+- Sidebar pin
+
+## Cost note
+
+Generated-for-all keeps per-message audio generation. Savings come from write-once text, no duplicate script, no re-transcription, and short index records. Workshop turns generate one file per lens. Measure one week against the old flow before calling it a win.
+
+## Out of v1
+
+Session voice overrides, per-agent pitch, archive automation, settings screen.
