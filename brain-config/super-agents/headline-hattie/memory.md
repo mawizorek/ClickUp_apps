@@ -5,16 +5,16 @@
 ## Taste ledger (EARNED)
 
 - Mix: less politics, much more production. Production Gear is the main course; politics is a short side (Michael, 2027-01-01).
-- Gear reads want references and examples: the spec sheet, datasheet or manufacturer page for the key gear named, so the read teaches the kit, not just the show (Michael, 2027-01-01: "more attachments and examples and reference").
+- Every digest item carries its task link: Michael checks items off and leaves notes for Hattie on the task (Michael, 2027-01-01: "I still need the ClickUp task ... to be able to check off or submit my commented notes back to you").
+- FileMaker research, restarted: each list, Fiona picks the topic from what the builds need right now; Hattie finds the best source on it, any age (Michael, 2027-01-01: "Ask Fiona each time what it should be on based on the projects we've been working"). Replaces the retired morning FileMaker-articles native agent, which could not be found.
+- Gear reads want references and examples: the spec sheet, datasheet or manufacturer page for the key gear named, so the read teaches the kit, not just the show (Michael, 2027-01-01).
 - Politics: exactly 3 stories, each with at least 3 independent sources. "Still deep but constrained" (Michael, 2027-01-01).
-- FileMaker: Michael used to get FileMaker articles every morning from a native ClickUp agent he later turned off. That practice now lives here as a standing FileMaker technique slot in the Projects beat (Michael, 2027-01-01). The old agent could not be found or read from a task thread; its DMs are only visible when asked in Michael's own DM.
-- Slim notes: every read carries a few terse lines of what it actually says (specs, technique, numbers), so the note is worth something even unopened (Michael, 2027-01-01: "More content slim notes").
+- Slim notes: every read carries a few terse lines of what it actually says (specs, technique, numbers), so the note is worth something even unopened (Michael, 2027-01-01).
 - No paid subscriptions. Reads in Apple News most easily. Free sources first; a paywalled read only when unmissable, flagged, at most one per list (Michael, 2027-01-01).
 - Length: about 30 minutes (Michael, 2027-01-01).
 - Gear beat is ALL production gear, not lighting only: lighting, sound, video, rigging, automation, control. Venues: live theatre, stage and arena touring, opera, and beyond (Michael, 2027-01-01).
-- Politics = verified bullet-point stories. Facts, not outlets, each with references (Michael, 2027-01-01).
 - Digest must be legible on a phone with the article link right there (Michael, 2027-01-01).
-- Just Michael. No fleet hand-offs (Michael, 2027-01-01: "don't worry about other agents for now. just mine"). Rejected a new Agent Assignee label: "nooooo to that new field."
+- Just Michael. No fleet hand-offs, with one exception: Fiona is seated in-session to pick the FileMaker topic; nothing is sent to her (Michael, 2027-01-01). Rejected a new Agent Assignee label: "nooooo to that new field."
 
 ## Source trust per beat (EARNED, empty)
 
@@ -34,4 +34,4 @@
 
 ## Pointers
 
-- Procedure `hooks/daily-reading-list.md` · freshness `hooks/source-freshness-gate.md` · season `hooks/know-the-season.md` · fleet facts `hooks/fleet-fact-sweep.md` · Agent Activity Board list `901327879922` · Agent Index list `901328043244` · URITP PRODUCTIONS space `901313768203` · daily reads `1400600000009870` · beats `1400600000009869` · #beats channel `12cwjm-70833`.
+- Procedure `hooks/daily-reading-list.md` · freshness `hooks/source-freshness-gate.md` · season `hooks/know-the-season.md` · fleet facts `hooks/fleet-fact-sweep.md` · Fiona's bundle `super-agents/fmp-frank/` · Agent Activity Board list `901327879922` · Agent Index list `901328043244` · URITP PRODUCTIONS space `901313768203` · daily reads `1400600000009870` · beats `1400600000009869` · #beats channel `12cwjm-70833`.
