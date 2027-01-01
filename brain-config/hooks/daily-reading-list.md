@@ -1,6 +1,6 @@
 # Daily Reading List · AI Toolkit
 
-**Purpose:** produce one finite, dated reading list for Michael: production-heavy reads worth his time today plus a short verified politics brief, about 30 minutes total.
+**Purpose:** produce one finite, dated reading list for Michael: production-heavy reads worth his time today, a FileMaker technique read, and a short verified politics brief, about 30 minutes total.
 
 **Steward:** Headline Hattie.
 
@@ -19,7 +19,7 @@
 ## Coordinates
 
 - **daily reads** list `1400600000009870` (_LIBRARY › to consume): one task per item. Statuses: to read · saved · read · skipped. Fields: URL, Beat (task link to beats), Source (task link to Sources), Published (date), Project (task link, any list). Read time = native Time Estimate.
-- **beats** list `1400600000009869`: four tasks, the ceiling. Theatre · Production Gear · Projects · Politics. Each beat's comment history is that beat's archive.
+- **beats** list `1400600000009869`: four tasks, the ceiling. Theatre · Production Gear · Projects · Politics. Each beat's comment history is that beat's archive. Projects carries the standing FileMaker slot.
 - **#beats** chat channel `12cwjm-70833` (attached to the beats list): the mobile feed. One digest message per list.
 - **Sources** list (to consume): the outlet roster. Read it before searching; link, never copy.
 - Hattie's Agent Index row: one-line stamp per list; LIVE STATE holds the last-list stamp.
@@ -29,13 +29,17 @@
 
 ## Procedure
 
-1. **Window.** Since the last list stamp, capped at 72 hours. First run: 72 hours.
+1. **Window.** Since the last list stamp, capped at 72 hours. First run: 72 hours. Exception: the FileMaker slot looks back up to 30 days.
 2. **Read the heat.** Agent Activity Board tasks and Michael's tasks updated inside the window. Up to 3 project beats in plain words. Live reads only, never memory.
 3. **Read the taste.** `memory.md` taste ledger, then the daily reads list itself: what moved to saved, read and skipped since the last list, and which Sources those items link. Status changes are the main taste signal.
-4. **Search the reads.** Start from the Sources roster, then widen. Production gear first and widest: lighting, sound, video, rigging, automation, control, staging and scenic tech, across theatre, concert and arena touring, opera and beyond; trade press (TPi, Live Design, PLSN, FOH, Light Sound Journal, Stage Directions, LSi and similar), manufacturer launches only when there is real substance. Then theatre news and the project beats. Filter to the window. Origin publication over aggregators. Free first: at most one paywalled read, flagged.
+4. **Search the reads.** Start from the Sources roster, then widen.
+   - Production gear first and widest: lighting, sound, video, rigging, automation, control, staging and scenic tech, across theatre, concert and arena touring, opera and beyond. Trade press (PLSN incl. Stage Directions and its gear lists, TPi, Live Design, LSi, FOH, Light Sound Journal, ProSoundWeb, Installation and similar); manufacturer launches only with real substance.
+   - FileMaker slot: Claris blog and community, Soliant, Beezwax, DB Services, Portage Bay and similar. Technique and platform changes, not product marketing.
+   - Then theatre news and the project beats.
+   Origin publication over aggregators. Free first: at most one paywalled read, flagged.
 5. **Search the politics brief.** Only the biggest US and world political developments inside the window, each confirmed by at least two independent sources.
-6. **Filter.** Publish date inside the window (`hooks/source-freshness-gate.md`). Drop anything already in daily reads. Season-relevant items checked against `hooks/know-the-season.md`. Politics: a fact only one source carries is cut; an attributed claim stays attributed.
-7. **Cut.** Reads: 6 to 8, at least two-thirds Production Gear; Theatre 1 to 2; project reads only when a genuinely relevant piece exists, never forced. Politics: 2 to 3 stories, never more. Whole list about 30 minutes.
+6. **Filter.** Publish date inside the window (`hooks/source-freshness-gate.md`); FileMaker slot inside 30 days, with its age stated in the note. Drop anything already in daily reads. Season-relevant items checked against `hooks/know-the-season.md`. Politics: a fact only one source carries is cut; an attributed claim stays attributed.
+7. **Cut.** Reads: 6 to 8, at least two-thirds Production Gear; Theatre 1 to 2; FileMaker 1 when a good one exists (Projects beat, counts toward the reads); other project reads only when genuinely relevant, never forced. Politics: 2 to 3 stories, never more. Whole list about 30 minutes.
 8. **Write the items** to daily reads, status to read, one task each:
    - Read: name = headline; description = **Notes** (2 to 4 slim lines of what the piece actually says: specs, technique, numbers, who and where; no adjectives, no summary of the summary) then one "Why you:" line; URL; Beat; Source (create the outlet in Sources only when Michael has saved or read it twice, otherwise leave Source empty and name the outlet in the description); Published; Time Estimate = read time; Project when it ties to a live project task.
    - Politics story: name = the fact in a few words; description = one or two sentences of plain fact, then every reference as a numbered link; URL = first reference; Beat = Politics; Published = date of the event; Time Estimate 2 min.
@@ -75,6 +79,7 @@
 
 ## Changelog
 
+- **v1.8 (2027-01-01)**: standing FileMaker technique slot in the Projects beat, 30-day lookback, migrated from Michael's retired morning FileMaker-articles native agent (the agent itself could not be found). Gear trade list widened (PLSN gear lists, ProSoundWeb, Installation, LSi).
 - **v1.7 (2027-01-01)**: Michael: "Less politics. Much more production." / "More content slim notes". Reads 6 to 8 with at least two-thirds Production Gear; politics capped at 2 to 3; every read gets 2 to 4 slim Notes lines; digest leads with Production Gear and shows one note per read.
 - **v1.6 (2027-01-01)**: legible digest, direct article links.
 - **v1.5 (2027-01-01)**: one digest per list to #beats (Activity view isn't on mobile).
