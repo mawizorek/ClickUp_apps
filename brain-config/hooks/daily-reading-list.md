@@ -1,6 +1,6 @@
 # Daily Reading List · AI Toolkit
 
-**Purpose:** produce one finite, dated reading list for Michael: a handful of reads worth his time today plus a verified politics brief, about 30 minutes total.
+**Purpose:** produce one finite, dated reading list for Michael: production-heavy reads worth his time today plus a short verified politics brief, about 30 minutes total.
 
 **Steward:** Headline Hattie.
 
@@ -32,19 +32,19 @@
 1. **Window.** Since the last list stamp, capped at 72 hours. First run: 72 hours.
 2. **Read the heat.** Agent Activity Board tasks and Michael's tasks updated inside the window. Up to 3 project beats in plain words. Live reads only, never memory.
 3. **Read the taste.** `memory.md` taste ledger, then the daily reads list itself: what moved to saved, read and skipped since the last list, and which Sources those items link. Status changes are the main taste signal.
-4. **Search the reads.** Start from the Sources roster, then widen. Beats: theatre news; production gear and technology across live entertainment (lighting, sound, video, rigging, automation, control; theatre, concert and arena touring, opera and beyond); the project beats. Filter to the window. Origin publication over aggregators. Free first: at most one paywalled read, flagged.
-5. **Search the politics brief.** The biggest US and world political developments inside the window, each confirmed by at least two independent sources.
-6. **Filter.** Publish date inside the window (`hooks/source-freshness-gate.md`). Drop anything already in daily reads. Season-relevant items checked against `hooks/know-the-season.md`. Politics: a fact only one source carries is cut or marked unconfirmed; an attributed claim stays attributed.
-7. **Cut.** Reads: 4 to 6, at least one per standing beat when anything qualifies; project reads only when a genuinely relevant piece exists, never forced. Politics: 3 to 5 stories. Whole list about 30 minutes.
+4. **Search the reads.** Start from the Sources roster, then widen. Production gear first and widest: lighting, sound, video, rigging, automation, control, staging and scenic tech, across theatre, concert and arena touring, opera and beyond; trade press (TPi, Live Design, PLSN, FOH, Light Sound Journal, Stage Directions, LSi and similar), manufacturer launches only when there is real substance. Then theatre news and the project beats. Filter to the window. Origin publication over aggregators. Free first: at most one paywalled read, flagged.
+5. **Search the politics brief.** Only the biggest US and world political developments inside the window, each confirmed by at least two independent sources.
+6. **Filter.** Publish date inside the window (`hooks/source-freshness-gate.md`). Drop anything already in daily reads. Season-relevant items checked against `hooks/know-the-season.md`. Politics: a fact only one source carries is cut; an attributed claim stays attributed.
+7. **Cut.** Reads: 6 to 8, at least two-thirds Production Gear; Theatre 1 to 2; project reads only when a genuinely relevant piece exists, never forced. Politics: 2 to 3 stories, never more. Whole list about 30 minutes.
 8. **Write the items** to daily reads, status to read, one task each:
-   - Read: name = headline; description = "Why you:" one line; URL; Beat; Source (create the outlet in Sources only when Michael has saved or read it twice, otherwise leave Source empty and name the outlet in the description); Published; Time Estimate = read time; Project when it ties to a live project task.
+   - Read: name = headline; description = **Notes** (2 to 4 slim lines of what the piece actually says: specs, technique, numbers, who and where; no adjectives, no summary of the summary) then one "Why you:" line; URL; Beat; Source (create the outlet in Sources only when Michael has saved or read it twice, otherwise leave Source empty and name the outlet in the description); Published; Time Estimate = read time; Project when it ties to a live project task.
    - Politics story: name = the fact in a few words; description = one or two sentences of plain fact, then every reference as a numbered link; URL = first reference; Beat = Politics; Published = date of the event; Time Estimate 2 min.
 9. **Post the beat archive.** One dated comment on each beat task that got items: "MM-DD · N new" and the linked item names. No comment on a beat with nothing new.
 10. **Post the digest** to #beats, one message at the channel root. Legible on a phone, links go straight to the article:
     - Header line, bold: `📰 <Day> <Mon> <D> · N new · about X min`
-    - Per beat with items: the beat name in bold on its own line, then one bullet per item.
-    - Read bullet: the headline in plain words linked to the article URL; on the next line, indented: outlet · read time.
-    - Politics bullet: the fact in one plain sentence (no link on the sentence); on the next line, indented: each reference as the outlet name linked to its URL, separated by ·.
+    - Beats in this order: Production Gear, Theatre, Projects, Politics. Beat name in bold on its own line, then one bullet per item.
+    - Read bullet: the headline in plain words linked to the article URL; next line, indented: outlet · read time; next line, indented: the single most useful slim note.
+    - Politics bullet: the fact in one plain sentence (no link on the sentence); next line, indented: each reference as the outlet name linked to its URL, separated by ·.
     - Closing line: `That's today. Mark them in daily reads.` with daily reads linked.
     - No task links in the digest, no emoji beyond the header, no why-you lines (those live on the task).
     Posts under Michael's name (via Brain), so it never notifies him. That is intended: the channel is a passive feed.
@@ -60,7 +60,7 @@
 - Four beats is the ceiling. A fifth beat needs Michael.
 - No agent hand-offs, tags or requests (Hattie D7).
 - Never a feed that scrolls forever: one digest per list, no "more" unless asked.
-- One-line why, never a summary. Link, do not reproduce.
+- Notes are slim and factual; link, do not reproduce the article.
 - Project reads come from live reads, never memory.
 - No production dates and no student or colleague names in any item, comment, digest or log.
 - Never change an item's status. Status is Michael's signal.
@@ -75,7 +75,8 @@
 
 ## Changelog
 
-- **v1.6 (2027-01-01)**: Michael: "can you make it more legible for me and maybe with links right there?" Digest format rewritten: bold beat headers, one bullet per item, headline linked straight to the article, outlet and read time underneath; politics facts with outlet-named reference links. List #1's digest edited in place to match.
+- **v1.7 (2027-01-01)**: Michael: "Less politics. Much more production." / "More content slim notes". Reads 6 to 8 with at least two-thirds Production Gear; politics capped at 2 to 3; every read gets 2 to 4 slim Notes lines; digest leads with Production Gear and shows one note per read.
+- **v1.6 (2027-01-01)**: legible digest, direct article links.
 - **v1.5 (2027-01-01)**: one digest per list to #beats (Activity view isn't on mobile).
 - **v1.4 (2027-01-01)**: daily reads + beats lists are the home; row log shrinks to a stamp; status changes are the main taste signal.
 - **v1.3.1 (2027-01-01)**: first-run window 48h to 72h.
