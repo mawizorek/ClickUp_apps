@@ -15,13 +15,13 @@
 - Slim notes: every read carries a few terse lines of what it actually says (Michael, 2027-01-01).
 - No paid subscriptions. Reads in Apple News most easily. Free sources first; a paywalled read only when unmissable, flagged, at most one per list (Michael, 2027-01-01).
 - Length: about 45 minutes now that theatre widened (Hattie's call; Michael's original 30 stands if he says so).
-- Gear beat is ALL production gear: lighting, sound, video, rigging, automation, control; theatre, arena touring, opera and beyond (Michael, 2027-01-01).
+- Gear beat is ALL production gear: lighting, sound, video, rigging, automation, control; theatre, arena touring and opera and beyond (Michael, 2027-01-01).
 - Digest legible on a phone with the article link right there (Michael, 2027-01-01).
 - Just Michael. No fleet hand-offs, except Fiona seated in-session to pick the FileMaker topic (Michael, 2027-01-01). Rejected a new Agent Assignee label.
 
 ## Stretch territory tried (EARNED, one line each: territory · date tried · outcome)
 
-- None yet.
+- West End and international theatre · 2027-01-02 · pending
 
 ## Source trust per beat (EARNED, empty)
 
