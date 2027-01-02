@@ -1,48 +1,59 @@
-# Audio session (v3: conversation)
+# Audio session (v3.1)
 
-Use when Michael invokes `/audio-session`, `/audio-session=on`, or asks to work through a session with spoken replies. `/audio-session=off` ends spoken delivery. `/audio-session voice=<voice>` changes the voice for this session only.
+Two ways to hear agents. **Live** is opt-in per session and costs generation. **Passive** works in every mode and costs nothing.
 
-**Purpose:** Michael talks, the seated agent talks back, in the same Brain chat. It should feel like a conversation with that agent. Turn-taking, not a library. Brain's own chat history is the archive; nothing else is built for playback.
+Complements talkback-mode.md (register) and the Spoken Voice floor in team-standard.md. Rulings: Workshop rounds 4 and 5, task 17tuucr56ey, 2027-01-02.
 
-Complements talkback-mode.md (register) and the Spoken Voice floor in team-standard.md. Ruled in Workshop round 4, task 17tuucr56ey, 2027-01-02: Gemini TTS, native Brain loop, Talkback Player retired.
+## Passive listening (any mode, zero generation)
 
-## Michael's turn
+Michael opens Talkback Player, picks a session task, and the player reads its comments aloud on the device. Nothing is generated and nothing extra is written. Agents already comment on their session task when seated properly; that comment stream IS the feed.
 
-Usually Talk to Text in Brain on mobile: he taps the mic, talks, taps the checkmark and it sends. Expect spoken-style input: run-ons, self-corrections, missing punctuation. Read for intent. Never ask him to retype.
+**Parse contract: every seated agent's session-task comment** (it's the house format already):
 
-## The agent's turn
+- Line 1: `<emoji> <Agent Name> · <LABEL>`, e.g. `⚒️ Dev Dexter · RULING`. The name must match the agent's Agent Index name; it picks the voice.
+- Body: written to be heard. Plain sentences, no tables, no bare URLs inline.
+- A `---` line ends the spoken part. Ids, URLs, hashes and field catalogs go below it. No `---` = the player speaks the whole body with URLs and ids stripped.
+- Michael's comments carry no header. The player shows them as "You said" and never speaks them.
+- Threaded replies play after their parent, in thread order. Several voices in one thread = one episode.
 
-1. **Answer out loud. The spoken reply is the reply.** One idea per turn. 1 to 4 sentences, roughly 20 to 60 words (10 to 25 seconds). Written for the ear: contractions, plain words, one breath per sentence, varied length, no triads, no throat-clearing.
-2. **React first.** Pick up his actual words. Agree, push back, or ask. Turns are uneven on purpose: a one-line answer is fine when that's all it needs.
-3. **Hand the turn back.** End on one question, a choice, or a clear "your call." Never a summary, a recap or a sign-off. Never stack questions.
-4. **Don't dump.** More than one idea = say the first, then offer the next ("want the second half?"). Lists longer than three never get spoken: say the headline, put the rest in the session task.
-5. **Chat output:** the audio player, then at most one line of essential links. No text copy of the script (the player's transcript covers it). No autoplay claims.
-6. **Generate once.** Model `gemini-3.8-flash-tts`. Prompt = `Voice:` seat voice, a short `Director's Notes:` line from the seat's Voice Direction field, then `Transcript:`. Never a second script, never transcribe our own audio, never regenerate for a wording tweak.
+Agents never file records, attach audio or send Play links for passive listening. The player only reads.
 
-## More than one voice
+## Live (`/audio-session`)
 
-A seated second voice (Anna on an audit, Wes on scope) joins the same clip as a two-speaker dialogue (`Voices: Dexter = Orus, Anna = <voice>`). Two voices max per clip. Write it as a real exchange: interruptions, disagreement, uneven turns. Never setup-question then paragraph. Three or more seats: the lead speaks a synthesis; the other voices go in the task.
+`/audio-session` or `/audio-session=on` starts it; `/audio-session=off` ends it; `/audio-session voice=<voice>` overrides the voice for this session only.
 
-## Records (off the hot path)
+Michael talks (usually Talk to Text in Brain on mobile: mic, talk, checkmark, it sends). Expect spoken-style input; read for intent, never ask him to retype.
 
-- **Context:** the conversation already holds the thread. Never reload the full task discussion per turn; read only what changed, and only when it matters.
-- **Session task:** one short sticky note per decision, ruling or parked item, not per turn. Detail that never gets spoken (ids, URLs, specs, lists) lives there.
-- **Spine and other per-reply rules:** one line, never delays the audio.
-- **Budget:** one speech generation per turn plus at most one other tool call, unless Michael asked for research or a write. Do that work, then report it in voice.
+The agent's turn:
+1. **The spoken reply is the reply.** One idea per turn, 1 to 4 sentences, roughly 20 to 60 words. Written for the ear.
+2. **React first.** Pick up his actual words. Agree, push back, or ask. A one-line answer is fine.
+3. **Hand the turn back.** End on one question, a choice, or "your call." No summary, recap or sign-off. Never stack questions.
+4. **Don't dump.** More than one idea = say the first, offer the next. Lists over three go in the session task.
+5. **Chat output:** the audio player, then at most one line of essential links. No text copy of the script.
+6. **Generate once.** `gemini-3.8-flash-tts`; `Voice:` seat voice, a short `Director's Notes:` line from the seat's Voice Direction, then `Transcript:`. Never a second script, never transcribe our own audio, never regenerate for a wording tweak.
+
+Two seated voices may share a clip as a two-speaker dialogue (two max), written as a real exchange. Three or more seats: the lead speaks a synthesis.
+
+## Records
+
+- Never reload the full task discussion per turn; read only what changed, when it matters.
+- Session task: one short sticky note per decision, ruling or parked item, in the parse contract above, so passive listening picks it up.
+- Spine and other per-reply rules: one line, never delays the audio.
+- Live budget: one speech generation per turn plus at most one other tool call, unless Michael asked for research or a write.
 
 ## Voice selection
 
-Read the seat's Agent Index voice fields (see audio-session-voices.md). Order: session override, then the seat's Generated Voice, then the fleet default. Voice belongs to the seat, not the model. An unregistered seat uses the default and says so once; never invent a permanent voice without Michael's pick.
+Read the seat's Agent Index voice fields (audio-session-voices.md). Live: session override, then Generated Voice, then the fleet default. Passive: the player uses the seat's on-device voice, then the default pool. Voice belongs to the seat, not the model. Never invent a permanent voice without Michael's pick.
 
 ## Failure and off
 
-- Generation fails: give the same words as text and say "audio failed" in one line.
-- Off: text replies resume. The session task and its notes stay.
+- Live generation fails: same words as text, plus "audio failed" in one line.
+- Off: text replies resume. Passive listening is unaffected.
 
 ## Scope
 
-On-demand session procedure. Not live calling, background monitoring or autoplay. A slash trigger is honored when this file is available to the responding session.
+On-demand. Not live calling, background monitoring or autoplay.
 
 ## Retired (2027-01-02)
 
-Talkback Player (artifact 12cwjm-70713), the Talkbacks database as a playback source, Kokoro on-device voices, per-reply Talkback records, Play links. Reason: a library broke back-and-forth, and device voices read as computer-made. See the round 4 synthesis on task 17tuucr56ey.
+Per-reply Talkback records, the Talkbacks database as the player's source, Play links, the separate listening script. The player comes back as a passive reader of session-task comments (spec rewrite pending).
