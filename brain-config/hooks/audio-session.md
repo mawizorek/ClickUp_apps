@@ -1,59 +1,48 @@
-# Audio session
+# Audio session (v3: conversation)
 
-Use when Michael invokes `/audio-session`, `/audio-session=on`, or asks to work through a session task with spoken replies. `/audio-session=off` ends spoken delivery for this session. `/audio-session voice=<voice>` changes the current voice without changing saved defaults.
+Use when Michael invokes `/audio-session`, `/audio-session=on`, or asks to work through a session with spoken replies. `/audio-session=off` ends spoken delivery. `/audio-session voice=<voice>` changes the voice for this session only.
 
-Keep the written working record in one session task; deliver audio through Talkback Player and navigation back to that task in the invoking conversation. This complements talkback-mode.md, which owns register and compression, not audio routing.
+**Purpose:** Michael talks, the seated agent talks back, in the same Brain chat. It should feel like a conversation with that agent. Turn-taking, not a library. Brain's own chat history is the archive; nothing else is built for playback.
 
-## Talkback Player
+Complements talkback-mode.md (register) and the Spoken Voice floor in team-standard.md. Ruled in Workshop round 4, task 17tuucr56ey, 2027-01-02: Gemini TTS, native Brain loop, Talkback Player retired.
 
-App: https://app.clickup.com/36074068/artifact/12cwjm-70713
-Database: Talkbacks, list id `1400600000009868`, task type Talkback (1048).
-Spec: `talkback-player/next-build-spec.md`.
+## Michael's turn
 
-Field ids:
-- Speaker `542aae27-9959-432b-b1ce-b6de3e8a82bd` (short text: Agent Index slug, or `michael`)
-- Model `b87239c1-6ff2-4790-b1f2-71169b28ecb2` (short text)
-- Source Comment `15c83b78-457d-4c1b-bb2f-600fa76d4e32` (url of the comment holding the text)
-- Excerpt `41b3641c-5f7d-4f42-98f9-e5536a9dceb6` (text, 200 characters, only when the source is a Brain-chat message)
-- Session Task `a3469ad6-182a-4488-b3e4-7617e5d5c691` (url)
-- Workstream `ab503cfc-5687-4189-9787-c697c2031045` (url of the first session task in the pickup/handoff chain)
-- In Reply To `2e05487b-bee6-49b4-a0f6-2ba65dba653b` (relationship to another Talkback, by task id; custom-field type `tasks`)
-- Audio `4f273ee4-7ccb-4b69-af16-ce4a15c548f5` (attachment)
+Usually Talk to Text in Brain on mobile: he taps the mic, talks, taps the checkmark and it sends. Expect spoken-style input: run-ons, self-corrections, missing punctuation. Read for intent. Never ask him to retype.
 
-Statuses: New, Played (the player closes on finish).
+## The agent's turn
 
-## Start or resume
+1. **Answer out loud. The spoken reply is the reply.** One idea per turn. 1 to 4 sentences, roughly 20 to 60 words (10 to 25 seconds). Written for the ear: contractions, plain words, one breath per sentence, varied length, no triads, no throat-clearing.
+2. **React first.** Pick up his actual words. Agree, push back, or ask. Turns are uneven on purpose: a one-line answer is fine when that's all it needs.
+3. **Hand the turn back.** End on one question, a choice, or a clear "your call." Never a summary, a recap or a sign-off. Never stack questions.
+4. **Don't dump.** More than one idea = say the first, then offer the next ("want the second half?"). Lists longer than three never get spoken: say the headline, put the rest in the session task.
+5. **Chat output:** the audio player, then at most one line of essential links. No text copy of the script (the player's transcript covers it). No autoplay claims.
+6. **Generate once.** Model `gemini-3.8-flash-tts`. Prompt = `Voice:` seat voice, a short `Director's Notes:` line from the seat's Voice Direction field, then `Transcript:`. Never a second script, never transcribe our own audio, never regenerate for a wording tweak.
 
-Resolve the invoked repo-agent normally. Use the supplied session task or locate the current session's task before creating another on the Agent Activity Board. Do not silently adopt a different model session's task. Read its description and current discussion. Keep the task URL as the session return address. Capture enough context for a cold pickup, marking proposals separately from accepted decisions.
+## More than one voice
 
-Workstream: a fresh session copies the Workstream line from its handoff warm-start block. No line = this session task is the Workstream.
+A seated second voice (Anna on an audit, Wes on scope) joins the same clip as a two-speaker dialogue (`Voices: Dexter = Orus, Anna = <voice>`). Two voices max per clip. Write it as a real exchange: interruptions, disagreement, uneven turns. Never setup-question then paragraph. Three or more seats: the lead speaks a synthesis; the other voices go in the task.
 
-Enabling this mode requests routine transcript posting to the chosen task and record writes to the Talkbacks database; comply with any platform confirmation requirements. It is not approval for messages to other recipients, destructive operations, or unrelated edits.
+## Records (off the hot path)
 
-## Each substantive reply
-
-1. Read only what changed in the task discussion since your last posting; do not expand the full thread when the conversation already holds it.
-2. Write the answer ONCE, for the ear: brisk, no preambles, no repeated conclusions, critical uncertainty kept. Field catalogs, ids and URLs go in a short written-only tail after a `---` line. Post it as the peer task comment (collaboration: the existing contribution thread; single session: standalone comment). Verify the receipt.
-3. Generate audio from that same text above the `---` line, in the speaker's registered voice. Never a second script. Never transcribe generated audio.
-4. File one Talkback record: title (6 words max, headline style, no agent name), Speaker, Model, Source Comment = the receipt URL, Session Task, Workstream, In Reply To = the Talkback it answers. Michael's own prompt gets its own record first (Speaker `michael`, Excerpt, no audio), so replies point at it. Attach the audio file to the record.
-5. Only after steps 2 to 4 are confirmed, return in the invoking conversation: one line, the Talkback Player link, and the session-task link. No audio file in chat, no third copy of the text.
-6. If any step fails, say which one and hand over what exists. A failed record write means no Play link. Never claim a save without a receipt.
-
-Workshop and other multi-voice turns: every seated voice gets its own record replying to the opening post's record, in its own voice.
+- **Context:** the conversation already holds the thread. Never reload the full task discussion per turn; read only what changed, and only when it matters.
+- **Session task:** one short sticky note per decision, ruling or parked item, not per turn. Detail that never gets spoken (ids, URLs, specs, lists) lives there.
+- **Spine and other per-reply rules:** one line, never delays the audio.
+- **Budget:** one speech generation per turn plus at most one other tool call, unless Michael asked for research or a write. Do that work, then report it in voice.
 
 ## Voice selection
 
-Read audio-session-voices.md. Resolve session override, then saved agent entry, then default. Verify the voice is supported by the speech generator available in the current environment. Unsupported choices require a visible fallback, not a fabricated match. A seat change resolves the new seat's voice; a session-wide explicit override remains until cleared. Voice belongs to the seat, not the model.
+Read the seat's Agent Index voice fields (see audio-session-voices.md). Order: session override, then the seat's Generated Voice, then the fleet default. Voice belongs to the seat, not the model. An unregistered seat uses the default and says so once; never invent a permanent voice without Michael's pick.
 
-Voice identity belongs in the registry; procedure stays here. Save permanent agent assignments only when selected or approved. Leave unassigned agents on the fallback instead of inventing permanent personalities. Voice changes affect generated audio only, not any native live-voice feature. (Planned: registry moves to Agent Index fields per spec v2; until then this file is the source.)
+## Failure and off
+
+- Generation fails: give the same words as text and say "audio failed" in one line.
+- Off: text replies resume. The session task and its notes stay.
 
 ## Scope
 
-This is an on-demand session procedure, not background monitoring, live calling, or an automatic interceptor for every ClickUp conversation. A slash trigger is honored when its instructions are available to the responding session. Do not claim platform-level command registration or automatic playback.
+On-demand session procedure. Not live calling, background monitoring or autoplay. A slash trigger is honored when this file is available to the responding session.
 
-## Checks
+## Retired (2027-01-02)
 
-- Existing task: reuse it, post one written contribution, file one record, return the player link.
-- Agent swap: resolve the new saved voice without copying procedure into its profile.
-- Missing voice or audio failure: report it, still file the record without audio (the player speaks it with a device voice and tags it).
-- Off: stop generating audio and filing records; retain the task and its history.
+Talkback Player (artifact 12cwjm-70713), the Talkbacks database as a playback source, Kokoro on-device voices, per-reply Talkback records, Play links. Reason: a library broke back-and-forth, and device voices read as computer-made. See the round 4 synthesis on task 17tuucr56ey.
