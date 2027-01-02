@@ -1,12 +1,12 @@
 # Audio session voice registry
 
-Voice config lives on each agent's 🤖 Agent Index row. This file keeps the fleet default and audition provenance only. Engine: `gemini-3.8-flash-tts` (Michael, 2027-01-02).
+Voice config lives on each agent's 🤖 Agent Index row. This file keeps the fleet default and audition provenance only. Live engine: `gemini-3.8-flash-tts` (Michael, 2027-01-02).
 
 Agent Index fields (list 901328043244):
-- Generated Voice `493ce660-df83-402d-aa65-875f333de551`: voice name, e.g. Algieba. Blank = default.
+- Generated Voice `493ce660-df83-402d-aa65-875f333de551`: live-mode voice name, e.g. Algieba. Blank = default.
 - TTS Model `72113ceb-4d4d-4471-b332-8618aeb1c5f7`
 - Voice Direction `2d1d1a52-0924-4188-b8d2-459c93f11387`: current direction, backups included
-- Device Voices `d03f17a8-c631-4667-a962-b16e7c883c87`: retired with Talkback Player (2027-01-02); leave blank
+- Device Voices `d03f17a8-c631-4667-a962-b16e7c883c87`: on-device voice names in preference order, for passive listening in Talkback Player
 - Slug `4c537a86-1149-4a1e-8155-37bf31cf151f`
 
 Voice names are provider-specific; verify against the speech capability available at execution time. These are generated-speech preferences, not native live-voice settings.
